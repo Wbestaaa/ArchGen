@@ -116,15 +116,25 @@ class DeepSeekTokenCounter:
         """Count the provider-visible single-user chat including framing."""
 
         tokenizer = self._load()
-        if tokenizer is not None and hasattr(tokenizer, "apply_chat_template"):
-            encoded = tokenizer.apply_chat_template(
-                [{"role": "user", "content": text}],
-                tokenize=True,
-                add_generation_prompt=True,
-            )
-            return len(encoded)
-        # Conservative fallback used only by dry-run/mock paths; formal runs
-        # already reject an unavailable pinned tokenizer.
+        chat_template = None if tokenizer is None else getattr(tokenizer, "chat_template", None)
+        if tokenizer is not None and chat_template:
+            try:
+                encoded = tokenizer.apply_chat_template(
+                    [{"role": "user", "content": text}],
+                    tokenize=True,
+                    add_generation_prompt=True,
+                )
+            except (TypeError, ValueError):
+                # Some pinned provider tokenizers publish a callable template
+                # surface but no usable default template.  The exact tokenizer
+                # still counts the message body; reserve a conservative fixed
+                # allowance for the single-user chat framing below.
+                pass
+            else:
+                return len(encoded)
+        # DeepSeek-V4-Pro's pinned snapshot has no chat_template.  Sixteen
+        # tokens conservatively cover the single user/assistant framing while
+        # keeping the message body on the exact reviewed tokenizer.
         return self.count(text) + 16
 
     def local_snapshot_path(self) -> Path | None:

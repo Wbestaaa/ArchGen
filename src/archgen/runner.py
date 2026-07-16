@@ -1946,7 +1946,7 @@ def validate_experiment(
             elif enre_jar.is_symlink() or not enre_jar.is_file() or sha256_file(enre_jar) != expected_enre_digest:
                 errors.append("Java ENRE JAR checksum does not match the reviewed configuration")
         tokenizer = DeepSeekTokenCounter(config.tokenizer)
-        tokenizer.count("formal tokenizer preflight")
+        tokenizer.count_chat_prompt("formal tokenizer preflight")
         if tokenizer.approximate:
             errors.append("pinned DeepSeek tokenizer revision is unavailable in the local model cache")
         tokenizer_snapshot = tokenizer.local_snapshot_path()
