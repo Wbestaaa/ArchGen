@@ -1,0 +1,100 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://archgen.local/schemas/reacc_sparse.schema.json",
+  "title": "ArchGen exact ReACC BEIR/Elasticsearch returned-list artifact",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "source_revision",
+    "repository_revision",
+    "backend_id",
+    "backend_version",
+    "backend_config_sha256",
+    "chunks",
+    "queries"
+  ],
+  "properties": {
+    "schema": {"const": "archgen.reacc.sparse-scores/v2"},
+    "source_revision": {"const": "5d998ffdf5599cbd1ed36bf56adeadb573eb8c78"},
+    "repository_revision": {"$ref": "#/$defs/canonicalString"},
+    "backend_id": {"const": "beir-elasticsearch-bm25"},
+    "backend_version": {"$ref": "#/$defs/canonicalString"},
+    "backend_config_sha256": {"$ref": "#/$defs/sha256"},
+    "chunks": {
+      "type": "array",
+      "uniqueItems": true,
+      "$comment": "The loader also requires canonical path/index order and unique path/index keys.",
+      "items": {"$ref": "#/$defs/chunk"}
+    },
+    "queries": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "$comment": "The loader keys rows by query_sha256 plus corpus_sha256 and verifies corpus digest, rank continuity, exact returned count, score order, and floor.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "query_sha256",
+          "corpus_sha256",
+          "corpus_ordinals",
+          "candidate_depth",
+          "actual_returned_count",
+          "missing_score_floor",
+          "returned"
+        ],
+        "properties": {
+          "query_sha256": {"$ref": "#/$defs/sha256"},
+          "corpus_sha256": {"$ref": "#/$defs/sha256"},
+          "corpus_ordinals": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {"type": "integer", "minimum": 0}
+          },
+          "candidate_depth": {"const": 1000},
+          "actual_returned_count": {"type": "integer", "minimum": 0},
+          "missing_score_floor": {"type": "number"},
+          "returned": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {"$ref": "#/$defs/sparseResult"}
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "canonicalString": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[^\\s\\u0000-\\u001f\\u007f](?:[^\\u0000-\\u001f\\u007f]*[^\\s\\u0000-\\u001f\\u007f])?$"
+    },
+    "relativePath": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^(?!/)(?![^/]:)(?!.*\\\\)(?!.*//)(?!.*(?:^|/)\\.{1,2}(?:/|$))[^\\s\\u0000-\\u001f\\u007f](?:[^\\u0000-\\u001f\\u007f]*[^\\s\\u0000-\\u001f\\u007f])?$"
+    },
+    "chunk": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "index", "content_sha256"],
+      "properties": {
+        "path": {"$ref": "#/$defs/relativePath"},
+        "index": {"type": "integer", "minimum": 0},
+        "content_sha256": {"$ref": "#/$defs/sha256"}
+      }
+    },
+    "sparseResult": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["rank", "chunk_ordinal", "score"],
+      "properties": {
+        "rank": {"type": "integer", "minimum": 1},
+        "chunk_ordinal": {"type": "integer", "minimum": 0},
+        "score": {"type": "number"}
+      }
+    }
+  }
+}

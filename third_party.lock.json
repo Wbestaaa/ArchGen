@@ -1,0 +1,108 @@
+{
+  "schema_version": "archgen.third-party-lock.v1",
+  "snapshot_date": "2026-07-16",
+  "checksum_policy": {
+    "algorithm": "sha256",
+    "canonical_input": "git archive --format=tar <commit>",
+    "null_semantics": "Checksum has not yet been captured. A null checksum is not a successful verification and must be populated before an archival or paid run.",
+    "recording_rule": "Run the listed revision and checksum commands from the repository root, compare the revision exactly, then replace checksum=null with the lowercase sha256 hex digest in a reviewed change."
+  },
+  "sources": [
+    {
+      "name": "ReACC",
+      "repo": "https://github.com/microsoft/ReACC.git",
+      "commit": "5d998ffdf5599cbd1ed36bf56adeadb573eb8c78",
+      "local_path": "utils/ReACC-official",
+      "revision_status": "local_checkout_verified_at_snapshot",
+      "checksum": "4da4816c86efdfd1792d90f53ad7106b5b146291dc8af0b4b3c3bcb9dd137274",
+      "revision_command": "test \"$(git -C utils/ReACC-official rev-parse HEAD)\" = \"5d998ffdf5599cbd1ed36bf56adeadb573eb8c78\"",
+      "checksum_command": "git -C utils/ReACC-official archive --format=tar 5d998ffdf5599cbd1ed36bf56adeadb573eb8c78 | sha256sum"
+    },
+    {
+      "name": "InferCom",
+      "repo": "https://github.com/ZJU-CTAG/InferCom.git",
+      "commit": "423e8c63ce16ca7122f27bc8a03659b4ccfa268d",
+      "local_path": "utils/InferCom-official",
+      "revision_status": "sanitized_independent_checkout_verified_at_snapshot",
+      "checksum": "4fff110dcbf136e1a60f7bc2ad7b2e7b77e8a6d4eb02b26c2973951fc4d4108b",
+      "revision_command": "test \"$(git -C utils/InferCom-official rev-parse HEAD)\" = \"423e8c63ce16ca7122f27bc8a03659b4ccfa268d\"",
+      "checksum_command": "git -C utils/InferCom-official archive --format=tar 423e8c63ce16ca7122f27bc8a03659b4ccfa268d | sha256sum",
+      "note": "Pinned to the official repository's verifiable main revision at the snapshot date. The pre-existing non-Git utils/InferCom-main snapshot remains untouched and is not a formal source lock."
+    },
+    {
+      "name": "HCP-Coder",
+      "repo": "https://github.com/Hambaobao/HCP-Coder.git",
+      "commit": "b267a7cd5d50ac562a395647457f55ca00f3e1b9",
+      "local_path": "utils/HCP-Coder",
+      "revision_status": "local_checkout_verified_at_snapshot",
+      "checksum": "fa2db82ad0c44f2c26a986530528ce16579ff8ff9ea29858fb48885474dd5e7f",
+      "revision_command": "test \"$(git -C utils/HCP-Coder rev-parse HEAD)\" = \"b267a7cd5d50ac562a395647457f55ca00f3e1b9\"",
+      "checksum_command": "git -C utils/HCP-Coder archive --format=tar b267a7cd5d50ac562a395647457f55ca00f3e1b9 | sha256sum"
+    },
+    {
+      "name": "CrossCodeEval-evaluator",
+      "repo": "https://github.com/amazon-science/cceval.git",
+      "commit": "40c68d2b7ca2a8eae95d901ac80e6a540a84a53d",
+      "local_path": null,
+      "vendor_path": "vendor/cceval",
+      "revision_status": "vendored_exact_evaluator_sources_and_remote_archive_verified_at_snapshot",
+      "checksum": "a035c7ad374a2a32e7fb1bc59b3fc8b0e0726b2e82924a71bb8751a7eb787cd0",
+      "revision_command": "git -C <cceval-clone> cat-file -e 40c68d2b7ca2a8eae95d901ac80e6a540a84a53d^{commit}",
+      "checksum_command": "git -C <cceval-clone> archive --format=tar 40c68d2b7ca2a8eae95d901ac80e6a540a84a53d | sha256sum",
+      "vendored_provenance": "vendor/cceval/PROVENANCE.md",
+      "vendored_runtime": {
+        "path": "src/archgen/_vendor/cceval/core.py",
+        "checksum": "54b273bc35b6bcd54b6bc4404776611dfd833a2bc59b859d8af8e9e3e6f15df7"
+      },
+      "vendored_files": {
+        "upstream/scripts/eval_utils.py": "d0df8b896fa488daff7ae95a95c9a9ceadeabd2657c246d3c204c3ebfc3d36fe",
+        "upstream/scripts/eval_metric.py": "fe1f6ad4fa11a10f062fad4bd97f372909ea2c12a8f2d016c0bb03684b8e3492",
+        "upstream/scripts/keywords/keywordlist.py": "5a43ad85db7b7e5476a3bac6ae6d3b6e22d60076b3f37899aa125d254982679d",
+        "upstream/scripts/keywords/java.txt": "0a5a99917932b19036c7cc1916018df545da849adde6397a3117e7a2d384d982"
+      }
+    }
+  ],
+  "locked_local_assets": [
+    {
+      "name": "DeepSeek-V4-Pro-tokenizer-snapshot",
+      "model_id": "deepseek-ai/DeepSeek-V4-Pro",
+      "revision": "b5968e9190ef611bbf34a7229255be88a0e937c1",
+      "resolved_snapshot_checksum": "11a6227b465280258e30fd9b2b3de2dbd869170a8a7704b7e3ecd740fc72a847",
+      "checksum_algorithm": "archgen.sha256_resolved_tree.v1",
+      "status": "config_pinned_and_run_manifest_verified"
+    },
+    {
+      "name": "UniXcoder-local-checkpoint",
+      "path": "utils/unixcoder/pytorch_model.bin",
+      "weight_checksum": "6732b60037b086557e4c731c3748c99b4fec735d9ffe3c4c70061fd142e6b9d9",
+      "checkpoint_tree_checksum": "3ac15e4d2a1f67fbf649b3b91f2d256c45b663c79add792b69f7c889cea8c8a8",
+      "checksum_algorithm": "archgen.sha256_tree.v1",
+      "status": "config_pinned_and_run_manifest_verified",
+      "verification_command": "sha256sum utils/unixcoder/pytorch_model.bin"
+    },
+    {
+      "name": "ReACC-local-retriever",
+      "path": "utils/ReAcc/reacc-py-retriever",
+      "weight_checksum": "6c72a096067987d4d092b8ac0f3156b4a38974a446e3225d09f01a7a4ad1dbdd",
+      "checkpoint_tree_checksum": "94778f2404f27174dcc9bc930ea1b40565cc61721792b68984176f778aa9b476",
+      "checksum_algorithm": "archgen.sha256_tree.v1",
+      "status": "config_pinned_and_run_manifest_verified",
+      "verification_command": "sha256sum utils/ReAcc/reacc-py-retriever/pytorch_model.bin"
+    },
+    {
+      "name": "ENRE-Java",
+      "path": "utils/ENRE-java/enre_java.jar",
+      "checksum": "a2aab980dd58156902eb7d958feeb122a555b0a48490f6bc5a942f168b59b26d",
+      "status": "config_pinned_and_run_manifest_verified",
+      "verification_command": "sha256sum utils/ENRE-java/enre_java.jar"
+    },
+    {
+      "name": "ENRE-Python",
+      "path": "utils/ENRE-py",
+      "checksum": "df459e7f1c15bdd89811ee76c2d72154a7b846d3b90e0a0848acdbdcbb2c923f",
+      "checksum_algorithm": "archgen.sha256_tree.v1",
+      "status": "config_pinned_and_run_manifest_verified",
+      "verification_command": ".venv/bin/python -c 'from pathlib import Path; from archgen.artifacts import sha256_tree; print(sha256_tree(Path(\"utils/ENRE-py\")))'"
+    }
+  ]
+}

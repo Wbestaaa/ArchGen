@@ -1,0 +1,16 @@
+# Runtime dependencies. Install with: python -m pip install -r requirements.txt
+networkx>=3.2,<4
+numpy>=1.26,<3
+openai>=2.0,<3
+packaging>=26,<27
+pydantic>=2.10,<3
+PyYAML>=6,<7
+rank-bm25>=0.2.2,<0.3
+fuzzywuzzy>=0.18,<0.19
+python-Levenshtein>=0.25,<1
+tree-sitter==0.25.2
+tree-sitter-python==0.25.0
+tree-sitter-java==0.23.5
+tiktoken>=0.8,<1
+torch>=2.5
+transformers>=4.50

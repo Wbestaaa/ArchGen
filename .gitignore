@@ -1,0 +1,39 @@
+.venv/
+.idea/
+.vscode/
+.agents/
+.codex/
+.env
+.env.*
+!.env.example
+
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+build/
+dist/
+*.log
+.DS_Store
+
+# Datasets, repositories, checkpoints and third-party working trees are
+# external reproducibility inputs. Only their installation notes are tracked.
+data/*
+!data/README.md
+utils/*
+!utils/README.md
+
+results/
+runs/
+reports/
+
+# Artifact schemas are source; generated baseline artifacts are not.
+artifacts/*
+!artifacts/baselines/
+artifacts/baselines/*
+!artifacts/baselines/*.schema.json
+!artifacts/baselines/**/*.schema.json

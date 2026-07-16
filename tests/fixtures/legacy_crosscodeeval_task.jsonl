@@ -1,0 +1,1 @@
+{"prompt":"def compute(value):\n    return ","groundtruth":"helper(value)","right_context":"\n","legacy_context":["unused historical field"],"metadata":{"task_id":"legacy-task-001","repository":"legacy-repository","file":"src/target.py","groundtruth_start_lineno":2,"groundtruth_end_lineno":2,"right_context_start_lineno":3}}

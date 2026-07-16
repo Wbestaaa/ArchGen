@@ -1,0 +1,11 @@
+methods:
+  - name: reacc
+    profile: official_python
+    fidelity: upstream
+    retrieval_top_k: 4
+    context_tokens: 4096
+    chunk_tokens: 300
+    options:
+      artifact_lock_manifest: artifacts/baselines/reacc_python/artifact-lock.json
+      dense_artifact: artifacts/baselines/reacc_python/{repository}/{task_id}.dense.json
+      sparse_artifact: artifacts/baselines/reacc_python/{repository}/{task_id}.sparse.json

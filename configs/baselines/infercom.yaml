@@ -1,0 +1,13 @@
+methods:
+  - name: infercom
+    profile: draft_uer_fsr_api
+    fidelity: upstream
+    retrieval_top_k: 4
+    context_tokens: 4096
+    chunk_tokens: 300
+    options:
+      artifact_lock_manifest: artifacts/baselines/infercom_python/artifact-lock.json
+      draft_artifact: artifacts/baselines/infercom_python/draft-replay.json
+      draft_mode: live_verify
+      draft_provider_id: deepseek-official
+      summary_artifact: artifacts/baselines/infercom_python/{repository}/{task_id}.summaries.json

@@ -1,0 +1,99 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://archgen.local/schemas/infercom_summaries.schema.json",
+  "title": "ArchGen InferCom offline summary artifact",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "source_revision",
+    "repository_revision",
+    "model_id",
+    "model_revision",
+    "model_checksum_sha256",
+    "functions",
+    "queries"
+  ],
+  "properties": {
+    "schema": {
+      "const": "archgen.infercom.summaries/v1"
+    },
+    "source_revision": {
+      "const": "423e8c63ce16ca7122f27bc8a03659b4ccfa268d"
+    },
+    "repository_revision": {
+      "$ref": "#/$defs/canonicalString"
+    },
+    "model_id": {
+      "$ref": "#/$defs/canonicalString"
+    },
+    "model_revision": {
+      "$ref": "#/$defs/canonicalString"
+    },
+    "model_checksum_sha256": {
+      "$ref": "#/$defs/sha256"
+    },
+    "functions": {
+      "type": "array",
+      "uniqueItems": true,
+      "$comment": "The loader additionally rejects duplicate function_id/body_sha256 composite keys.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "function_id",
+          "body_sha256",
+          "summary"
+        ],
+        "properties": {
+          "function_id": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{20}$"
+          },
+          "body_sha256": {
+            "$ref": "#/$defs/sha256"
+          },
+          "summary": {
+            "$ref": "#/$defs/canonicalString"
+          }
+        }
+      }
+    },
+    "queries": {
+      "type": "array",
+      "uniqueItems": true,
+      "$comment": "The loader additionally rejects duplicate task_id/code_sha256 composite keys.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "task_id",
+          "code_sha256",
+          "summary"
+        ],
+        "properties": {
+          "task_id": {
+            "$ref": "#/$defs/canonicalString"
+          },
+          "code_sha256": {
+            "$ref": "#/$defs/sha256"
+          },
+          "summary": {
+            "$ref": "#/$defs/canonicalString"
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "canonicalString": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[^\\s\\u0000-\\u001f\\u007f](?:[^\\u0000-\\u001f\\u007f]*[^\\s\\u0000-\\u001f\\u007f])?$"
+    }
+  }
+}

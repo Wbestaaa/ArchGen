@@ -1,0 +1,34 @@
+[
+  {
+    "name": "python_exact",
+    "language": "python",
+    "prediction": "return value",
+    "reference": "return value",
+    "postprocess_prediction": false,
+    "expected": {"EM": 1.0, "ES": 100.0, "ID-Precision": 1.0, "ID-Recall": 1.0, "ID-F1": 1.0}
+  },
+  {
+    "name": "python_identifier_sets",
+    "language": "python",
+    "prediction": "foo(foo)",
+    "reference": "foo(bar)",
+    "postprocess_prediction": false,
+    "expected": {"EM": 0.0, "ES": 62.0, "ID-Precision": 1.0, "ID-Recall": 0.5, "ID-F1": 0.6666666666666666}
+  },
+  {
+    "name": "java_comments_removed",
+    "language": "java",
+    "prediction": "x = 1 // generated\ny=2",
+    "reference": "x = 1 // expected\ny=2",
+    "postprocess_prediction": false,
+    "expected": {"EM": 1.0, "ES": 100.0, "ID-Precision": 1.0, "ID-Recall": 1.0, "ID-F1": 1.0}
+  },
+  {
+    "name": "java_first_statement",
+    "language": "java",
+    "prediction": "return value; trailing();",
+    "reference": "return value;",
+    "postprocess_prediction": true,
+    "expected": {"EM": 1.0, "ES": 100.0, "ID-Precision": 1.0, "ID-Recall": 1.0, "ID-F1": 1.0}
+  }
+]

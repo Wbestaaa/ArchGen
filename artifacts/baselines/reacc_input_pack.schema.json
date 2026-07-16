@@ -1,0 +1,206 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://archgen.local/schemas/reacc_input_pack.schema.json",
+  "title": "Leakage-safe deterministic official ReACC input pack",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "source_revision",
+    "exporter_version",
+    "config_fingerprint",
+    "scope_protocol_fingerprint",
+    "config_entry_sha256",
+    "dataset",
+    "task",
+    "chunking",
+    "chunks",
+    "scopes",
+    "target_exclusion_audit"
+  ],
+  "properties": {
+    "schema": {"const": "archgen.reacc.upstream-input-pack/v1"},
+    "source_revision": {"const": "5d998ffdf5599cbd1ed36bf56adeadb573eb8c78"},
+    "exporter_version": {"const": "archgen-reacc-input-pack-v1"},
+    "config_fingerprint": {"$ref": "#/$defs/sha256"},
+    "scope_protocol_fingerprint": {"$ref": "#/$defs/sha256"},
+    "config_entry_sha256": {"$ref": "#/$defs/sha256"},
+    "dataset": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["language", "name", "sha256", "source_revision"],
+      "properties": {
+        "language": {"const": "python"},
+        "name": {"$ref": "#/$defs/nonempty"},
+        "sha256": {"$ref": "#/$defs/sha256"},
+        "source_revision": {"$ref": "#/$defs/nonempty"}
+      }
+    },
+    "task": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "file_path",
+        "language",
+        "repository",
+        "repository_dirty",
+        "repository_revision",
+        "task_hash",
+        "task_id",
+        "view_hash"
+      ],
+      "properties": {
+        "file_path": {"$ref": "#/$defs/path"},
+        "language": {"const": "python"},
+        "repository": {"$ref": "#/$defs/nonempty"},
+        "repository_dirty": {"type": "boolean"},
+        "repository_revision": {"$ref": "#/$defs/nonempty"},
+        "task_hash": {"$ref": "#/$defs/sha256"},
+        "task_id": {"$ref": "#/$defs/nonempty"},
+        "view_hash": {"$ref": "#/$defs/sha256"}
+      }
+    },
+    "chunking": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["chunk_size", "id_space", "ordering", "serialization", "unit"],
+      "properties": {
+        "chunk_size": {"const": 300},
+        "id_space": {"const": "zero_based_integer_chunk_ordinal"},
+        "ordering": {"const": "path_then_file_chunk_index"},
+        "serialization": {"const": "strip_split_whitespace_join"},
+        "unit": {"const": "whitespace_token"}
+      }
+    },
+    "chunks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["chunk_id", "path", "index", "content", "content_sha256", "token_count"],
+        "properties": {
+          "chunk_id": {"type": "integer", "minimum": 0},
+          "path": {"$ref": "#/$defs/path"},
+          "index": {"type": "integer", "minimum": 0},
+          "content": {"type": "string", "minLength": 1},
+          "content_sha256": {"$ref": "#/$defs/sha256"},
+          "token_count": {"type": "integer", "minimum": 1, "maximum": 300}
+        }
+      }
+    },
+    "scopes": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 2,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "candidate_scope",
+          "corpus_ordinals",
+          "corpus_sha256",
+          "method",
+          "query",
+          "query_sha256",
+          "retrieval_allowed_files",
+          "scope_sha256"
+        ],
+        "properties": {
+          "candidate_scope": {
+            "oneOf": [
+              {"type": "null"},
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "allowed_files",
+                  "current_module_id",
+                  "external_budget",
+                  "intent",
+                  "mode",
+                  "replay_manifest_sha256"
+                ],
+                "properties": {
+                  "allowed_files": {
+                    "type": "array",
+                    "items": {"$ref": "#/$defs/path"},
+                    "uniqueItems": true
+                  },
+                  "current_module_id": {
+                    "oneOf": [{"type": "null"}, {"$ref": "#/$defs/nonempty"}]
+                  },
+                  "external_budget": {"type": "integer", "minimum": 0},
+                  "intent": {"type": "string"},
+                  "mode": {"enum": ["scope_only", "scope_intent", "full_archgen"]},
+                  "replay_manifest_sha256": {"$ref": "#/$defs/sha256"}
+                }
+              }
+            ]
+          },
+          "corpus_ordinals": {
+            "type": "array",
+            "items": {"type": "integer", "minimum": 0},
+            "uniqueItems": true
+          },
+          "corpus_sha256": {"$ref": "#/$defs/sha256"},
+          "method": {"enum": ["reacc", "reacc_archgen"]},
+          "query": {"type": "string"},
+          "query_sha256": {"$ref": "#/$defs/sha256"},
+          "retrieval_allowed_files": {
+            "type": "array",
+            "items": {"$ref": "#/$defs/path"},
+            "uniqueItems": true
+          },
+          "scope_sha256": {"$ref": "#/$defs/sha256"}
+        }
+      }
+    },
+    "target_exclusion_audit": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "candidate_paths_before_load",
+        "current_target_chunk_count",
+        "current_target_in_loaded_paths",
+        "current_target_in_requested_paths",
+        "exclude_before_read",
+        "loaded_path_count",
+        "loaded_paths",
+        "loaded_paths_sha256",
+        "passed",
+        "target_path",
+        "target_was_path_only_during_revision"
+      ],
+      "properties": {
+        "candidate_paths_before_load": {
+          "type": "array",
+          "items": {"$ref": "#/$defs/path"},
+          "uniqueItems": true
+        },
+        "current_target_chunk_count": {"const": 0},
+        "current_target_in_loaded_paths": {"const": false},
+        "current_target_in_requested_paths": {"const": false},
+        "exclude_before_read": {"const": true},
+        "loaded_path_count": {"type": "integer", "minimum": 0},
+        "loaded_paths": {
+          "type": "array",
+          "items": {"$ref": "#/$defs/path"},
+          "uniqueItems": true
+        },
+        "loaded_paths_sha256": {"$ref": "#/$defs/sha256"},
+        "passed": {"const": true},
+        "target_path": {"$ref": "#/$defs/path"},
+        "target_was_path_only_during_revision": {"const": true}
+      }
+    }
+  },
+  "$defs": {
+    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "nonempty": {"type": "string", "minLength": 1, "pattern": "^[^\\u0000-\\u001f\\u007f]+$"},
+    "path": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^(?!/)(?!.*(?:^|/)\\.{1,2}(?:/|$))(?!.*\\\\)[^\\u0000-\\u001f\\u007f]+$"
+    }
+  }
+}

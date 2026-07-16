@@ -1,0 +1,7 @@
+dataset:
+  name: crosscodeeval
+  language: java
+  task_file: data/completion_tasks/java/line_completion.jsonl
+  repositories_root: data/repositories
+  expected_tasks: 2139
+  source_revision: crosscodeeval-local-snapshot

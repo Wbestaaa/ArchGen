@@ -1,0 +1,7 @@
+methods:
+  - name: hcp
+    profile: unixcoder_smoke
+    fidelity: adapted
+    retrieval_top_k: 5
+    context_tokens: 4096
+    chunk_tokens: 300

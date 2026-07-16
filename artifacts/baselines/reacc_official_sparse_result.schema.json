@@ -1,0 +1,92 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://archgen.local/schemas/reacc_official_sparse_result.schema.json",
+  "title": "Controlled integer-ID output from pinned official ReACC sparse retrieval",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "source_revision",
+    "input_pack_sha256",
+    "task",
+    "backend_id",
+    "backend_version",
+    "backend_config_sha256",
+    "queries"
+  ],
+  "properties": {
+    "schema": {"const": "archgen.reacc.official-sparse-result/v1"},
+    "source_revision": {"const": "5d998ffdf5599cbd1ed36bf56adeadb573eb8c78"},
+    "input_pack_sha256": {"$ref": "#/$defs/sha256"},
+    "task": {"$ref": "#/$defs/task"},
+    "backend_id": {"const": "beir-elasticsearch-bm25"},
+    "backend_version": {"$ref": "#/$defs/nonempty"},
+    "backend_config_sha256": {"$ref": "#/$defs/sha256"},
+    "queries": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"$ref": "#/$defs/query"}
+    }
+  },
+  "$defs": {
+    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "nonempty": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[^\\s\\u0000-\\u001f\\u007f](?:[^\\u0000-\\u001f\\u007f]*[^\\s\\u0000-\\u001f\\u007f])?$"
+    },
+    "task": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["repository", "task_id", "repository_revision", "task_hash", "view_hash"],
+      "properties": {
+        "repository": {"$ref": "#/$defs/nonempty"},
+        "task_id": {"$ref": "#/$defs/nonempty"},
+        "repository_revision": {"$ref": "#/$defs/nonempty"},
+        "task_hash": {"$ref": "#/$defs/sha256"},
+        "view_hash": {"$ref": "#/$defs/sha256"}
+      }
+    },
+    "query": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "method",
+        "scope_sha256",
+        "query_sha256",
+        "corpus_sha256",
+        "corpus_chunk_ids",
+        "candidate_depth",
+        "actual_returned_count",
+        "returned"
+      ],
+      "properties": {
+        "method": {"enum": ["reacc", "reacc_archgen"]},
+        "scope_sha256": {"$ref": "#/$defs/sha256"},
+        "query_sha256": {"$ref": "#/$defs/sha256"},
+        "corpus_sha256": {"$ref": "#/$defs/sha256"},
+        "corpus_chunk_ids": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {"type": "integer", "minimum": 0}
+        },
+        "candidate_depth": {"const": 1000},
+        "actual_returned_count": {"type": "integer", "minimum": 0},
+        "returned": {
+          "type": "array",
+          "items": {"$ref": "#/$defs/hit"}
+        }
+      }
+    },
+    "hit": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["rank", "chunk_id", "score"],
+      "properties": {
+        "rank": {"type": "integer", "minimum": 1},
+        "chunk_id": {"type": "integer", "minimum": 0},
+        "score": {"type": "number"}
+      }
+    }
+  }
+}

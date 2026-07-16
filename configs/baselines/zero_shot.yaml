@@ -1,0 +1,7 @@
+methods:
+  - name: zero_shot
+    profile: task_original_prefix
+    fidelity: native
+    retrieval_top_k: 0
+    context_tokens: 4096
+    chunk_tokens: 300

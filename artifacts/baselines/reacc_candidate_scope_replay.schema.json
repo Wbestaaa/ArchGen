@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://archgen.local/schemas/reacc_candidate_scope_replay.schema.json",
+  "title": "Checksum-pinned exact ArchGen candidate scopes for ReACC",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "scope_protocol_fingerprint",
+    "producer_config_fingerprint",
+    "dataset_sha256",
+    "entries"
+  ],
+  "properties": {
+    "schema": {"const": "archgen.reacc.candidate-scope-replay/v1"},
+    "scope_protocol_fingerprint": {"$ref": "#/$defs/sha256"},
+    "producer_config_fingerprint": {"$ref": "#/$defs/sha256"},
+    "dataset_sha256": {"$ref": "#/$defs/sha256"},
+    "entries": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "repository",
+          "task_id",
+          "repository_revision",
+          "view_hash",
+          "mode",
+          "current_module_id",
+          "intent",
+          "external_budget",
+          "allowed_files"
+        ],
+        "properties": {
+          "repository": {"$ref": "#/$defs/nonempty"},
+          "task_id": {"$ref": "#/$defs/nonempty"},
+          "repository_revision": {"$ref": "#/$defs/nonempty"},
+          "view_hash": {"$ref": "#/$defs/sha256"},
+          "mode": {"enum": ["scope_only", "scope_intent", "full_archgen"]},
+          "current_module_id": {
+            "oneOf": [{"type": "null"}, {"$ref": "#/$defs/nonempty"}]
+          },
+          "intent": {"type": "string"},
+          "external_budget": {"type": "integer", "minimum": 0},
+          "allowed_files": {
+            "type": "array",
+            "items": {"$ref": "#/$defs/path"},
+            "uniqueItems": true
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "nonempty": {"type": "string", "minLength": 1, "pattern": "^[^\\u0000-\\u001f\\u007f]+$"},
+    "path": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^(?!/)(?!.*(?:^|/)\\.{1,2}(?:/|$))(?!.*\\\\)[^\\u0000-\\u001f\\u007f]+$"
+    }
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://archgen.local/schemas/reacc_official_result_conversion_receipt.schema.json",
+  "title": "Immutable provenance for controlled official ReACC raw-to-v2 conversion",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "source_revision",
+    "converter_version",
+    "input_pack",
+    "raw_results",
+    "v2_artifacts",
+    "identities"
+  ],
+  "properties": {
+    "schema": {"const": "archgen.reacc.official-result-conversion-receipt/v1"},
+    "source_revision": {"const": "5d998ffdf5599cbd1ed36bf56adeadb573eb8c78"},
+    "converter_version": {"const": "archgen-reacc-official-result-converter-v1"},
+    "input_pack": {"$ref": "#/$defs/file"},
+    "raw_results": {"$ref": "#/$defs/pair"},
+    "v2_artifacts": {"$ref": "#/$defs/pair"},
+    "identities": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["dense", "sparse"],
+      "properties": {
+        "dense": {"$ref": "#/$defs/denseIdentity"},
+        "sparse": {"$ref": "#/$defs/sparseIdentity"}
+      }
+    }
+  },
+  "$defs": {
+    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "identity": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[^\\s\\u0000-\\u001f\\u007f](?:[^\\u0000-\\u001f\\u007f]*[^\\s\\u0000-\\u001f\\u007f])?$"
+    },
+    "path": {
+      "type": "string",
+      "minLength": 6,
+      "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.(?:/|$))(?!.*(?:^|/)\\.env(?:\\.[^/]*)?(?:/|$))(?!.*\\\\)(?!.*//)(?!.*(?:^|/)\\.(?:/|$))[^\\u0000-\\u001f\\u007f]+\\.json$"
+    },
+    "file": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "sha256"],
+      "properties": {
+        "path": {"$ref": "#/$defs/path"},
+        "sha256": {"$ref": "#/$defs/sha256"}
+      }
+    },
+    "pair": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["dense", "sparse"],
+      "properties": {
+        "dense": {"$ref": "#/$defs/file"},
+        "sparse": {"$ref": "#/$defs/file"}
+      }
+    },
+    "denseIdentity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "backend_id",
+        "backend_version",
+        "model_id",
+        "model_revision",
+        "model_checksum_sha256"
+      ],
+      "properties": {
+        "backend_id": {"const": "faiss-index-flat-ip-max8"},
+        "backend_version": {"$ref": "#/$defs/identity"},
+        "model_id": {"const": "microsoft/reacc-py-retriever"},
+        "model_revision": {"$ref": "#/$defs/identity"},
+        "model_checksum_sha256": {"$ref": "#/$defs/sha256"}
+      }
+    },
+    "sparseIdentity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["backend_id", "backend_version", "backend_config_sha256"],
+      "properties": {
+        "backend_id": {"const": "beir-elasticsearch-bm25"},
+        "backend_version": {"$ref": "#/$defs/identity"},
+        "backend_config_sha256": {"$ref": "#/$defs/sha256"}
+      }
+    }
+  }
+}

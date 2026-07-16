@@ -1,0 +1,181 @@
+{
+  "schema_version": 1,
+  "lock": {
+    "path": "requirements.lock",
+    "sha256": "59ba6928fc96d71cd95b23477289ab88369040a5b3be9ebf6e1afd01886b1b79"
+  },
+  "target": {
+    "implementation": "cpython",
+    "python_version": "3.12",
+    "platform_system": "Linux",
+    "platform_machine": "x86_64"
+  },
+  "source_environment": {
+    "python_full_version": "3.12.3",
+    "pip_version": "24.3.1",
+    "include_system_site_packages": true
+  },
+  "build_environment": {
+    "isolation": "pep517-build-isolation",
+    "setuptools_version": "83.0.0",
+    "runtime_setuptools_version": "68.1.2"
+  },
+  "declarations": {
+    "environment.yml": "6894394dcc69e9d010711a1cb0bdcfd99278b33741f07b0796b928e5518bdb08",
+    "pyproject.toml": "b06a01a38b213c5b861f740937430014e5d7f71ea5ba8cbcc0d668131be15bd4",
+    "requirements-dev.txt": "de66f6c6c945fd81fb3cdc914b9335551cf7b08308ed4d0ef68913e05c9b5b7e",
+    "requirements.txt": "c9c04b1f39bc675141f8fe2aaa2de20a79b288705173c420d69b536ab35a4af6"
+  },
+  "default_profiles": [
+    "dev",
+    "models",
+    "runtime"
+  ],
+  "profiles": {
+    "runtime": {
+      "roots": [
+        "fuzzywuzzy",
+        "networkx",
+        "numpy",
+        "openai",
+        "packaging",
+        "pydantic",
+        "python-levenshtein",
+        "pyyaml",
+        "rank-bm25",
+        "tiktoken",
+        "tree-sitter",
+        "tree-sitter-java",
+        "tree-sitter-python"
+      ],
+      "packages": [
+        "annotated-types",
+        "anyio",
+        "certifi",
+        "charset-normalizer",
+        "distro",
+        "fuzzywuzzy",
+        "h11",
+        "httpcore",
+        "httpx",
+        "idna",
+        "jiter",
+        "levenshtein",
+        "networkx",
+        "numpy",
+        "openai",
+        "packaging",
+        "pydantic",
+        "pydantic-core",
+        "python-levenshtein",
+        "pyyaml",
+        "rank-bm25",
+        "rapidfuzz",
+        "regex",
+        "requests",
+        "sniffio",
+        "tiktoken",
+        "tqdm",
+        "tree-sitter",
+        "tree-sitter-java",
+        "tree-sitter-python",
+        "typing-extensions",
+        "typing-inspection",
+        "urllib3"
+      ]
+    },
+    "models": {
+      "roots": [
+        "torch",
+        "transformers"
+      ],
+      "packages": [
+        "certifi",
+        "charset-normalizer",
+        "filelock",
+        "fsspec",
+        "hf-xet",
+        "huggingface-hub",
+        "idna",
+        "jinja2",
+        "markupsafe",
+        "mpmath",
+        "networkx",
+        "numpy",
+        "nvidia-cublas-cu12",
+        "nvidia-cuda-cupti-cu12",
+        "nvidia-cuda-nvrtc-cu12",
+        "nvidia-cuda-runtime-cu12",
+        "nvidia-cudnn-cu12",
+        "nvidia-cufft-cu12",
+        "nvidia-cufile-cu12",
+        "nvidia-curand-cu12",
+        "nvidia-cusolver-cu12",
+        "nvidia-cusparse-cu12",
+        "nvidia-cusparselt-cu12",
+        "nvidia-nccl-cu12",
+        "nvidia-nvjitlink-cu12",
+        "nvidia-nvshmem-cu12",
+        "nvidia-nvtx-cu12",
+        "packaging",
+        "pyyaml",
+        "regex",
+        "requests",
+        "safetensors",
+        "setuptools",
+        "sympy",
+        "tokenizers",
+        "torch",
+        "tqdm",
+        "transformers",
+        "triton",
+        "typing-extensions",
+        "urllib3"
+      ]
+    },
+    "dev": {
+      "roots": [
+        "mypy",
+        "pytest",
+        "pytest-cov",
+        "ruff",
+        "types-pyyaml"
+      ],
+      "packages": [
+        "ast-serialize",
+        "coverage",
+        "iniconfig",
+        "librt",
+        "mypy",
+        "mypy-extensions",
+        "packaging",
+        "pathspec",
+        "pluggy",
+        "pygments",
+        "pytest",
+        "pytest-cov",
+        "ruff",
+        "types-pyyaml",
+        "typing-extensions"
+      ]
+    },
+    "reporting": {
+      "roots": [
+        "matplotlib"
+      ],
+      "packages": [
+        "contourpy",
+        "cycler",
+        "fonttools",
+        "kiwisolver",
+        "matplotlib",
+        "numpy",
+        "packaging",
+        "pillow",
+        "pyparsing",
+        "python-dateutil",
+        "six"
+      ]
+    }
+  }
+}

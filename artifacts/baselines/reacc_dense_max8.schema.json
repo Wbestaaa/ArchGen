@@ -1,0 +1,115 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://archgen.local/schemas/reacc_dense_max8.schema.json",
+  "title": "ArchGen exact official ReACC eight-vector dense returned-list artifact",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "source_revision",
+    "repository_revision",
+    "backend_id",
+    "backend_version",
+    "model_id",
+    "model_revision",
+    "model_checksum_sha256",
+    "vector_count",
+    "chunks",
+    "queries"
+  ],
+  "properties": {
+    "schema": {"const": "archgen.reacc.dense-scores-8-vector/v2"},
+    "source_revision": {"const": "5d998ffdf5599cbd1ed36bf56adeadb573eb8c78"},
+    "repository_revision": {"$ref": "#/$defs/canonicalString"},
+    "backend_id": {"const": "faiss-index-flat-ip-max8"},
+    "backend_version": {"$ref": "#/$defs/canonicalString"},
+    "model_id": {"const": "microsoft/reacc-py-retriever"},
+    "model_revision": {"$ref": "#/$defs/canonicalString"},
+    "model_checksum_sha256": {"$ref": "#/$defs/sha256"},
+    "vector_count": {"const": 8},
+    "chunks": {
+      "type": "array",
+      "uniqueItems": true,
+      "$comment": "The loader also requires canonical path/index order and unique path/index keys.",
+      "items": {"$ref": "#/$defs/chunk"}
+    },
+    "queries": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "$comment": "Every row seals one exact scoped corpus and the ordered FAISS vector-hit list before document de-duplication.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "query_sha256",
+          "corpus_sha256",
+          "corpus_ordinals",
+          "vector_candidate_depth",
+          "actual_vector_hit_count",
+          "scores",
+          "vector_hits"
+        ],
+        "properties": {
+          "query_sha256": {"$ref": "#/$defs/sha256"},
+          "corpus_sha256": {"$ref": "#/$defs/sha256"},
+          "corpus_ordinals": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {"type": "integer", "minimum": 0}
+          },
+          "vector_candidate_depth": {"const": 100},
+          "actual_vector_hit_count": {"type": "integer", "minimum": 0},
+          "scores": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "minItems": 8,
+              "maxItems": 8,
+              "items": {"type": "number"}
+            }
+          },
+          "vector_hits": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {"$ref": "#/$defs/vectorHit"}
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "canonicalString": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[^\\s\\u0000-\\u001f\\u007f](?:[^\\u0000-\\u001f\\u007f]*[^\\s\\u0000-\\u001f\\u007f])?$"
+    },
+    "relativePath": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^(?!/)(?![^/]:)(?!.*\\\\)(?!.*//)(?!.*(?:^|/)\\.{1,2}(?:/|$))[^\\s\\u0000-\\u001f\\u007f](?:[^\\u0000-\\u001f\\u007f]*[^\\s\\u0000-\\u001f\\u007f])?$"
+    },
+    "chunk": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "index", "content_sha256"],
+      "properties": {
+        "path": {"$ref": "#/$defs/relativePath"},
+        "index": {"type": "integer", "minimum": 0},
+        "content_sha256": {"$ref": "#/$defs/sha256"}
+      }
+    },
+    "vectorHit": {
+      "type": "object",
+      "additionalProperties": false,
+      "$comment": "The official D/I arrays expose ordered score plus repeated chunk ID, not an observable within-chunk vector ordinal.",
+      "required": ["rank", "chunk_ordinal", "score"],
+      "properties": {
+        "rank": {"type": "integer", "minimum": 1},
+        "chunk_ordinal": {"type": "integer", "minimum": 0},
+        "score": {"type": "number"}
+      }
+    }
+  }
+}

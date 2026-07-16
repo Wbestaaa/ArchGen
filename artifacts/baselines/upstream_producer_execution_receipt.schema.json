@@ -1,0 +1,185 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://archgen.local/schemas/upstream_producer_execution_receipt.schema.json",
+  "title": "Immutable isolated upstream producer execution receipt",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema", "runner_version", "producer_kind", "status", "started_at", "finished_at",
+    "wall_seconds", "timing", "checkout", "input_pack", "dependencies", "identity", "command",
+    "environment", "process", "outputs", "error"
+  ],
+  "properties": {
+    "schema": {"const": "archgen.upstream-producer.execution-receipt/v1"},
+    "runner_version": {"const": "archgen-upstream-producer-runner-v1"},
+    "producer_kind": {"enum": ["reacc", "infercom"]},
+    "status": {"enum": ["success", "failed"]},
+    "started_at": {"type": "string", "format": "date-time"},
+    "finished_at": {"type": "string", "format": "date-time"},
+    "wall_seconds": {"type": "number", "minimum": 0},
+    "timing": {"$ref": "#/$defs/timing"},
+    "checkout": {"$ref": "#/$defs/checkout"},
+    "input_pack": {"$ref": "#/$defs/inputPack"},
+    "dependencies": {"$ref": "#/$defs/dependencies"},
+    "identity": {"$ref": "#/$defs/identity"},
+    "command": {"$ref": "#/$defs/command"},
+    "environment": {"$ref": "#/$defs/environment"},
+    "process": {"$ref": "#/$defs/process"},
+    "outputs": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 2,
+      "items": {"$ref": "#/$defs/output"}
+    },
+    "error": {
+      "oneOf": [
+        {"type": "null"},
+        {"$ref": "#/$defs/error"}
+      ]
+    }
+  },
+  "$defs": {
+    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "optionalSha256": {"oneOf": [{"type": "null"}, {"$ref": "#/$defs/sha256"}]},
+    "revision": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+    "optionalRevision": {"oneOf": [{"type": "null"}, {"$ref": "#/$defs/revision"}]},
+    "text": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[^\\s\\u0000-\\u001f\\u007f](?:[^\\u0000-\\u001f\\u007f]*[^\\s\\u0000-\\u001f\\u007f])?$"
+    },
+    "checkout": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "path", "expected_revision", "observed_revision", "clean",
+        "expected_archive_sha256", "observed_archive_sha256"
+      ],
+      "properties": {
+        "path": {"$ref": "#/$defs/text"},
+        "expected_revision": {"$ref": "#/$defs/revision"},
+        "observed_revision": {"$ref": "#/$defs/optionalRevision"},
+        "clean": {"type": ["boolean", "null"]},
+        "expected_archive_sha256": {"$ref": "#/$defs/sha256"},
+        "observed_archive_sha256": {"$ref": "#/$defs/optionalSha256"}
+      }
+    },
+    "timing": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["classification", "clock", "boundary", "total_wall_seconds", "producer_wall_seconds"],
+      "properties": {
+        "classification": {"const": "fine_offline_external_preparation"},
+        "clock": {"const": "monotonic_wall"},
+        "boundary": {"const": "accepted_request_to_validated_bundle_before_publication"},
+        "total_wall_seconds": {"type": "number", "minimum": 0},
+        "producer_wall_seconds": {"type": ["number", "null"], "minimum": 0}
+      }
+    },
+    "inputPack": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "expected_sha256", "observed_sha256"],
+      "properties": {
+        "path": {"$ref": "#/$defs/text"},
+        "expected_sha256": {"$ref": "#/$defs/sha256"},
+        "observed_sha256": {"$ref": "#/$defs/optionalSha256"}
+      }
+    },
+    "dependencies": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["dependency_id", "lock_path", "expected_lock_sha256", "observed_lock_sha256"],
+      "properties": {
+        "dependency_id": {"$ref": "#/$defs/text"},
+        "lock_path": {"$ref": "#/$defs/text"},
+        "expected_lock_sha256": {"$ref": "#/$defs/sha256"},
+        "observed_lock_sha256": {"$ref": "#/$defs/optionalSha256"}
+      }
+    },
+    "model": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["model_id", "model_revision", "model_checksum_sha256"],
+      "properties": {
+        "model_id": {"$ref": "#/$defs/text"},
+        "model_revision": {"$ref": "#/$defs/text"},
+        "model_checksum_sha256": {"$ref": "#/$defs/sha256"}
+      }
+    },
+    "backend": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["role", "backend_id", "backend_version", "backend_config_sha256"],
+      "properties": {
+        "role": {"enum": ["dense", "sparse", "summary"]},
+        "backend_id": {"$ref": "#/$defs/text"},
+        "backend_version": {"$ref": "#/$defs/text"},
+        "backend_config_sha256": {"$ref": "#/$defs/optionalSha256"}
+      }
+    },
+    "identity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["model", "backends"],
+      "properties": {
+        "model": {"$ref": "#/$defs/model"},
+        "backends": {"type": "array", "minItems": 1, "maxItems": 2, "items": {"$ref": "#/$defs/backend"}}
+      }
+    },
+    "command": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["argv", "argv_sha256", "executable", "executable_sha256", "shell"],
+      "properties": {
+        "argv": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/text"}},
+        "argv_sha256": {"$ref": "#/$defs/optionalSha256"},
+        "executable": {"oneOf": [{"type": "null"}, {"$ref": "#/$defs/text"}]},
+        "executable_sha256": {"$ref": "#/$defs/optionalSha256"},
+        "shell": {"const": false}
+      }
+    },
+    "environment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["policy", "fixed_keys", "allowed_keys", "dotenv_loaded"],
+      "properties": {
+        "policy": {"const": "constructed_minimal_allowlist"},
+        "fixed_keys": {"type": "array", "uniqueItems": true, "items": {"type": "string", "pattern": "^[A-Z][A-Z0-9_]*$"}},
+        "allowed_keys": {"type": "array", "uniqueItems": true, "items": {"type": "string", "pattern": "^[A-Z][A-Z0-9_]*$"}},
+        "dotenv_loaded": {"const": false}
+      }
+    },
+    "process": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["exit_code", "timed_out", "wall_seconds", "stdout", "stderr"],
+      "properties": {
+        "exit_code": {"type": ["integer", "null"]},
+        "timed_out": {"type": ["boolean", "null"]},
+        "wall_seconds": {"type": ["number", "null"], "minimum": 0},
+        "stdout": {"const": "discarded"},
+        "stderr": {"const": "discarded"}
+      }
+    },
+    "output": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["role", "path", "sha256", "size_bytes", "validated", "published"],
+      "properties": {
+        "role": {"enum": ["dense", "sparse", "raw"]},
+        "path": {"$ref": "#/$defs/text"},
+        "sha256": {"$ref": "#/$defs/optionalSha256"},
+        "size_bytes": {"type": ["integer", "null"], "minimum": 0},
+        "validated": {"type": "boolean"},
+        "published": {"type": "boolean"}
+      }
+    },
+    "error": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["code", "message"],
+      "properties": {"code": {"$ref": "#/$defs/text"}, "message": {"$ref": "#/$defs/text"}}
+    }
+  }
+}

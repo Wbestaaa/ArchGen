@@ -1,0 +1,72 @@
+include:
+  - ../datasets/crosscodeeval_python.yaml
+  - ../archgen/scope_only.yaml
+experiment_name: crosscodeeval_python_main
+tokenizer:
+  snapshot_sha256: 11a6227b465280258e30fd9b2b3de2dbd869170a8a7704b7e3ecd740fc72a847
+embedding:
+  revision: microsoft-unixcoder-base-local-sha256-6732b60037b0
+  checkpoint_sha256: 6732b60037b086557e4c731c3748c99b4fec735d9ffe3c4c70061fd142e6b9d9
+  checkpoint_tree_sha256: 3ac15e4d2a1f67fbf649b3b91f2d256c45b663c79add792b69f7c889cea8c8a8
+static_analysis:
+  python_source_tree_sha256: df459e7f1c15bdd89811ee76c2d72154a7b846d3b90e0a0848acdbdcbb2c923f
+# Intentionally unresolved until the isolated producers and deterministic
+# converters have emitted reviewed, checksum-pinned formal evidence.
+upstream_producer_receipts:
+  reacc: null
+  infercom: null
+methods:
+  - {name: zero_shot, profile: task_original_prefix, fidelity: native, retrieval_top_k: 0}
+  - {name: infile_only, profile: prefix_only, fidelity: native, retrieval_top_k: 0}
+  - {name: random_all, profile: deterministic_without_replacement, fidelity: native}
+  - name: reacc
+    profile: official_python
+    fidelity: upstream
+    options:
+      artifact_lock_manifest: artifacts/baselines/reacc_python/artifact-lock.json
+      dense_artifact: artifacts/baselines/reacc_python/{repository}/{task_id}.dense.json
+      sparse_artifact: artifacts/baselines/reacc_python/{repository}/{task_id}.sparse.json
+  - name: infercom
+    profile: draft_uer_fsr_api
+    fidelity: upstream
+    options:
+      artifact_lock_manifest: artifacts/baselines/infercom_python/artifact-lock.json
+      draft_artifact: artifacts/baselines/infercom_python/draft-replay.json
+      draft_mode: live_verify
+      draft_provider_id: deepseek-official
+      summary_artifact: artifacts/baselines/infercom_python/{repository}/{task_id}.summaries.json
+  - name: hcp
+    profile: upstream
+    fidelity: upstream
+    retrieval_top_k: 5
+    options: {embedding_model: text-embedding-ada-002, embedding_api_key_env: HCP_EMBEDDING_API_KEY, embedding_timeout_seconds: 60.0, embedding_max_retries: 4, embedding_retry_min_seconds: 1.0, embedding_retry_max_seconds: 20.0, top_p: 0.1}
+  - name: reacc_archgen
+    profile: official_python
+    fidelity: upstream
+    options:
+      artifact_lock_manifest: artifacts/baselines/reacc_python/artifact-lock.json
+      dense_artifact: artifacts/baselines/reacc_python/{repository}/{task_id}.dense.json
+      sparse_artifact: artifacts/baselines/reacc_python/{repository}/{task_id}.sparse.json
+  - name: infercom_archgen
+    profile: draft_uer_fsr_api
+    fidelity: upstream
+    options:
+      artifact_lock_manifest: artifacts/baselines/infercom_python/artifact-lock.json
+      draft_artifact: artifacts/baselines/infercom_python/draft-replay.json
+      draft_mode: live_verify
+      draft_provider_id: deepseek-official
+      summary_artifact: artifacts/baselines/infercom_python/{repository}/{task_id}.summaries.json
+  - name: hcp_archgen
+    profile: upstream
+    fidelity: upstream
+    retrieval_top_k: 5
+    options: {embedding_model: text-embedding-ada-002, embedding_api_key_env: HCP_EMBEDDING_API_KEY, embedding_timeout_seconds: 60.0, embedding_max_retries: 4, embedding_retry_min_seconds: 1.0, embedding_retry_max_seconds: 20.0, top_p: 0.1}
+runtime:
+  seed: 42
+  workers: 4
+  output_dir: runs
+  no_api: false
+  dry_run: false
+  max_cost_usd: 0.0
+  warmup_runs: 0
+  repetitions: 1

@@ -1,0 +1,8 @@
+archgen_mode: scope_only
+coarse:
+  lambda: 0.5
+  budget: auto
+  alpha: 0.5
+  b_min: 1
+  b_max: 5
+  rho: 0.5

@@ -1,0 +1,11 @@
+name: archgen
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - pip>=24
+  - openjdk=17
+  - git
+  - pip:
+      - -r requirements.lock
+      - -e .[models,evaluation,dev]

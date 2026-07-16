@@ -1,0 +1,11 @@
+kind: sweep
+name: hcp_archgen_fixed_k
+base_configs:
+  - ../full/crosscodeeval_python.yaml
+  - ../full/crosscodeeval_java.yaml
+method: hcp_archgen
+parameter: coarse.budget
+values: [0, 1, 2, 3, 4, 5, auto]
+fixed:
+  coarse.lambda: 0.5
+metrics: [ID-F1, Fine Retrieval]

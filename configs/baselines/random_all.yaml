@@ -1,0 +1,7 @@
+methods:
+  - name: random_all
+    profile: deterministic_without_replacement
+    fidelity: native
+    retrieval_top_k: 4
+    context_tokens: 4096
+    chunk_tokens: 300

@@ -1,0 +1,92 @@
+# ArchGen resolved Python dependency lock.
+#
+# Target: CPython 3.12 on Linux x86_64.  Every active requirement is an exact
+# pin; platform-specific PyTorch dependencies retain explicit PEP 508 markers.
+# The profile membership and this file's SHA-256 are sealed by
+# dependency-lock.json.  The reporting profile is resolved here even though
+# matplotlib was not installed in the source audit environment.
+
+annotated-types==0.7.0
+anyio==4.12.1
+ast-serialize==0.6.0
+certifi==2026.1.4
+charset-normalizer==3.4.4
+contourpy==1.3.3
+coverage==7.15.1
+cycler==0.12.1
+distro==1.9.0
+filelock==3.20.2
+fonttools==4.61.1
+fsspec==2025.12.0
+fuzzywuzzy==0.18.0
+h11==0.16.0
+hf-xet==1.2.0
+httpcore==1.0.9
+httpx==0.28.1
+huggingface-hub==0.36.0
+idna==3.11
+iniconfig==2.3.0
+jinja2==3.1.2
+jiter==0.13.0
+kiwisolver==1.4.9
+levenshtein==0.27.3
+librt==0.13.0 ; platform_python_implementation != "PyPy"
+markupsafe==2.1.5
+matplotlib==3.11.0
+mpmath==1.3.0
+mypy==2.3.0
+mypy-extensions==1.1.0
+networkx==3.6.1
+numpy==1.26.4
+nvidia-cublas-cu12==12.8.4.1 ; platform_system == "Linux" and platform_machine == "x86_64"
+nvidia-cuda-cupti-cu12==12.8.90 ; platform_system == "Linux" and platform_machine == "x86_64"
+nvidia-cuda-nvrtc-cu12==12.8.93 ; platform_system == "Linux" and platform_machine == "x86_64"
+nvidia-cuda-runtime-cu12==12.8.90 ; platform_system == "Linux" and platform_machine == "x86_64"
+nvidia-cudnn-cu12==9.10.2.21 ; platform_system == "Linux" and platform_machine == "x86_64"
+nvidia-cufft-cu12==11.3.3.83 ; platform_system == "Linux" and platform_machine == "x86_64"
+nvidia-cufile-cu12==1.13.1.3 ; platform_system == "Linux" and platform_machine == "x86_64"
+nvidia-curand-cu12==10.3.9.90 ; platform_system == "Linux" and platform_machine == "x86_64"
+nvidia-cusolver-cu12==11.7.3.90 ; platform_system == "Linux" and platform_machine == "x86_64"
+nvidia-cusparse-cu12==12.5.8.93 ; platform_system == "Linux" and platform_machine == "x86_64"
+nvidia-cusparselt-cu12==0.7.1 ; platform_system == "Linux" and platform_machine == "x86_64"
+nvidia-nccl-cu12==2.27.5 ; platform_system == "Linux" and platform_machine == "x86_64"
+nvidia-nvjitlink-cu12==12.8.93 ; platform_system == "Linux" and platform_machine == "x86_64"
+nvidia-nvshmem-cu12==3.3.20 ; platform_system == "Linux" and platform_machine == "x86_64"
+nvidia-nvtx-cu12==12.8.90 ; platform_system == "Linux" and platform_machine == "x86_64"
+openai==2.24.0
+packaging==26.0
+pathspec==1.1.1
+pillow==12.1.0
+pluggy==1.6.0
+pydantic==2.12.5
+pydantic-core==2.41.5
+pygments==2.17.2
+pyparsing==3.3.2
+pytest==9.1.1
+pytest-cov==7.1.0
+python-dateutil==2.9.0.post0
+python-levenshtein==0.27.3
+pyyaml==6.0.1
+rank-bm25==0.2.2
+rapidfuzz==3.14.5
+regex==2025.11.3
+requests==2.32.5
+ruff==0.15.21
+safetensors==0.7.0
+setuptools==68.1.2
+six==1.17.0
+sniffio==1.3.1
+sympy==1.14.0
+tiktoken==0.13.0
+tokenizers==0.22.2
+torch==2.9.1
+tqdm==4.67.1
+transformers==4.57.3
+tree-sitter==0.25.2
+tree-sitter-java==0.23.5
+tree-sitter-python==0.25.0
+triton==3.5.1 ; platform_system == "Linux" and platform_machine == "x86_64"
+types-pyyaml==6.0.12.20260518
+typing-extensions==4.15.0
+typing-inspection==0.4.2
+urllib3==2.6.3

@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://archgen.local/schemas/infercom_summary_raw_results.schema.json",
+  "title": "Controlled raw InferCom summary responses",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "source_revision", "input_pack_sha256", "mode", "model", "backend", "tasks"],
+  "properties": {
+    "schema": {"const": "archgen.infercom.summary-raw-results/v1"},
+    "source_revision": {"const": "423e8c63ce16ca7122f27bc8a03659b4ccfa268d"},
+    "input_pack_sha256": {"$ref": "#/$defs/sha256"},
+    "mode": {"enum": ["full_dataset", "fixture"]},
+    "model": {"$ref": "#/$defs/model"},
+    "backend": {"$ref": "#/$defs/backend"},
+    "tasks": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/task"}}
+  },
+  "$defs": {
+    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "string": {"type": "string", "minLength": 1, "pattern": "^[^\\s\\u0000-\\u001f\\u007f](?:[^\\u0000-\\u001f\\u007f]*[^\\s\\u0000-\\u001f\\u007f])?$"},
+    "model": {
+      "type": "object", "additionalProperties": false,
+      "required": ["model_id", "model_revision", "model_checksum_sha256"],
+      "properties": {"model_id": {"$ref": "#/$defs/string"}, "model_revision": {"$ref": "#/$defs/string"}, "model_checksum_sha256": {"$ref": "#/$defs/sha256"}}
+    },
+    "backend": {
+      "type": "object", "additionalProperties": false,
+      "required": ["backend_id", "backend_version", "backend_config_sha256"],
+      "properties": {"backend_id": {"$ref": "#/$defs/string"}, "backend_version": {"$ref": "#/$defs/string"}, "backend_config_sha256": {"$ref": "#/$defs/sha256"}}
+    },
+    "functionResult": {
+      "type": "object", "additionalProperties": false,
+      "required": ["ordinal", "input_id", "function_id", "body_sha256", "response", "response_sha256"],
+      "properties": {"ordinal": {"type": "integer", "minimum": 0}, "input_id": {"$ref": "#/$defs/sha256"}, "function_id": {"type": "string", "pattern": "^[0-9a-f]{20}$"}, "body_sha256": {"$ref": "#/$defs/sha256"}, "response": {"type": "string", "minLength": 1}, "response_sha256": {"$ref": "#/$defs/sha256"}}
+    },
+    "queryResult": {
+      "type": "object", "additionalProperties": false,
+      "required": ["ordinal", "input_id", "task_id", "code_sha256", "response", "response_sha256"],
+      "properties": {"ordinal": {"type": "integer", "minimum": 0}, "input_id": {"$ref": "#/$defs/sha256"}, "task_id": {"$ref": "#/$defs/string"}, "code_sha256": {"$ref": "#/$defs/sha256"}, "response": {"type": "string", "minLength": 1}, "response_sha256": {"$ref": "#/$defs/sha256"}}
+    },
+    "task": {
+      "type": "object", "additionalProperties": false,
+      "required": ["repository", "task_id", "repository_revision", "task_hash", "view_hash", "functions", "queries"],
+      "properties": {
+        "repository": {"$ref": "#/$defs/string"}, "task_id": {"$ref": "#/$defs/string"}, "repository_revision": {"$ref": "#/$defs/string"}, "task_hash": {"$ref": "#/$defs/sha256"}, "view_hash": {"$ref": "#/$defs/sha256"},
+        "functions": {"type": "array", "items": {"$ref": "#/$defs/functionResult"}},
+        "queries": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/queryResult"}}
+      }
+    }
+  }
+}

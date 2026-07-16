@@ -1,0 +1,11 @@
+kind: sweep
+name: hcp_archgen_lambda
+base_configs:
+  - ../full/crosscodeeval_python.yaml
+  - ../full/crosscodeeval_java.yaml
+method: hcp_archgen
+parameter: coarse.lambda
+values: [0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0]
+fixed:
+  coarse.budget: auto
+metric: ID-F1

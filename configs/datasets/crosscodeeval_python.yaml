@@ -1,0 +1,7 @@
+dataset:
+  name: crosscodeeval
+  language: python
+  task_file: data/completion_tasks/python/line_completion.jsonl
+  repositories_root: data/repositories
+  expected_tasks: 2665
+  source_revision: crosscodeeval-local-snapshot
