@@ -43,6 +43,9 @@ Producer receipts are embedded under `upstream_producer_evidence` and revalidate
 
 `archgen report` defaults to `--profile formal-main`. It requires a sealed manifest, `formal_api`, status `complete`, zero failures, clean committed Git state, a non-placeholder complete dataset revision, complete predictions/metrics, official evaluator identity, root shared-architecture timing, canonical method timing spans, valid six-file method commits, formal fidelity, and the locked nine-method order. It reconstructs `archgen.safety-protocol.v1` from the resolved config and requires identical per-method deviations in both records and commits, so `upstream` cannot hide target/suffix safety changes. It cross-checks the implementation/dependency snapshot with `environment.json` and rechecks tokenizer/checkpoint/ENRE tree/file locks. For Python upstream rows it also recomputes embedded receipt bytes, exact producer/conversion/task-lock coverage and the input→raw→runtime SHA chain, then rechecks scope replay SHA/protocol/mode/full coverage, draft SHA/provider/mode, both `live_verify` timing eligibility rules, and all required model/backend identity locks.
 
+Paid subset runs whose methods are only `native`/`adapted` are labeled
+`api_pilot`, never `formal_api`; the formal-main reporter rejects them.
+
 `--profile formal-ablation` applies the same checks to one `+ArchGen` method per run and aggregates Python/Java points using evaluator task counts. `--profile diagnostic` is the only mode that accepts smoke/subset/embedded development manifests; its artifacts must never be used as paper results.
 
 Reports are write-once, carry their own provenance sidecars, and record all source run IDs/manifests. The reporting layer refuses any input or output below the historical `results/` tree.

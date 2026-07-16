@@ -1,0 +1,28 @@
+include:
+  - ../full/crosscodeeval_python.yaml
+
+# Five-task paid diagnostic. This exercises all five ArchGen stages and all
+# nine methods, but the three external baselines use adapted fidelity and the
+# resulting run must never be reported as a formal paper result.
+experiment_name: crosscodeeval_python_pilot_5
+methods:
+  - {name: zero_shot, profile: task_original_prefix, fidelity: native, retrieval_top_k: 0}
+  - {name: infile_only, profile: prefix_only, fidelity: native, retrieval_top_k: 0}
+  - {name: random_all, profile: deterministic_without_replacement, fidelity: native}
+  - {name: reacc, profile: adapted, fidelity: adapted}
+  - {name: infercom, profile: adapted, fidelity: adapted}
+  - {name: hcp, profile: adapted, fidelity: adapted, retrieval_top_k: 5, options: {top_p: 0.1}}
+  - {name: reacc_archgen, profile: adapted, fidelity: adapted}
+  - {name: infercom_archgen, profile: adapted, fidelity: adapted}
+  - {name: hcp_archgen, profile: adapted, fidelity: adapted, retrieval_top_k: 5, options: {top_p: 0.1}}
+runtime:
+  seed: 42
+  workers: 1
+  output_dir: runs
+  no_api: false
+  dry_run: false
+  # A positive hard limit must be supplied explicitly at launch.
+  max_cost_usd: 0.0
+  warmup_runs: 0
+  repetitions: 1
+  fail_fast: true

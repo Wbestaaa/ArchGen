@@ -4,6 +4,7 @@
 - `baselines/`: Zero-Shot, InFile-Only, Random-All, ReACC, InferCom, and HCP profiles.
 - `archgen/`: `scope_only`, `scope_intent`, and `full_archgen` intervention modes.
 - `full/`: locked nine-method Python and Java main matrices.
+- `pilot/`: paid five-task diagnostics using native/adapted fidelity only.
 - `ablations/`: paper lambda (`0.0..1.0`) and K (`0..5 + Auto`) sweeps.
 - `smoke/`: deterministic one-task Python and Java no-API acceptance runs.
 

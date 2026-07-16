@@ -591,6 +591,14 @@ def _runtime(config: ExperimentConfig, options: RunOptions) -> ResolvedRuntime:
     )
 
 
+def _execution_mode(config: ExperimentConfig, runtime: ResolvedRuntime) -> str:
+    if runtime.no_api:
+        return "no_api_smoke"
+    if any(method.fidelity in {"upstream", "faithful_port"} for method in config.methods):
+        return "formal_api"
+    return "api_pilot"
+
+
 def _selected_records(records: Sequence[DatasetRecord], options: RunOptions) -> list[DatasetRecord]:
     selected_ids = frozenset(options.task_ids)
     if selected_ids:
@@ -2690,7 +2698,7 @@ class ExperimentRunner:
             "failure_count": total_failures,
             "started_at": started_at,
             "finished_at": utc_now(),
-            "execution_mode": "no_api_smoke" if self.runtime.no_api else "formal_api",
+            "execution_mode": _execution_mode(self.config, self.runtime),
             "language": self.config.dataset.language,
             "config": self.config.experiment_name,
             "records": records,
