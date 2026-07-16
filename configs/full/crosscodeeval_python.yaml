@@ -39,7 +39,8 @@ methods:
     profile: upstream
     fidelity: upstream
     retrieval_top_k: 5
-    options: {embedding_model: text-embedding-ada-002, embedding_api_key_env: HCP_EMBEDDING_API_KEY, embedding_timeout_seconds: 60.0, embedding_max_retries: 4, embedding_retry_min_seconds: 1.0, embedding_retry_max_seconds: 20.0, top_p: 0.1}
+    # Official OpenAI model page checked 2026-07-16; recheck before a paid run.
+    options: {embedding_model: text-embedding-ada-002, embedding_api_key_env: HCP_EMBEDDING_API_KEY, cost_per_million_tokens: 0.10, embedding_timeout_seconds: 60.0, embedding_max_retries: 4, embedding_retry_min_seconds: 1.0, embedding_retry_max_seconds: 20.0, top_p: 0.1}
   - name: reacc_archgen
     profile: official_python
     fidelity: upstream
@@ -60,7 +61,8 @@ methods:
     profile: upstream
     fidelity: upstream
     retrieval_top_k: 5
-    options: {embedding_model: text-embedding-ada-002, embedding_api_key_env: HCP_EMBEDDING_API_KEY, embedding_timeout_seconds: 60.0, embedding_max_retries: 4, embedding_retry_min_seconds: 1.0, embedding_retry_max_seconds: 20.0, top_p: 0.1}
+    # Same reviewed upstream embedding contract as the baseline HCP row.
+    options: {embedding_model: text-embedding-ada-002, embedding_api_key_env: HCP_EMBEDDING_API_KEY, cost_per_million_tokens: 0.10, embedding_timeout_seconds: 60.0, embedding_max_retries: 4, embedding_retry_min_seconds: 1.0, embedding_retry_max_seconds: 20.0, top_p: 0.1}
 runtime:
   seed: 42
   workers: 4

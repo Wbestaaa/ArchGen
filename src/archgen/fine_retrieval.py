@@ -713,7 +713,6 @@ def _python_function_records(path: str, text: str) -> tuple[FunctionRecord, ...]
         function_depth: int = 0,
         direct_scope: str = "module",
         decorators: tuple[str, ...] = (),
-        wrapper: Any | None = None,
     ) -> None:
         node_type = getattr(node, "type", "")
         if node_type == "decorated_definition":
@@ -733,7 +732,6 @@ def _python_function_records(path: str, text: str) -> tuple[FunctionRecord, ...]
                 function_depth=function_depth,
                 direct_scope=direct_scope,
                 decorators=decoration,
-                wrapper=node,
             )
             return
         if node_type == "class_definition":
@@ -758,7 +756,10 @@ def _python_function_records(path: str, text: str) -> tuple[FunctionRecord, ...]
             parameter_names = _parameter_names(parameters, source)
             body_node = node.child_by_field_name("body")
             signature = source[node.start_byte : body_node.start_byte].decode("utf-8", errors="replace").strip()
-            function_text = _node_text(wrapper or node, source)
+            upstream_signature = signature.removesuffix(":").rstrip()
+            # InferCom's database stores ``func_def.text`` and its line number,
+            # not the surrounding ``decorated_definition`` wrapper.
+            function_text = _node_text(node, source)
             class_name = containers[-1][0] if containers else ""
             qualified = ".".join((*[name for name, _ in containers], name))
             arguments = f"({', '.join(parameter_names)})"
@@ -778,15 +779,22 @@ def _python_function_records(path: str, text: str) -> tuple[FunctionRecord, ...]
                     prefix = f"{_camel_to_snake(class_name)}.{name}"
                     usage.extend((prefix + arguments, prefix + empty_arguments))
                 class_header = containers[-1][1].splitlines()[-1]
-                info_lines = [class_header]
-                info_lines.extend(f"    {value}" for value in decorators)
-                info_lines.append(f"    {signature}")
-                api_evidence = "\n".join(info_lines)
+                # Preserve the pinned builder's observable formatting,
+                # including its indented blank line when no decorator exists.
+                api_evidence = (
+                    class_header
+                    + "\n    "
+                    + "\n    ".join(decorators)
+                    + "\n    "
+                    + upstream_signature
+                )
             else:
                 stem = path.rsplit("/", 1)[-1].rsplit(".", 1)[0]
                 for prefix in (name, f"{stem}.{name}"):
                     usage.extend((prefix + arguments, prefix + empty_arguments))
-                api_evidence = "\n".join((*decorators, signature))
+                # Upstream top-level ``info`` is the function signature only;
+                # decorators are included only in class API evidence.
+                api_evidence = upstream_signature
             records.append(
                 FunctionRecord(
                     path=path,
@@ -796,8 +804,8 @@ def _python_function_records(path: str, text: str) -> tuple[FunctionRecord, ...]
                     signature=signature,
                     api_evidence=api_evidence,
                     body=function_text,
-                    start_line=_row((wrapper or node).start_point),
-                    end_line=_row((wrapper or node).end_point),
+                    start_line=_row(node.start_point),
+                    end_line=_row(node.end_point),
                     usage_examples=tuple(dict.fromkeys(usage)),
                     container_headers=tuple(header for _, header in containers),
                     parser_backend="tree-sitter-python",

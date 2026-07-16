@@ -32,6 +32,13 @@ from .baseline_artifacts import (
     REACC_SPARSE_LOCK_KIND,
 )
 from .config import ExperimentConfig
+from .dataset_lock import (
+    DATASET_LOCK_SCHEMA,
+    DATASET_SOURCE_REVISION_PREFIX,
+    DEFAULT_DATASET_LOCK_PATH,
+    DatasetLockError,
+    validate_dataset_source_entry,
+)
 from .infercom_summary_pipeline import (
     InferComSummaryPipelineError,
     canonical_json_bytes,
@@ -861,6 +868,7 @@ def _formal_run_artifacts(manifest: RunManifest, profile: str) -> None:
         "resolved_requirements_sha256",
         "expected_resolved_requirements_sha256",
         "third_party_lock_sha256",
+        "dataset_lock_sha256",
     )
     if (
         implementation.get("git_commit") != environment.get("git_commit")
@@ -874,6 +882,7 @@ def _formal_run_artifacts(manifest: RunManifest, profile: str) -> None:
         != dependency_lock.get("resolved_lock_sha256")
         or implementation.get("dependency_profiles") != ["models", "runtime"]
         or implementation.get("third_party_lock_path") != "third_party.lock.json"
+        or implementation.get("dataset_lock_path") != DEFAULT_DATASET_LOCK_PATH
         or any(
             re.fullmatch(r"[0-9a-f]{64}", str(implementation.get(field, ""))) is None
             for field in digest_fields
@@ -976,8 +985,45 @@ def _formal_run_artifacts(manifest: RunManifest, profile: str) -> None:
     expected_tasks = dataset_config.get("expected_tasks")
     if not isinstance(expected_tasks, int) or isinstance(expected_tasks, bool) or expected_tasks <= 0:
         raise ManifestValidationError("resolved dataset has no positive expected_tasks")
-    if dataset_config.get("source_revision") in (None, "", "crosscodeeval-local-snapshot"):
-        raise ManifestValidationError("formal report requires a non-placeholder dataset revision")
+    dataset_source_revision = dataset_config.get("source_revision")
+    if not isinstance(dataset_source_revision, str) or re.fullmatch(
+        rf"{re.escape(DATASET_SOURCE_REVISION_PREFIX)}[0-9a-f]{{64}}",
+        dataset_source_revision,
+    ) is None:
+        raise ManifestValidationError("formal report requires a content-addressed dataset revision")
+    source_lock = _require_mapping(dataset.get("source_lock"), label="dataset source lock evidence")
+    source_snapshot = _require_mapping(
+        source_lock.get("snapshot"),
+        label="dataset source-lock snapshot",
+    )
+    try:
+        observed_source_revision = validate_dataset_source_entry(source_snapshot)
+    except DatasetLockError as error:
+        raise ManifestValidationError("formal dataset source-lock snapshot is malformed") from error
+    source_repositories = source_snapshot.get("repositories")
+    if (
+        dataset.get("source_revision") != dataset_source_revision
+        or source_lock.get("path") != DEFAULT_DATASET_LOCK_PATH
+        or source_lock.get("schema_version") != DATASET_LOCK_SCHEMA
+        or source_lock.get("sha256") != implementation.get("dataset_lock_sha256")
+        or re.fullmatch(r"[0-9a-f]{64}", str(source_lock.get("sha256", ""))) is None
+        or source_snapshot.get("source_revision") != dataset_source_revision
+        or observed_source_revision != dataset_source_revision
+        or source_snapshot.get("language") != language
+        or source_snapshot.get("task_file") != dataset_config.get("task_file")
+        or source_snapshot.get("repositories_root") != dataset_config.get("repositories_root")
+        or source_snapshot.get("task_sha256") != dataset.get("sha256")
+        or source_snapshot.get("task_count") != expected_tasks
+        or source_snapshot.get("repository_count") != len(dataset.get("repositories", []))
+        or not isinstance(source_repositories, list)
+        or sorted(
+            str(repository.get("name", ""))
+            for repository in source_repositories
+            if isinstance(repository, Mapping)
+        )
+        != sorted(str(repository) for repository in dataset.get("repositories", []))
+    ):
+        raise ManifestValidationError("formal dataset source-lock evidence is absent or inconsistent")
     task_ids = dataset.get("task_ids")
     if dataset.get("task_count") != expected_tasks or not isinstance(task_ids, list) or len(task_ids) != expected_tasks:
         raise ManifestValidationError("formal report requires the complete declared dataset")

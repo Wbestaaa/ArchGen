@@ -8,6 +8,7 @@ from pathlib import Path
 
 import pytest
 
+from archgen.baseline_artifacts import BaselineArtifactError
 from archgen.config import (
     DatasetConfig,
     ExperimentConfig,
@@ -28,6 +29,7 @@ from archgen.runner import (
     UPSTREAM_PRODUCER_RECEIPT_LOCK_SCHEMA,
     _implementation_snapshot,
     _load_reacc_receipt_lock,
+    _producer_identity_matches_method,
 )
 from archgen.types import CompletionTask, EvaluationLabel
 
@@ -206,3 +208,38 @@ def test_implementation_snapshot_binds_source_and_resolved_dependency_bytes() ->
         (ROOT / "requirements.lock").read_bytes()
     ).hexdigest()
     assert snapshot["resolved_requirements_sha256"] == snapshot["expected_resolved_requirements_sha256"]
+
+
+def test_formal_infercom_upstream_rejects_adapted_summary_backend() -> None:
+    spec = MethodSpec.model_construct(
+        name="infercom",
+        profile="upstream",
+        fidelity="upstream",
+        options={
+            "summary_model_id": "reviewed/model",
+            "summary_model_revision": "reviewed-revision",
+            "summary_model_checksum_sha256": "a" * 64,
+            "summary_backend_id": "archgen.infercom.adapted-transformers-local",
+            "summary_backend_version": "4.57.3",
+            "summary_backend_config_sha256": "b" * 64,
+        },
+    )
+    receipt = {
+        "identity": {
+            "model": {
+                "model_id": "reviewed/model",
+                "model_revision": "reviewed-revision",
+                "model_checksum_sha256": "a" * 64,
+            },
+            "backends": [
+                {
+                    "role": "summary",
+                    "backend_id": "archgen.infercom.adapted-transformers-local",
+                    "backend_version": "4.57.3",
+                    "backend_config_sha256": "b" * 64,
+                }
+            ],
+        }
+    }
+    with pytest.raises(BaselineArtifactError, match="cannot consume the adapted"):
+        _producer_identity_matches_method("infercom", receipt, spec)

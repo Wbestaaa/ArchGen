@@ -2,8 +2,10 @@ from __future__ import annotations
 
 import copy
 import hashlib
+import importlib.metadata
 import importlib.util
 import json
+import os
 import subprocess
 import sys
 from dataclasses import asdict
@@ -32,6 +34,14 @@ from archgen.infercom_summary_pipeline import (
     sha256_text,
     validate_infercom_summary_input_pack,
     validate_infercom_summary_raw_results,
+)
+from archgen.infercom_summary_producer import (
+    ADAPTED_PROFILE,
+    FIXTURE_MODEL_ID,
+    UPSTREAM_PROFILE,
+    InferComSummaryProducerError,
+    build_producer_identity,
+    validate_producer_identity,
 )
 from archgen.prompts import build_draft_prompt
 from archgen.reacc_input_pack import ReACCCandidateScopeEntry
@@ -266,6 +276,181 @@ def test_interchange_payloads_match_published_json_schemas(tmp_path: Path) -> No
         schema = json.loads((ROOT / "artifacts" / "baselines" / filename).read_text(encoding="utf-8"))
         Draft202012Validator.check_schema(schema)
         Draft202012Validator(schema).validate(payload)
+
+
+def test_strict_summary_producer_fixture_is_deterministic_and_schema_valid(tmp_path: Path) -> None:
+    pack = _pack(tmp_path / "repository")
+    pack_path = tmp_path / "pack.json"
+    pack_path.write_bytes(canonical_json_bytes(pack))
+    lock = tmp_path / "fixture-requirements.lock"
+    lock.write_text("stdlib-fixture==1\n", encoding="utf-8")
+    identity_path = tmp_path / "identity.json"
+    identity_command = [
+        sys.executable,
+        "-m",
+        "archgen.infercom_summary_producer",
+        "identity",
+        "--profile",
+        "fixture",
+        "--dependency-lock",
+        str(lock),
+        "--output",
+        str(identity_path),
+        "--no-api",
+    ]
+    identity_result = subprocess.run(identity_command, check=False, capture_output=True, text=True)
+    assert identity_result.returncode == 0, identity_result.stderr
+    identity_sha = hashlib.sha256(identity_path.read_bytes()).hexdigest()
+    environment = {**os.environ, "HF_HUB_OFFLINE": "1", "TRANSFORMERS_OFFLINE": "1"}
+    outputs = [tmp_path / "raw-first.json", tmp_path / "raw-second.json"]
+    for output in outputs:
+        command = [
+            sys.executable,
+            "-m",
+            "archgen.infercom_summary_producer",
+            "produce",
+            "--input",
+            str(pack_path),
+            "--identity",
+            str(identity_path),
+            "--identity-sha256",
+            identity_sha,
+            "--dependency-lock",
+            str(lock),
+            "--official-checkout",
+            str(ROOT / "utils" / "InferCom-official"),
+            "--raw-output",
+            str(output),
+            "--no-api",
+        ]
+        completed = subprocess.run(command, env=environment, check=False, capture_output=True, text=True)
+        assert completed.returncode == 0, completed.stderr
+    assert outputs[0].read_bytes() == outputs[1].read_bytes()
+    raw, _digest = load_strict_json_object(outputs[0])
+    validate_infercom_summary_raw_results(
+        raw,
+        pack,
+        input_pack_sha256=hashlib.sha256(pack_path.read_bytes()).hexdigest(),
+    )
+    assert raw["model"]["model_id"] == FIXTURE_MODEL_ID
+    assert raw["tasks"][0]["functions"][0]["response"].startswith("Summary: deterministic fixture ")
+
+    if importlib.util.find_spec("jsonschema") is not None:
+        from jsonschema import Draft202012Validator
+
+        schema = json.loads(
+            (ROOT / "artifacts" / "baselines" / "infercom_summary_producer_identity.schema.json").read_text(
+                encoding="utf-8"
+            )
+        )
+        identity = json.loads(identity_path.read_text(encoding="utf-8"))
+        Draft202012Validator.check_schema(schema)
+        Draft202012Validator(schema).validate(identity)
+
+
+def test_summary_producer_profiles_and_local_model_identity_fail_closed(tmp_path: Path) -> None:
+    lock = tmp_path / "formal-requirements.lock"
+    lock.write_text(
+        f"torch=={importlib.metadata.version('torch')}\n"
+        f"transformers=={importlib.metadata.version('transformers')}\n",
+        encoding="utf-8",
+    )
+    model = tmp_path / "model"
+    model.mkdir()
+    (model / "config.json").write_text("{}\n", encoding="utf-8")
+    (model / "model.safetensors").write_bytes(b"not-loaded-by-this-test")
+    identity = build_producer_identity(
+        profile=ADAPTED_PROFILE,
+        dependency_lock=lock,
+        model_root=model,
+        model_id="reviewed/model",
+        model_revision="0123456789abcdef",
+    )
+    validate_producer_identity(identity, dependency_lock=lock, model_root=model)
+    assert identity["environment"]["packages"] == {
+        "torch": importlib.metadata.version("torch"),
+        "transformers": importlib.metadata.version("transformers"),
+    }
+    with pytest.raises(InferComSummaryProducerError, match="explicit local model path"):
+        validate_producer_identity(identity, dependency_lock=lock, model_root=None)
+
+    (model / "pytorch_model.bin").write_bytes(b"pickle-capable-format-is-forbidden")
+    with pytest.raises(InferComSummaryProducerError, match="executable checkpoint"):
+        build_producer_identity(
+            profile=ADAPTED_PROFILE,
+            dependency_lock=lock,
+            model_root=model,
+            model_id="reviewed/model",
+            model_revision="0123456789abcdef",
+        )
+    (model / "pytorch_model.bin").unlink()
+    with pytest.raises(InferComSummaryProducerError, match="placeholder"):
+        build_producer_identity(
+            profile=ADAPTED_PROFILE,
+            dependency_lock=lock,
+            model_root=model,
+            model_id="reviewed/model",
+            model_revision="latest",
+        )
+    with pytest.raises(InferComSummaryProducerError, match="private llama3-8b-instruct"):
+        build_producer_identity(profile=UPSTREAM_PROFILE, dependency_lock=lock)
+
+    non_exact_lock = tmp_path / "non-exact.lock"
+    non_exact_lock.write_text("torch>=2\ntransformers==4.57.3\n", encoding="utf-8")
+    with pytest.raises(InferComSummaryProducerError, match="exact == version"):
+        build_producer_identity(
+            profile=ADAPTED_PROFILE,
+            dependency_lock=non_exact_lock,
+            model_root=model,
+            model_id="reviewed/model",
+            model_revision="0123456789abcdef",
+        )
+
+
+def test_fixture_summary_producer_rejects_full_dataset_label_and_identity_tamper(tmp_path: Path) -> None:
+    pack = _pack(tmp_path / "repository")
+    pack["mode"] = "full_dataset"
+    pack_path = tmp_path / "pack.json"
+    pack_path.write_bytes(canonical_json_bytes(pack))
+    lock = tmp_path / "fixture.lock"
+    lock.write_text("fixture\n", encoding="utf-8")
+    identity = build_producer_identity(profile="fixture", dependency_lock=lock)
+    identity_path = tmp_path / "identity.json"
+    identity_path.write_bytes(canonical_json_bytes(identity))
+    environment = {**os.environ, "HF_HUB_OFFLINE": "1", "TRANSFORMERS_OFFLINE": "1"}
+
+    def execute(payload: dict[str, object], name: str) -> subprocess.CompletedProcess[str]:
+        identity_path.write_bytes(canonical_json_bytes(payload))
+        return subprocess.run(
+            [
+                sys.executable,
+                "-m",
+                "archgen.infercom_summary_producer",
+                "produce",
+                "--input",
+                str(pack_path),
+                "--identity",
+                str(identity_path),
+                "--identity-sha256",
+                hashlib.sha256(identity_path.read_bytes()).hexdigest(),
+                "--dependency-lock",
+                str(lock),
+                "--official-checkout",
+                str(ROOT / "utils" / "InferCom-official"),
+                "--raw-output",
+                str(tmp_path / name),
+                "--no-api",
+            ],
+            env=environment,
+            check=False,
+            capture_output=True,
+            text=True,
+        )
+
+    assert execute(identity, "full-labelled.json").returncode == 2
+    tampered = copy.deepcopy(identity)
+    tampered["adapter"]["adapter_source_sha256"] = "0" * 64
+    assert execute(tampered, "tampered.json").returncode == 2
 
 
 @pytest.mark.parametrize(

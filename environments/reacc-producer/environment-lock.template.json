@@ -1,0 +1,119 @@
+{
+  "adapter": {
+    "source_sha256": "5f390d9958139f0da1ca720648089befe5d5c973dec37a5790a050abfadd6435",
+    "version": "archgen-reacc-strict-json-producer-v1"
+  },
+  "dense": {
+    "backend_id": "faiss-index-flat-ip-max8",
+    "backend_version": null,
+    "batch_size": 8,
+    "block_size": 512,
+    "candidate_depth": 100,
+    "device": "cuda:0",
+    "document_representation": "official-first-eight-token-vectors-l2",
+    "faiss_gpu_device": 0,
+    "query_vector_ordinal": 0,
+    "seed": 42,
+    "vector_count": 8
+  },
+  "model": {
+    "model_id": "microsoft/reacc-py-retriever",
+    "revision": "de6f2dd28daea74432154cb14d78859e4bda6198",
+    "tree_sha256": "94778f2404f27174dcc9bc930ea1b40565cc61721792b68984176f778aa9b476",
+    "weight_sha256": "6c72a096067987d4d092b8ac0f3156b4a38974a446e3225d09f01a7a4ad1dbdd"
+  },
+  "official_source": {
+    "files": {
+      "infer.py": "c6ef81054f7a4bdce2881615efb744438401eaf9621f8d3d42113d3da585acdf",
+      "parser/DFG.py": "39a71a0be6d481443b13ca25709393a650b1b00c741d7187dd559a353489eb31",
+      "parser/__init__.py": "89b25442beb52d54ce12aff270ace8af3de9614f9f06710cba0454ff220da11b",
+      "parser/utils.py": "c1bc7f54a3eb12da89089c55238c3128dabdb9a1dba574ab32b7ab7f3cc3c580",
+      "process_python.py": "44a669e60a947db5fc3230c9bf8792f62a84b69e10af95985c834c854e2f52d9",
+      "utils/get_res.py": "35598d13c9042159c16ab387bd9e750cd1cf663f94ba5f87aba480ee858e6bae",
+      "utils/search_bm25.py": "c2adec3b44e40b3c7b65afc7a6889d26934ea0cb94b8d26b2acd623b6f98efaf",
+      "utils/search_dense.py": "816f62b1778fb1d457317b3321f6c2198f1f219afbc3edf9aeb86e047ad4df98",
+      "utils/split_codes.py": "751ef66d6879865f7ea40b6139e04d630188df89d4e54c49647e9982ae9d7485"
+    },
+    "revision": "5d998ffdf5599cbd1ed36bf56adeadb573eb8c78"
+  },
+  "packages": [
+    {
+      "distribution": "beir",
+      "module": "beir",
+      "version": "1.0.1"
+    },
+    {
+      "distribution": "elasticsearch",
+      "module": "elasticsearch",
+      "version": "7.9.1"
+    },
+    {
+      "distribution": "faiss-gpu",
+      "module": "faiss",
+      "version": null
+    },
+    {
+      "distribution": "numpy",
+      "module": "numpy",
+      "version": null
+    },
+    {
+      "distribution": "torch",
+      "module": "torch",
+      "version": null
+    },
+    {
+      "distribution": "transformers",
+      "module": "transformers",
+      "version": null
+    },
+    {
+      "distribution": "tree-sitter",
+      "module": "tree_sitter",
+      "version": null
+    }
+  ],
+  "parser": {
+    "language": "python",
+    "library_sha256": null,
+    "python_grammar_revision": null
+  },
+  "python": {
+    "implementation": "CPython",
+    "version": null
+  },
+  "schema": "archgen.reacc.producer-environment-lock/v1",
+  "sparse": {
+    "backend_config_sha256": "1c281ffd62196de4076098c1776ba6acf612bf3789247ddc311a3e236d83fffd",
+    "backend_id": "beir-elasticsearch-bm25",
+    "backend_version": "beir-1.0.1+elasticsearch-client-7.9.1+elasticsearch-server-7.9.1",
+    "endpoint": "127.0.0.1:9200",
+    "index_prefix": "archgen-reacc",
+    "protocol": {
+      "batch_size": 128,
+      "beir_version": "1.0.1",
+      "candidate_depth": 1000,
+      "elasticsearch_client_version": "7.9.1",
+      "fields": [
+        "title",
+        "txt"
+      ],
+      "initialize": true,
+      "keys": {
+        "body": "txt",
+        "title": "title"
+      },
+      "language": "english",
+      "maxsize": 24,
+      "number_of_shards": "default",
+      "query_type": "best_fields",
+      "retry_on_timeout": true,
+      "search_type": "dfs_query_then_fetch",
+      "sleep_for_seconds": 2,
+      "tie_breaker": 0.5,
+      "timeout_seconds": 100
+    },
+    "server_version": "7.9.1"
+  },
+  "status": "unreviewed"
+}

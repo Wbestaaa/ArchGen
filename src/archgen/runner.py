@@ -46,6 +46,13 @@ from .baseline_artifacts import (
 from .baselines import METHOD_SLUG_TO_NAME, get_method
 from .coarse import CoarseConfig
 from .config import ExperimentConfig, MethodSpec
+from .dataset_lock import (
+    DATASET_LOCK_SCHEMA,
+    DATASET_SOURCE_REVISION_PREFIX,
+    DEFAULT_DATASET_LOCK_PATH,
+    DatasetLockError,
+    verify_dataset_source,
+)
 from .datasets import (
     DatasetRecord,
     benchmark_targets,
@@ -55,6 +62,7 @@ from .datasets import (
 from .dependency_lock import DependencyLockError, load_dependency_lock_manifest, verify_dependency_lock
 from .evaluation import OfficialEvaluatorUnavailable, evaluate_batch, evaluate_completion, verify_vendored_evaluator
 from .fine_retrieval import _infercom_queries
+from .git_provenance import execution_affecting_ignored_paths
 from .infercom_drafts import (
     InferComDraftReplayArtifact,
     InferComDraftReplayError,
@@ -598,6 +606,43 @@ def _selected_records(records: Sequence[DatasetRecord], options: RunOptions) -> 
     return selected
 
 
+def _dataset_manifest_payload(
+    project_root: Path,
+    config: ExperimentConfig,
+    task_file: Path,
+    records: Sequence[DatasetRecord],
+    *,
+    source_records: Sequence[DatasetRecord] | None = None,
+) -> dict[str, Any]:
+    """Bind the ordinary task manifest to freshly re-verified source bytes.
+
+    ``records`` may be a selected smoke subset, while the content-addressed
+    source lock always covers the complete configured task file.  Callers can
+    therefore pass the already loaded complete records as ``source_records``
+    without changing the ordinary selected-task manifest.
+    """
+
+    payload = asdict(dataset_manifest(task_file, config.dataset.language, records))
+    payload["source_revision"] = config.dataset.source_revision
+    if config.dataset.source_revision.startswith(DATASET_SOURCE_REVISION_PREFIX):
+        verified = verify_dataset_source(
+            project_root=project_root,
+            language=config.dataset.language,
+            task_file=config.dataset.task_file,
+            repositories_root=config.dataset.repositories_root,
+            expected_tasks=config.dataset.expected_tasks,
+            expected_source_revision=config.dataset.source_revision,
+            records=source_records,
+        )
+        payload["source_lock"] = {
+            "path": verified.lock_path,
+            "sha256": verified.lock_sha256,
+            "schema_version": DATASET_LOCK_SCHEMA,
+            "snapshot": dict(verified.entry),
+        }
+    return payload
+
+
 def _requires_verified_java_hcp(config: ExperimentConfig) -> bool:
     return config.dataset.language == "java" and any(
         method.name.startswith("hcp") and method.fidelity == "faithful_port" for method in config.methods
@@ -621,6 +666,107 @@ def _required_locked_sources(config: ExperimentConfig) -> frozenset[str]:
     if any(method.name.startswith("hcp") for method in config.methods):
         required.add("HCP-Coder")
     return frozenset(required)
+
+
+_FORMAL_IGNORED_RESOURCE_ROOTS = frozenset(
+    {
+        ".agents",
+        ".codex",
+        ".idea",
+        ".venv",
+        ".vscode",
+        "artifacts",
+        "data",
+        "htmlcov",
+        "reports",
+        "results",
+        "runs",
+        "utils",
+    }
+)
+_FORMAL_SOURCE_ROOTS = frozenset({"baseline", "configs", "scripts", "src", "vendor"})
+
+
+def _decode_nul_git_paths(raw: bytes) -> tuple[str, ...]:
+    try:
+        return tuple(part.decode("utf-8") for part in raw.split(b"\0") if part)
+    except UnicodeDecodeError as error:
+        raise ValueError("Git returned a non-UTF-8 path") from error
+
+
+def _verify_formal_git_state(project_root: Path) -> list[str]:
+    """Require one exact committed implementation with no hidden code.
+
+    Ordinary ``git status`` intentionally omits ignored files, so the second
+    query rejects ignored source/native/script pollution while allowing the
+    separately locked datasets, checkpoints, generated artifacts, caches and
+    virtual environment.
+    """
+
+    try:
+        head = subprocess.run(
+            ["git", "rev-parse", "--verify", "HEAD^{commit}"],
+            cwd=project_root,
+            check=True,
+            capture_output=True,
+            text=True,
+        ).stdout.strip()
+    except (OSError, subprocess.CalledProcessError):
+        return ["formal execution requires a valid 40-character Git HEAD commit"]
+    if re.fullmatch(r"[0-9a-f]{40}", head) is None:
+        return ["formal execution requires a valid 40-character Git HEAD commit"]
+
+    try:
+        top_level = Path(
+            subprocess.run(
+                ["git", "rev-parse", "--show-toplevel"],
+                cwd=project_root,
+                check=True,
+                capture_output=True,
+                text=True,
+            ).stdout.strip()
+        ).resolve(strict=True)
+        if top_level != project_root.resolve(strict=True):
+            return ["formal execution project root must be the committed Git top-level"]
+        status = subprocess.run(
+            [
+                "git",
+                "status",
+                "--porcelain=v1",
+                "--untracked-files=all",
+                "--ignore-submodules=none",
+            ],
+            cwd=project_root,
+            check=True,
+            capture_output=True,
+        ).stdout
+        ignored_raw = subprocess.run(
+            ["git", "ls-files", "--others", "--ignored", "--exclude-standard", "-z"],
+            cwd=project_root,
+            check=True,
+            capture_output=True,
+        ).stdout
+        ignored_execution = execution_affecting_ignored_paths(
+            project_root,
+            _decode_nul_git_paths(ignored_raw),
+            excluded_top_levels=_FORMAL_IGNORED_RESOURCE_ROOTS,
+            source_top_levels=_FORMAL_SOURCE_ROOTS,
+        )
+    except (OSError, subprocess.CalledProcessError, UnicodeError, ValueError):
+        return ["formal execution could not verify the Git revision/worktree state"]
+
+    errors: list[str] = []
+    if status:
+        errors.append("formal execution requires a clean, committed Git worktree")
+    if ignored_execution:
+        examples = ", ".join(repr(path) for path in ignored_execution[:3])
+        suffix = "" if len(ignored_execution) <= 3 else f" (+{len(ignored_execution) - 3} more)"
+        errors.append(
+            "formal execution rejects ignored files that can affect execution: "
+            + examples
+            + suffix
+        )
+    return errors
 
 
 def _verify_third_party_sources(config: ExperimentConfig, project_root: Path) -> list[str]:
@@ -668,13 +814,48 @@ def _verify_third_party_sources(config: ExperimentConfig, project_root: Path) ->
                 check=True,
                 capture_output=True,
             ).stdout
-        except (OSError, subprocess.CalledProcessError):
+            status = subprocess.run(
+                [
+                    "git",
+                    "-C",
+                    str(checkout),
+                    "status",
+                    "--porcelain=v1",
+                    "--untracked-files=all",
+                    "--ignore-submodules=none",
+                ],
+                check=True,
+                capture_output=True,
+            ).stdout
+            ignored_raw = subprocess.run(
+                [
+                    "git",
+                    "-C",
+                    str(checkout),
+                    "ls-files",
+                    "--others",
+                    "--ignored",
+                    "--exclude-standard",
+                    "-z",
+                ],
+                check=True,
+                capture_output=True,
+            ).stdout
+            ignored_execution = execution_affecting_ignored_paths(
+                checkout,
+                _decode_nul_git_paths(ignored_raw),
+            )
+        except (OSError, subprocess.CalledProcessError, UnicodeError, ValueError):
             errors.append(f"cannot verify locked source checkout: {name}")
             continue
         if head != commit:
             errors.append(f"locked source checkout revision mismatch: {name}")
         if hashlib.sha256(archive).hexdigest() != checksum:
             errors.append(f"locked source archive checksum mismatch: {name}")
+        if status:
+            errors.append(f"locked source checkout is dirty: {name}")
+        if ignored_execution:
+            errors.append(f"locked source checkout has ignored executable pollution: {name}")
     if "CrossCodeEval-evaluator" in _required_locked_sources(config):
         try:
             verify_vendored_evaluator()
@@ -743,6 +924,7 @@ def _implementation_snapshot(project_root: Path) -> dict[str, Any]:
     manifest_path = project_root / "dependency-lock.json"
     requirements_path = project_root / "requirements.lock"
     third_party_path = project_root / "third_party.lock.json"
+    dataset_lock_path = project_root / DEFAULT_DATASET_LOCK_PATH
     archgen_source_sha = sha256_tree(project_root / "src/archgen")
     evaluator_source_sha = sha256_tree(project_root / "vendor/cceval")
     try:
@@ -765,6 +947,8 @@ def _implementation_snapshot(project_root: Path) -> dict[str, Any]:
         "dependency_profiles": ["models", "runtime"],
         "third_party_lock_path": "third_party.lock.json",
         "third_party_lock_sha256": sha256_file(third_party_path) if third_party_path.is_file() else None,
+        "dataset_lock_path": DEFAULT_DATASET_LOCK_PATH,
+        "dataset_lock_sha256": sha256_file(dataset_lock_path) if dataset_lock_path.is_file() else None,
     }
 
 
@@ -881,6 +1065,12 @@ def _producer_identity_matches_method(family: str, payload: Mapping[str, Any], s
             raise BaselineArtifactError("formal ReACC producer model/backend identity does not match")
     else:
         summary = backends.get("summary")
+        if isinstance(summary, Mapping) and summary.get("backend_id") == (
+            "archgen.infercom.adapted-transformers-local"
+        ):
+            raise BaselineArtifactError(
+                "formal InferCom upstream fidelity cannot consume the adapted local Transformers backend"
+            )
         if (
             model.get("model_id") != options.get("summary_model_id")
             or model.get("model_revision") != options.get("summary_model_revision")
@@ -1610,11 +1800,34 @@ def validate_experiment(
     if not repositories_root.is_dir():
         errors.append(f"repository root does not exist: {repositories_root}")
     records: list[DatasetRecord] = []
+    dataset_lock_evidence: dict[str, Any] | None = None
     if not errors:
         records = load_crosscodeeval(task_file, language=config.dataset.language)
         if len(records) != config.dataset.expected_tasks:
             message = f"dataset has {len(records)} tasks; protocol expects {config.dataset.expected_tasks}"
             (errors if formal_readiness else warnings).append(message)
+        if config.dataset.source_revision.startswith(DATASET_SOURCE_REVISION_PREFIX):
+            try:
+                verified_source = verify_dataset_source(
+                    project_root=project_root,
+                    language=config.dataset.language,
+                    task_file=config.dataset.task_file,
+                    repositories_root=config.dataset.repositories_root,
+                    expected_tasks=config.dataset.expected_tasks,
+                    expected_source_revision=config.dataset.source_revision,
+                    records=records,
+                )
+            except (DatasetLockError, OSError):
+                errors.append("dataset snapshot does not match its content-addressed source lock")
+            else:
+                dataset_lock_evidence = {
+                    "path": verified_source.lock_path,
+                    "sha256": verified_source.lock_sha256,
+                    "source_revision": verified_source.source_revision,
+                    "task_sha256": verified_source.task_sha256,
+                    "task_count": verified_source.task_count,
+                    "repository_count": verified_source.repository_count,
+                }
     if options.limit is not None and formal_config:
         errors.append("--limit is restricted to smoke/adapted configurations")
     if options.task_ids and formal_config:
@@ -1681,20 +1894,9 @@ def validate_experiment(
         else:
             errors.extend(f"dependency lock: {error}" for error in dependency_errors)
         errors.extend(_validate_baseline_lock_manifests(config, project_root))
-        if config.dataset.source_revision == "crosscodeeval-local-snapshot":
-            errors.append("formal execution requires a non-placeholder dataset source revision")
-        try:
-            dirty = subprocess.run(
-                ["git", "status", "--porcelain"],
-                cwd=project_root,
-                check=True,
-                capture_output=True,
-                text=True,
-            ).stdout.strip()
-            if dirty:
-                errors.append("formal execution requires a clean, committed Git worktree")
-        except (OSError, subprocess.CalledProcessError):
-            errors.append("formal execution could not verify the Git revision/worktree state")
+        if not config.dataset.source_revision.startswith(DATASET_SOURCE_REVISION_PREFIX):
+            errors.append("formal execution requires a content-addressed dataset source revision")
+        errors.extend(_verify_formal_git_state(project_root))
         if runtime.max_cost_usd <= 0:
             errors.append("real API mode requires a positive --max-cost hard limit")
         if not os.getenv(config.llm.api_key_env):
@@ -1858,6 +2060,7 @@ def validate_experiment(
         "available_selected_tasks": available,
         "missing_repositories": missing_repositories,
         "missing_task_targets": missing_targets,
+        "dataset_lock": dataset_lock_evidence,
         "api_key_present": bool(os.getenv(config.llm.api_key_env)),
         "no_api": runtime.no_api,
         "max_cost_usd": runtime.max_cost_usd,
@@ -2273,6 +2476,26 @@ class ExperimentRunner:
         self._scope_replay_cache: ReACCCandidateScopeManifest | None = None
         self._repository_revision_cache: dict[tuple[str, str], str] = {}
 
+    def _verify_dataset_snapshot_unchanged(self, records: Sequence[DatasetRecord]) -> None:
+        """Re-hash the complete external snapshot at a formal phase boundary."""
+
+        if not self.config.dataset.source_revision.startswith(DATASET_SOURCE_REVISION_PREFIX):
+            return
+        try:
+            verify_dataset_source(
+                project_root=self.project_root,
+                language=self.config.dataset.language,
+                task_file=self.config.dataset.task_file,
+                repositories_root=self.config.dataset.repositories_root,
+                expected_tasks=self.config.dataset.expected_tasks,
+                expected_source_revision=self.config.dataset.source_revision,
+                records=records,
+            )
+        except (DatasetLockError, OSError) as error:
+            raise DatasetLockError(
+                "dataset snapshot changed after formal preflight; the run cannot continue"
+            ) from error
+
     def run(self) -> Path:
         if self.options.validation_only:
             raise ValueError("validation-only mode cannot execute the experiment runner")
@@ -2334,7 +2557,13 @@ class ExperimentRunner:
             store.write_json("validation.json", validation)
             store.write_json(
                 "dataset_manifest.json",
-                asdict(dataset_manifest(self.task_file, self.config.dataset.language, selected)),
+                _dataset_manifest_payload(
+                    self.project_root,
+                    self.config,
+                    self.task_file,
+                    selected,
+                    source_records=all_records,
+                ),
             )
             store.write_json(
                 "run_started.json",
@@ -2428,6 +2657,10 @@ class ExperimentRunner:
                 )
             offline_recorder.validate_measured_totals(require_online=False, require_offline=True)
             prepared_methods.append((method_spec, prepared, offline_recorder))
+        if not self.runtime.no_api:
+            # Offline preparation may be long-running.  Re-check every locked
+            # dataset byte before any method-level online request is allowed.
+            self._verify_dataset_snapshot_unchanged(all_records)
         records: list[dict[str, Any]] = []
         for method_spec, prepared, offline_recorder in prepared_methods:
             record = self._run_method(
@@ -2442,6 +2675,11 @@ class ExperimentRunner:
                 prepared,
             )
             records.append(record)
+
+        if not self.runtime.no_api:
+            # A run whose external source changed while it was executing must
+            # never receive a final manifest or enter formal reporting.
+            self._verify_dataset_snapshot_unchanged(all_records)
 
         total_failures = sum(int(record.get("failure_count", 0)) for record in records)
         manifest = {
@@ -2605,7 +2843,13 @@ class ExperimentRunner:
                 "requested_task_ids": list(self.options.task_ids),
                 "limit": self.options.limit,
             },
-            "dataset": asdict(dataset_manifest(self.task_file, self.config.dataset.language, all_records)),
+            "dataset": _dataset_manifest_payload(
+                self.project_root,
+                self.config,
+                self.task_file,
+                all_records,
+                source_records=all_records,
+            ),
             "benchmark_targets_fingerprint": fingerprint(
                 {repository: sorted(paths) for repository, paths in sorted(targets.items())}
             ),

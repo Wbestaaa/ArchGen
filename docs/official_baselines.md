@@ -161,7 +161,7 @@ PYTHONPATH=src .venv/bin/python scripts/export_reacc_input_pack.py \
   --no-api
 ```
 
-隔离 upstream 环境只能按 input pack 的整数 `chunk_id` 写出 `archgen.reacc.official-dense-result/v1` 与 `archgen.reacc.official-sparse-result/v1` JSON。每个结果必须回填 input-pack 整文件 SHA、task/view/repository revision、每个 scope/query/corpus hash、原始返回 rank 和有限分数；dense 还要提供每个 scoped chunk 的八向量分数及原始 FAISS top-100 vector-hit 顺序。若 upstream 临时产生 pickle，只能由生成它的同一隔离环境立即转换为该受控 JSON，主仓库脚本永远不读取 pickle。
+隔离 upstream 环境只能按 input pack 的整数 `chunk_id` 写出 `archgen.reacc.official-dense-result/v1` 与 `archgen.reacc.official-sparse-result/v1` JSON。每个结果必须回填 input-pack 整文件 SHA、task/view/repository revision、每个 scope/query/corpus hash、原始返回 rank 和有限分数；dense 还要提供每个 scoped chunk 的八向量分数及原始 FAISS top-100 vector-hit 顺序。ReACC adapter 不接受 pickle 作为 task/result interchange。官方 retriever 的本地 `pytorch_model.bin` 是 pickle-capable Torch 格式，但它以固定 revision、权重 SHA 和完整模型树 SHA 作为受信任模型输入；这里不声称其为 safetensors，也不允许该模型文件进入交换链路。
 
 审核 raw JSON 及独立 model/backend locks 后，用下列无 API 转换器生成现有 runner 消费的两个 v2 artifact：
 
@@ -175,18 +175,24 @@ PYTHONPATH=src .venv/bin/python scripts/convert_reacc_official_results.py \
   --dense-backend-version '<reviewed-version>' \
   --dense-model-revision '<reviewed-revision>' \
   --dense-model-checksum-sha256 '<64-lowercase-hex>' \
-  --sparse-backend-version '<reviewed-version>' \
+  --sparse-backend-version 'beir-1.0.1+elasticsearch-client-7.9.1+elasticsearch-server-7.9.1' \
   --sparse-backend-config-sha256 '<64-lowercase-hex>' \
   --no-api
 ```
 
-转换器要求三份输入各自的整文件 SHA，并将生产者 JSON 中的 model/backend identity 与命令行提供的外部审核锁逐项比较。它拒绝 `.env`、非 JSON、symlink、重复键、NaN/Infinity、task/scope/corpus/chunk 漂移、返回集合/顺序错误和任何已有输出；发布前还会调用现有 ReACC v2 loader 做第二次语义校验。仓库只实现安全 exporter/converter 和交换 schema，不假装拥有或启动真正的 upstream FAISS/BEIR/Elasticsearch 环境；受控 dense/sparse raw JSON 仍必须由外部固定环境实际产生并审核。
+转换器要求三份输入各自的整文件 SHA，并将生产者 JSON 中的 model/backend identity 与命令行提供的外部审核锁逐项比较。它拒绝 `.env`、非 JSON、symlink、重复键、NaN/Infinity、task/scope/corpus/chunk 漂移、返回集合/顺序错误和任何已有输出；发布前还会调用现有 ReACC v2 loader 做第二次语义校验。仓库提供 `scripts/reacc_upstream_producer_adapter.py` 作为真实 strict-JSON producer adapter（不接受 pickle interchange），但不捆绑或自动安装 GPU FAISS、BEIR/Elasticsearch、parser binary 或其正式运行环境。`environments/reacc-producer/environment-lock.template.json` 明确为 `unreviewed` 且含 `null` 审核位，adapter 必须拒绝；只有外部固定环境补全并审核后的独立 lock 才能实际产生受控 dense/sparse JSON。
 
 正式 fidelity 还要求独立执行 receipt，而不只锁最终 JSON。`scripts/run_upstream_producer.py` 在无 shell、最小环境、固定 checkout archive 和 dependency lock 下运行 producer，记录真实 `fine_offline_external_preparation` wall time。ReACC 的 input pack 是逐任务的，因此配置使用同时含 `{repository}`/`{task_id}` 的 producer/conversion receipt 模板；待完整数据集全部生成后自动构建精确覆盖锁：
 
 这里的“最小环境”是进程环境变量白名单，不是内核隔离边界。`--no-api` 约束 ArchGen 包装器，不会自动关闭任意 child command 的 socket，也不会阻止它读取同一主机上的其他文件。正式执行必须由外部 orchestrator 使用独立 filesystem/network namespace（网络关闭，只读挂载固定 checkout、审核 input pack、锁定依赖环境和模型，输出目录单独可写）或具有同等约束的离线容器；隔离策略、环境/镜像 digest、已安装依赖与模型文件 digest 必须随 gate log 归档。缺少这些证据时，receipt 只能用于本地诊断，不能建立正式 fidelity。
 
-下面是 bridge 的 argv 模板，不是解除上述隔离前置的可直接执行命令。`<reviewed-entrypoint>` 必须是隔离环境中已审核、只读写 strict JSON 的 adapter；`{checkout}`、`{input_pack}` 和输出占位符由 bridge 替换，不经过 shell：
+InferCom 现在提供 `python -m archgen.infercom_summary_producer` 作为仓库内审核过的 strict-JSON **adapted** adapter；独立精确依赖锁和环境说明位于 `environments/infercom-summary/`。adapter 不导入 InferCom checkout、不读取 pickle、不加载 `.bin/.pt/.pth` 权重，也不访问 API/model hub。`adapted_local_transformers` 只接受显式提供、symlink-free 且 safetensors-only 的本地模型树。独立 identity manifest 锁定当前平台生效的每一个 requirements lock 包、adapter 源码、model ID/revision/tree SHA 以及 generation/backend config SHA。fixture profile 使用固定 hash backend，只能处理 `mode=fixture`。
+
+这不是 upstream producer：固定源码只公开作者私有的 `/data1/dengle/llama3-8b-instruct` 路径，没有可审核 checkpoint revision/checksum。`upstream_author_checkpoint` 因而明确 fail closed；只有取得作者 checkpoint 及其可独立验证的 revision/checksum、环境和运行证明后，才能生成 upstream summary。runner 会拒绝让 `fidelity: upstream` 消费 adapted backend ID。
+
+ReACC 的独立审核/锁生成步骤位于 `environments/reacc-producer/README.md`。下面 ReACC bridge 的 `--dependency-lock` 与 child adapter 的 `--environment-lock` 必须是同一个 reviewed JSON；所有重复出现的 model/backend 值也必须从该 JSON 逐字复制。仓库随附的 unreviewed template 不能用于这条命令。
+
+下面是 bridge 的 argv 模板，不是解除上述隔离前置的可直接执行命令。`{checkout}`、`{input_pack}` 和输出占位符由 bridge 替换，不经过 shell：
 
 ```bash
 PYTHONPATH=src .venv/bin/python scripts/run_upstream_producer.py \
@@ -196,15 +202,30 @@ PYTHONPATH=src .venv/bin/python scripts/run_upstream_producer.py \
   --checkout-archive-sha256 4da4816c86efdfd1792d90f53ad7106b5b146291dc8af0b4b3c3bcb9dd137274 \
   --input-pack '<task-input-pack.json>' --input-pack-sha256 '<sha256>' \
   --dependency-id '<reviewed-environment-id>' \
-  --dependency-lock '<reviewed-lock-file>' --dependency-lock-sha256 '<sha256>' \
+  --dependency-lock /ABSOLUTE/REVIEWED/reacc-environment-lock.json \
+  --dependency-lock-sha256 '<reviewed-environment-lock-sha256>' \
   --model-id microsoft/reacc-py-retriever \
-  --model-revision '<reviewed-revision>' --model-checksum-sha256 '<sha256>' \
+  --model-revision de6f2dd28daea74432154cb14d78859e4bda6198 \
+  --model-checksum-sha256 6c72a096067987d4d092b8ac0f3156b4a38974a446e3225d09f01a7a4ad1dbdd \
   --dense-output '<controlled-dense.json>' --sparse-output '<controlled-sparse.json>' \
-  --dense-backend-version '<version>' \
-  --sparse-backend-version '<version>' --sparse-backend-config-sha256 '<sha256>' \
+  --dense-backend-version '<copy-from-reviewed-lock>' \
+  --sparse-backend-version 'beir-1.0.1+elasticsearch-client-7.9.1+elasticsearch-server-7.9.1' \
+  --sparse-backend-config-sha256 1c281ffd62196de4076098c1776ba6acf612bf3789247ddc311a3e236d83fffd \
   --receipt '<producer-receipt.json>' --no-api -- \
-  /ABSOLUTE/PINNED/PYTHON '{checkout}/<reviewed-entrypoint>' \
-  --input '{input_pack}' --dense-output '{dense_output}' --sparse-output '{sparse_output}'
+  /ABSOLUTE/REACC-ENV/bin/python \
+  /ABSOLUTE/READONLY/reacc_upstream_producer_adapter.py produce \
+  --checkout '{checkout}' \
+  --environment-lock /ABSOLUTE/REVIEWED/reacc-environment-lock.json \
+  --environment-lock-sha256 '<reviewed-environment-lock-sha256>' \
+  --model-checkpoint /ABSOLUTE/READONLY/reacc-py-retriever \
+  --parser-library /ABSOLUTE/READONLY/my-languages.so \
+  --input '{input_pack}' --input-sha256 '<input-pack-sha256>' \
+  --dense-output '{dense_output}' --sparse-output '{sparse_output}' \
+  --model-revision de6f2dd28daea74432154cb14d78859e4bda6198 \
+  --model-checksum-sha256 6c72a096067987d4d092b8ac0f3156b4a38974a446e3225d09f01a7a4ad1dbdd \
+  --dense-backend-version '<copy-from-reviewed-lock>' \
+  --sparse-backend-version 'beir-1.0.1+elasticsearch-client-7.9.1+elasticsearch-server-7.9.1' \
+  --sparse-backend-config-sha256 1c281ffd62196de4076098c1776ba6acf612bf3789247ddc311a3e236d83fffd
 
 PYTHONPATH=src .venv/bin/python scripts/run_upstream_producer.py \
   --family infercom \
@@ -219,9 +240,16 @@ PYTHONPATH=src .venv/bin/python scripts/run_upstream_producer.py \
   --raw-output '<controlled-summary-results.json>' \
   --backend-id '<backend-id>' --backend-version '<version>' \
   --backend-config-sha256 '<sha256>' --receipt '<producer-receipt.json>' --no-api -- \
-  /ABSOLUTE/PINNED/PYTHON '{checkout}/<reviewed-entrypoint>' \
-  --input '{input_pack}' --raw-output '{raw_output}'
+  /ABSOLUTE/PINNED/PYTHON /ABSOLUTE/READONLY/infercom_summary_producer.py produce \
+  --official-checkout '{checkout}' --input '{input_pack}' \
+  --identity /ABSOLUTE/REVIEWED/infercom-summary-identity.json \
+  --identity-sha256 '<identity-sha256>' \
+  --dependency-lock /ABSOLUTE/REVIEWED/infercom-summary-requirements.lock \
+  --model-root /ABSOLUTE/READONLY/REVIEWED-MODEL \
+  --raw-output '{raw_output}' --no-api
 ```
+
+上面命令只适用于 adapted artifact preparation，不能填入 `fidelity: upstream` 配置。bridge 的 `--model-*`/`--backend-*` 必须逐字段复制 identity manifest 的值，且 identity 中的 dependency-lock SHA 必须指向 bridge receipt 使用的同一文件。bridge 会再次把这些锁与 raw JSON 比较，任一漂移都会在发布前失败。本地模型仍是运行所有者的外部选择；本仓库不会替用户选模型、解析 remote revision 或下载权重。
 
 ```bash
 PYTHONPATH=src .venv/bin/python scripts/build_upstream_receipt_lock.py \

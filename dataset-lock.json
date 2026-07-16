@@ -1,0 +1,5001 @@
+{
+  "datasets": {
+    "java": {
+      "language": "java",
+      "name": "crosscodeeval",
+      "repositories": [
+        {
+          "bytes": 661006,
+          "name": "1754048656-FATJS-4b1e065",
+          "regular_files": 60,
+          "symbolic_links": 0,
+          "tree_sha256": "80efc9a804ca6884b5e0768cb34bbf30844e6063be9324efc379096033b01275"
+        },
+        {
+          "bytes": 547317,
+          "name": "20231-ifba-saj-ads-poo-blog-material-aula-7ef4df7",
+          "regular_files": 106,
+          "symbolic_links": 0,
+          "tree_sha256": "7a0569a8593d55b4ba5cf8450d02264e4481ad7d84194a4038c544459f650582"
+        },
+        {
+          "bytes": 38786,
+          "name": "AADevelops-JaGame-fc2ae51",
+          "regular_files": 19,
+          "symbolic_links": 0,
+          "tree_sha256": "13913dc976dfa782080910c8c98f565f83b949852f7e4c5e2c3590105bc60dd6"
+        },
+        {
+          "bytes": 1190052,
+          "name": "AOSPA-android_device_xiaomi_sm6225-common-0a9c912",
+          "regular_files": 246,
+          "symbolic_links": 0,
+          "tree_sha256": "12dcc48a2d795d9b6c459d1f0def3875d53e0451adf8b028e1bf296259f39255"
+        },
+        {
+          "bytes": 265154,
+          "name": "AntChainOpenLab-AntChainBridgePluginServer-c6acccc",
+          "regular_files": 62,
+          "symbolic_links": 0,
+          "tree_sha256": "9a87d163463d398a04227467eb20d52abc36fc1f29f7e48fcf95b231be011a99"
+        },
+        {
+          "bytes": 48193,
+          "name": "ArcanePlugins-PAPISigns-7a07a38",
+          "regular_files": 18,
+          "symbolic_links": 0,
+          "tree_sha256": "4aa5537e71ed46811cf17f9c3ccf68940fefc3ea82a6ca310e78a5afc2621c4c"
+        },
+        {
+          "bytes": 708264,
+          "name": "BNYMellon-graphql-kata-48706d4",
+          "regular_files": 77,
+          "symbolic_links": 0,
+          "tree_sha256": "508dca9b111a5d5d4c144c743390bfdf3c7891c26c30659d8c4f688c4c76a9f7"
+        },
+        {
+          "bytes": 116341,
+          "name": "Big-billed-shark-fineely-config-6069a36",
+          "regular_files": 27,
+          "symbolic_links": 0,
+          "tree_sha256": "5f940383aa39af1e063921b421369024e5ebf62862f45643ffc2b6221a218784"
+        },
+        {
+          "bytes": 118667,
+          "name": "Big-billed-shark-fineely-log-a1bbea7",
+          "regular_files": 38,
+          "symbolic_links": 0,
+          "tree_sha256": "cf103402aef2c5e498e568ce9533c5fb4c445cbf4229afd14f79c3adb75dcff9"
+        },
+        {
+          "bytes": 60816,
+          "name": "Blamer-io-hub-33ef413",
+          "regular_files": 45,
+          "symbolic_links": 0,
+          "tree_sha256": "d6a180d193de9a25e8d7c79a6a04a5ac2ec842dcbf538ca0d094c86bb82edd4e"
+        },
+        {
+          "bytes": 1185446,
+          "name": "CHRISL7-android_device_xiaomi_sm6225-common-ed8a1e0",
+          "regular_files": 246,
+          "symbolic_links": 0,
+          "tree_sha256": "151ae817981a0a19fe4c6f0c98bc6a74fd98bc5651d02a712cd2867257dced28"
+        },
+        {
+          "bytes": 144972,
+          "name": "Col-E-TreeMapFX-226ef8c",
+          "regular_files": 24,
+          "symbolic_links": 0,
+          "tree_sha256": "29d70b763d6bedd8c47bdb53ebf920ce3556e0c8d3cd1db21e4b1c725564d43d"
+        },
+        {
+          "bytes": 962460,
+          "name": "Cosium-hypermedia-irl-presentation-0269869",
+          "regular_files": 52,
+          "symbolic_links": 0,
+          "tree_sha256": "272cb5505e4fdfe45cac45806c3f2fd6c83c85d7d1e0703dcfc6b01550520220"
+        },
+        {
+          "bytes": 192037,
+          "name": "CounterpointConsulting-agency-5891951",
+          "regular_files": 46,
+          "symbolic_links": 0,
+          "tree_sha256": "689c52339d30d8ef6c27885d2cbe6cda7c209c0c19689654242f0bea8a31ed88"
+        },
+        {
+          "bytes": 216183,
+          "name": "CrackedPolishedBlackstoneBricksMC-minivan-4e8aa7f",
+          "regular_files": 35,
+          "symbolic_links": 0,
+          "tree_sha256": "f193c8d092932f744928d0423b45bc878465e551b8720b76788eced1b3994f4e"
+        },
+        {
+          "bytes": 697994,
+          "name": "Cristike-AquaInput-c8e8cb9",
+          "regular_files": 95,
+          "symbolic_links": 0,
+          "tree_sha256": "6e0643f47093a2af613c0edf4cfefcdab2f01cda88754d802f5fe8547d67996c"
+        },
+        {
+          "bytes": 112516,
+          "name": "DJ-Raven-swing-toast-notifications-4c7978a",
+          "regular_files": 32,
+          "symbolic_links": 0,
+          "tree_sha256": "e3dbb94d4eb5f25a0dd0feccad24b04c41e63f30399bd68f245e6aa225593a5e"
+        },
+        {
+          "bytes": 111768,
+          "name": "DaPutzy-intellij-sops-plugin-d164a55",
+          "regular_files": 30,
+          "symbolic_links": 0,
+          "tree_sha256": "8a49ec5cd477f5172d934d575dbff4c871287de27a90da3d98b61e994e04a2d9"
+        },
+        {
+          "bytes": 554365,
+          "name": "Dalaranian-GodLifeDiary-4811d09",
+          "regular_files": 52,
+          "symbolic_links": 0,
+          "tree_sha256": "8aa0eccf2d906c7f5e844db34e25fe8bde6abc1dca06d837d53b1d72d23a147f"
+        },
+        {
+          "bytes": 1453085,
+          "name": "DarrenTianYe-android_dynamic_load_so-7a70027",
+          "regular_files": 153,
+          "symbolic_links": 0,
+          "tree_sha256": "86a4a0d32dfbbbdaaea82587dbf57aa6d06bbf8f71c2c99036bdffb009217ee4"
+        },
+        {
+          "bytes": 47982,
+          "name": "DennisRippinger-cru-6558fde",
+          "regular_files": 33,
+          "symbolic_links": 0,
+          "tree_sha256": "3b3f56143a802e585503ff50d07aa353e1b55a3950d3ac5074908a4b89a0b0d8"
+        },
+        {
+          "bytes": 236943,
+          "name": "Dzen-Platform-kafka-connect-ytsaurus-518a6b8",
+          "regular_files": 63,
+          "symbolic_links": 0,
+          "tree_sha256": "b657e74ef3390d66aad5337953f0269a617c1e0291d04f27dc70904eedf5a072"
+        },
+        {
+          "bytes": 85231,
+          "name": "EASYHOME-DOORVERSE-easyhome-springcloud-gray-faee63a",
+          "regular_files": 21,
+          "symbolic_links": 0,
+          "tree_sha256": "958399599c7934a4350ed77c3af166cec448958da3147f3c338bbe16280e87f8"
+        },
+        {
+          "bytes": 128566,
+          "name": "EMCProtocol-dev-emc_java_sdk-82e4b0e",
+          "regular_files": 27,
+          "symbolic_links": 0,
+          "tree_sha256": "1e078692717eca500fa8332c7a7a995b3db73779cb4db58835e40778218108df"
+        },
+        {
+          "bytes": 1007983,
+          "name": "EricTra-University-Admission-Final-Version-944c929",
+          "regular_files": 132,
+          "symbolic_links": 0,
+          "tree_sha256": "26b82a7f357f3d945971c2f7b2b8d78f2df7f3c57d2b17a0b1b05b49a25c863f"
+        },
+        {
+          "bytes": 796427,
+          "name": "EricTra-University_Admission-18ace1f",
+          "regular_files": 113,
+          "symbolic_links": 0,
+          "tree_sha256": "6b17645dcf9036a09b42de2f7200af968b5d732e408161bde5767535d61256ae"
+        },
+        {
+          "bytes": 1408699,
+          "name": "Estructura-de-Datos-2223-3-S2-Ejercicios-en-clase-c874295",
+          "regular_files": 201,
+          "symbolic_links": 0,
+          "tree_sha256": "cd1e80bf9ad827540fe7c6184cf85d9eb2287c2bd326fecfe2903e8d1897d0e5"
+        },
+        {
+          "bytes": 372468,
+          "name": "EvilMindDevs-HMS-UnrealEngine-Plugin-9783dfb",
+          "regular_files": 87,
+          "symbolic_links": 0,
+          "tree_sha256": "d6fb69677bbbc88a303f0c74adf2f6f04dc2cdee70cdd62955cc12cd030bb55c"
+        },
+        {
+          "bytes": 3447709,
+          "name": "FitzHastings-DownfallEAM-f1a06ef",
+          "regular_files": 225,
+          "symbolic_links": 0,
+          "tree_sha256": "d2e3e072ebde25248dddabcad55031d647288085925b068750da77b015f032a3"
+        },
+        {
+          "bytes": 114044,
+          "name": "FlorianMichael-CheckHost4J-b580631",
+          "regular_files": 21,
+          "symbolic_links": 0,
+          "tree_sha256": "08b9d99d4b1ac2c895803f5f747774edba2ec94e5e8d4071565e1373085f5472"
+        },
+        {
+          "bytes": 142530,
+          "name": "FlorianMichael-Classic4J-6e0a2ff",
+          "regular_files": 34,
+          "symbolic_links": 0,
+          "tree_sha256": "26e95c706dcc407911db29b4ae0ca737b6ab7bf29138d8d5b64d32bfdea75ca7"
+        },
+        {
+          "bytes": 769644,
+          "name": "FlyJingFish-TitleBar-24dc5b6",
+          "regular_files": 73,
+          "symbolic_links": 0,
+          "tree_sha256": "e19b32988fcd6dea8919e9c861e9fa68bb497467661daf73e0d625585aa0d8f2"
+        },
+        {
+          "bytes": 967293,
+          "name": "Francisco-Jean-API-BRINQUEDOMANIA-0013ce2",
+          "regular_files": 120,
+          "symbolic_links": 0,
+          "tree_sha256": "0b8650016d041ed8300852e731bd89541981248a50a3fcf4ca0f8ecaed6ad504"
+        },
+        {
+          "bytes": 538970,
+          "name": "Fyustorm-mInetiface-6a598f5",
+          "regular_files": 57,
+          "symbolic_links": 0,
+          "tree_sha256": "0054da432140b80673a038c868e3282175500a7281532e4051e4c329e2c20d48"
+        },
+        {
+          "bytes": 180909,
+          "name": "GeyserMC-Hydraulic-80cb8ab",
+          "regular_files": 61,
+          "symbolic_links": 0,
+          "tree_sha256": "8018c255f2aa15b0f53c053a6c2268ccb700e7ecee63c10c2c97d9822c8a2ef2"
+        },
+        {
+          "bytes": 718203,
+          "name": "GoogleCloudPlatform-app-large-data-sharing-java-fd21141",
+          "regular_files": 95,
+          "symbolic_links": 0,
+          "tree_sha256": "e3257acf9d0d99d17fcbdc22cdeda7965beaa33cd02b8271a69bbc143580ff5e"
+        },
+        {
+          "bytes": 918233,
+          "name": "GrapheneOS-Archive-platform_packages_apps_Traceur-2e6c52a",
+          "regular_files": 131,
+          "symbolic_links": 0,
+          "tree_sha256": "fb955124ede426ab54e461aff001324ff40cad4e0b2cdc654b8ca8b63cf44ebd"
+        },
+        {
+          "bytes": 573658,
+          "name": "HO-Artisan-RecipeInProgramming-09cc072",
+          "regular_files": 44,
+          "symbolic_links": 0,
+          "tree_sha256": "9d4d8bf548d829e82e0e5b32f90ca183b33fa575fc6be0ec37baff6a977fe387"
+        },
+        {
+          "bytes": 230987,
+          "name": "HiWord9-RPRenames-fabric-046f2f8",
+          "regular_files": 49,
+          "symbolic_links": 0,
+          "tree_sha256": "cda4d7d3136833e37db531609375a8b8b661a227865bf1e18fd5312af1c63e16"
+        },
+        {
+          "bytes": 473810,
+          "name": "Hypsster-hUtils-d265b4f",
+          "regular_files": 59,
+          "symbolic_links": 0,
+          "tree_sha256": "af601e76e11520f1228807806ba5fcb750ee9ca86e9ea70ce9ad9fea6e8e1ee9"
+        },
+        {
+          "bytes": 268920,
+          "name": "Jan222333444-EasyContactForms-a2cf723",
+          "regular_files": 75,
+          "symbolic_links": 0,
+          "tree_sha256": "5f2815583182b1f90842fc6c9f6d65f54ac8f6349d7db08da748d0192e0a7ab4"
+        },
+        {
+          "bytes": 78432,
+          "name": "JesseTzh-stable-diffusion-java-20f5a07",
+          "regular_files": 20,
+          "symbolic_links": 0,
+          "tree_sha256": "7b84727dfa2fb08e672b080677650456e17db59ea03615eef03b41ee82455a15"
+        },
+        {
+          "bytes": 1156552,
+          "name": "Khajiitos-ServerCountryFlags-e056c80",
+          "regular_files": 306,
+          "symbolic_links": 0,
+          "tree_sha256": "3ae133386b42888d82f8bae7bee0a1174f1f999dbad5df6fd8956adf4ac4083c"
+        },
+        {
+          "bytes": 40507,
+          "name": "Konloch-HTTPdLib-b7a1e2e",
+          "regular_files": 20,
+          "symbolic_links": 0,
+          "tree_sha256": "5825984b6282ebe8d26d16ce292ae683c9b1fcfbc6c3ebaa93739fdf523a5b67"
+        },
+        {
+          "bytes": 341152,
+          "name": "Kyant0-m3color-eaa1e34",
+          "regular_files": 67,
+          "symbolic_links": 0,
+          "tree_sha256": "4c19d5ff861efc746afa2b50a18606094dfffbb269ab03e111703087e79c8018"
+        },
+        {
+          "bytes": 174968,
+          "name": "MCTeamPotato-MineGPT-00b1415",
+          "regular_files": 47,
+          "symbolic_links": 0,
+          "tree_sha256": "120c0e5dc514592af4a3622616eb83a79b276b7276f41c292179168bab4a3421"
+        },
+        {
+          "bytes": 26531,
+          "name": "MERVECETIN1929-Turkcell-Homework1-bdf94f0",
+          "regular_files": 27,
+          "symbolic_links": 0,
+          "tree_sha256": "b82591bcc7345cd29fd36591a6cd82808cd0121be807f92feca2e212e48c3a31"
+        },
+        {
+          "bytes": 1165632,
+          "name": "MichaelsPlayground-NfcHceNdefEmulator-fa2ca23",
+          "regular_files": 81,
+          "symbolic_links": 0,
+          "tree_sha256": "1706f17076f62a2c31f2e6ae433ea939656ebf9d83b46966e4d8da291ca13517"
+        },
+        {
+          "bytes": 162585,
+          "name": "Mikhail2048-properties-maven-plugin-2ab2e8e",
+          "regular_files": 37,
+          "symbolic_links": 0,
+          "tree_sha256": "7cbf0f2864623718b42739ccd4227bea3ced610e7683bbfdc088396eabaeda72"
+        },
+        {
+          "bytes": 76905,
+          "name": "MrMystery10-del-Slirik-b1c532b",
+          "regular_files": 61,
+          "symbolic_links": 0,
+          "tree_sha256": "79f7690cf3b885254e6e3769b361fb93b5684d48642155e53f384afaac8f018b"
+        },
+        {
+          "bytes": 22778,
+          "name": "MuhammetTahaDemiryol-Turkcell-Homework-39026c6",
+          "regular_files": 19,
+          "symbolic_links": 0,
+          "tree_sha256": "06ff7ad0b048ec5f61b90f3d34dab162d937a0158378108b8cea401d380de98e"
+        },
+        {
+          "bytes": 173768,
+          "name": "MyWorldLLC-Buoy-c7d77a1",
+          "regular_files": 49,
+          "symbolic_links": 0,
+          "tree_sha256": "95457f483cff8ca695252ea7a2d53bfc32c7f4d8439a9cec004676a2aa835e7b"
+        },
+        {
+          "bytes": 106918,
+          "name": "NBXXF-XXFi18nPlugin-065127d",
+          "regular_files": 22,
+          "symbolic_links": 0,
+          "tree_sha256": "555a78ce166d49775f0bc476ecc95ba40f8842561cc4b0782e73b972ffa0e836"
+        },
+        {
+          "bytes": 245132,
+          "name": "NeoProtect-NeoPlugin-a71f673",
+          "regular_files": 60,
+          "symbolic_links": 0,
+          "tree_sha256": "66b9896462a6b0953a2474c55c3dddbf12e74beb1234baf4a99d8d51dbbccb04"
+        },
+        {
+          "bytes": 510543,
+          "name": "Neural-Enigma-Art-sales-Spring-Boot-57a8036",
+          "regular_files": 47,
+          "symbolic_links": 0,
+          "tree_sha256": "e494b95ed0613a15b128680e489e985b50073a8d367949371a6757ff95fdaa5a"
+        },
+        {
+          "bytes": 180645,
+          "name": "Neural-Enigma-Ecommerce-Sales-Dashboard-Spring-0130f60",
+          "regular_files": 63,
+          "symbolic_links": 0,
+          "tree_sha256": "fcb869e851b10e526d12734ad60cda08c93d7a34b214110540337084c03445a4"
+        },
+        {
+          "bytes": 202999,
+          "name": "Neural-Enigma-RestaurantManagement-Spring-Boot-Java-086881a",
+          "regular_files": 90,
+          "symbolic_links": 0,
+          "tree_sha256": "aa43c9ef71d172d0f4687c10940f13d541021f445bf7b752fbcaa048ac84ac3c"
+        },
+        {
+          "bytes": 1189119,
+          "name": "No-Country-c11-19-m-javareact-cf62efa",
+          "regular_files": 143,
+          "symbolic_links": 0,
+          "tree_sha256": "49210ccac9ba5d16236a41f92bd1b3831aa3cb2a44c0a2c61ef9a94ce2cc11f0"
+        },
+        {
+          "bytes": 402167,
+          "name": "Nova-Committee-Flotage-Fabric-6478e2a",
+          "regular_files": 227,
+          "symbolic_links": 0,
+          "tree_sha256": "238771ee8ec1ece6d5962bf2ad6d60283a81974fb1ae35723c2bc67dea3f1eb3"
+        },
+        {
+          "bytes": 315170,
+          "name": "OSUSecLab-QtRE-e0bcde6",
+          "regular_files": 32,
+          "symbolic_links": 0,
+          "tree_sha256": "8861b3f9b3cb3ee156a7975c8fa7bb7e769b05cddf198751fd57ccabc0ddfeb9"
+        },
+        {
+          "bytes": 4358420,
+          "name": "OpenQuickJS-quickjs-android-0319d76",
+          "regular_files": 237,
+          "symbolic_links": 0,
+          "tree_sha256": "62d3b438f368fdaa95b7454798240a1aeaeff8c0aae4754fc842ebc1774d7113"
+        },
+        {
+          "bytes": 295679,
+          "name": "OrangoMango-Chess-c4bd8f5",
+          "regular_files": 45,
+          "symbolic_links": 0,
+          "tree_sha256": "410af9f4a2c5d53feaca7dee6b75eb58e90c33b6ddc5690d83fd4bf5dbcf0e1d"
+        },
+        {
+          "bytes": 188877,
+          "name": "OseiasYC-SpringBook-76f673d",
+          "regular_files": 44,
+          "symbolic_links": 0,
+          "tree_sha256": "c5d883e94bc816981169ffe01358c3a2fa6915a28b8d4d23d0b71748f9bb4504"
+        },
+        {
+          "bytes": 481389,
+          "name": "OseiasYC-SpringBook-v3-dcc7eb1",
+          "regular_files": 60,
+          "symbolic_links": 0,
+          "tree_sha256": "b256334c26f6324b075344fd2feb68fdf421c25ebeca7b1a10f6dc908bc1696e"
+        },
+        {
+          "bytes": 144872,
+          "name": "Ozeitis-Enhancing-7c0fc20",
+          "regular_files": 25,
+          "symbolic_links": 0,
+          "tree_sha256": "330517cbad567c95a1c12549f3110e1d9c908c2ff7cf39fed83d22094121ea29"
+        },
+        {
+          "bytes": 132712,
+          "name": "PEC-CSS-acm-website-backend-b92d4e4",
+          "regular_files": 48,
+          "symbolic_links": 0,
+          "tree_sha256": "eea4989fcbf0602fca761fb7f40af70dc70d7a16b64ffff181cd348ca29e3c30"
+        },
+        {
+          "bytes": 1258195,
+          "name": "PixelExperience-Devices-device_xiaomi_sm6225-common-ac5a1ea",
+          "regular_files": 247,
+          "symbolic_links": 0,
+          "tree_sha256": "68d1383029905857a1481caba8d551a5113d65c1d7bd3a7972cd1520768c2ff3"
+        },
+        {
+          "bytes": 193714,
+          "name": "PlaytikaOSS-maven-plugins-1781693",
+          "regular_files": 38,
+          "symbolic_links": 0,
+          "tree_sha256": "7b294721d6101d731473d54029dc8c8547fad40e9f079138657fcadad3777cb1"
+        },
+        {
+          "bytes": 432953,
+          "name": "PolyRocketMatt-Reflow-8aee734",
+          "regular_files": 55,
+          "symbolic_links": 0,
+          "tree_sha256": "b916eae71e85393228e50276c498252ff98713b08b42ce878be47c9d292dfe70"
+        },
+        {
+          "bytes": 150947,
+          "name": "PortingLab-ForgedLoaderAPI-610f27f",
+          "regular_files": 45,
+          "symbolic_links": 0,
+          "tree_sha256": "6cefbf54b843a4c3b22c0220870b2cbef548bfa752a4b056cab49f7fa5ae71ef"
+        },
+        {
+          "bytes": 520170,
+          "name": "PyAlaie-spotify-408f7ba",
+          "regular_files": 79,
+          "symbolic_links": 0,
+          "tree_sha256": "e092a5006d61ec7b905ca8bb2d998add0071d8db14c11710fd80d45fd0e11614"
+        },
+        {
+          "bytes": 627229,
+          "name": "RHEcosystemAppEng-exhort-747acb8",
+          "regular_files": 119,
+          "symbolic_links": 0,
+          "tree_sha256": "b12616a5d2e0d29454f463620de565d0c44fea4d92c0aa1a2ef06aa91b30d1f2"
+        },
+        {
+          "bytes": 99960,
+          "name": "Rabby033-Online-Course-Management-System-4258105",
+          "regular_files": 71,
+          "symbolic_links": 0,
+          "tree_sha256": "2fbb11676585408c484e5993c93d4fef4ea898a633b347a932c31db3e58aa152"
+        },
+        {
+          "bytes": 26788,
+          "name": "RealAlphaUA-Skript-a61d959",
+          "regular_files": 21,
+          "symbolic_links": 0,
+          "tree_sha256": "d878888722b1bc0070b15a199b4fe3250a02671435fa9466197b877eb96e4e1f"
+        },
+        {
+          "bytes": 158520,
+          "name": "RebieKong-file-bridge-c3b4855",
+          "regular_files": 58,
+          "symbolic_links": 0,
+          "tree_sha256": "e8932e863999006790b22364b2bef52af3e29dc4cbc0a494be7d63bc4719d70d"
+        },
+        {
+          "bytes": 68999,
+          "name": "Riicarus-SaggioTask-5f8b53a",
+          "regular_files": 22,
+          "symbolic_links": 0,
+          "tree_sha256": "c98b6aa01761e1baefc419e8fdc74ccf0da9e67304cefc397f8ff5c4563470ef"
+        },
+        {
+          "bytes": 256211,
+          "name": "SHsuperCM-Stonecutter-937eca5",
+          "regular_files": 67,
+          "symbolic_links": 0,
+          "tree_sha256": "86964df2d4c2849706eabde39f2244bed7e0b9f267373735dedc76dd48a45134"
+        },
+        {
+          "bytes": 173335,
+          "name": "SadGhostYT-Espresso-f09023a",
+          "regular_files": 30,
+          "symbolic_links": 0,
+          "tree_sha256": "b5729949c270c6eb2a4f97f624bd2699941f64643c815cd476046619207c55ab"
+        },
+        {
+          "bytes": 686570,
+          "name": "Silence1017-EtherWatchdog_Server-a419615",
+          "regular_files": 51,
+          "symbolic_links": 0,
+          "tree_sha256": "033d441e5aa8ef5f9dc5ed67e6140200959389cc7bca57c852c3b326537f21c1"
+        },
+        {
+          "bytes": 97014,
+          "name": "SocketC0nnection-JVA-83eab43",
+          "regular_files": 49,
+          "symbolic_links": 0,
+          "tree_sha256": "c424902431f445a271ff58ebc493904eaf977ba1c794a9c04884385541b4eacc"
+        },
+        {
+          "bytes": 2761102,
+          "name": "Sparks-and-Rotation-woodencog-bb3d3ef",
+          "regular_files": 8210,
+          "symbolic_links": 0,
+          "tree_sha256": "d7ac1bf73a5b73194ca316c281c2cc91566f23c1166a12e611b51cdaa253d3d0"
+        },
+        {
+          "bytes": 34442,
+          "name": "TechnicallyCoded-FoliaLib-8f9f24f",
+          "regular_files": 17,
+          "symbolic_links": 0,
+          "tree_sha256": "8982c5abd99057936813d434ae2c418ad461a6c58a9da16ef15169dbd81f29a6"
+        },
+        {
+          "bytes": 252481,
+          "name": "TheHamester-HitIndicator-261bcb9",
+          "regular_files": 48,
+          "symbolic_links": 0,
+          "tree_sha256": "61940379baed93b9dadbdff7686303c609ad64e01a85157b9ecb3bcaf72da28b"
+        },
+        {
+          "bytes": 112305,
+          "name": "TheKaVu-GameAPI-acf2cb4",
+          "regular_files": 51,
+          "symbolic_links": 0,
+          "tree_sha256": "63d849dd7e5f2f61193e76d1103f263c3e2b79929f4fa4ac9952fe021fa309c1"
+        },
+        {
+          "bytes": 109877,
+          "name": "ThomasMiz-springmvc-guide-d59137b",
+          "regular_files": 52,
+          "symbolic_links": 0,
+          "tree_sha256": "af4b4866586eaace6a33b16c5fb0f5883b76f0c7d5644ae984ca07d6e69c4f9b"
+        },
+        {
+          "bytes": 58606,
+          "name": "TosoxDev-Tosox-Jr-362c6b5",
+          "regular_files": 34,
+          "symbolic_links": 0,
+          "tree_sha256": "7b8ad1ef74524f30ece96db5ad3c92e9a84b3142b2fa3e2cd96c98f79d126d55"
+        },
+        {
+          "bytes": 182265,
+          "name": "Tripli33-airlines-2e5df64",
+          "regular_files": 42,
+          "symbolic_links": 0,
+          "tree_sha256": "d932358888476840f942100e75e8005e3be1d7d3c535097a18e871e3428c6ad8"
+        },
+        {
+          "bytes": 939637,
+          "name": "TrumanDu-the-force-ae8d6ed",
+          "regular_files": 64,
+          "symbolic_links": 0,
+          "tree_sha256": "ca73564d40c982f4efd9fdd2d6e4b26450a1b8efd0373a3a02744bdcf9b21a1d"
+        },
+        {
+          "bytes": 36472,
+          "name": "WHyxrs-DesignMode-5af30b7",
+          "regular_files": 41,
+          "symbolic_links": 0,
+          "tree_sha256": "96957d275711e509df514fcf3c3035f0d242920e5404bfafe1c2f89234de097a"
+        },
+        {
+          "bytes": 1865003,
+          "name": "Western-parotia-BookViewProject-1727e80",
+          "regular_files": 138,
+          "symbolic_links": 0,
+          "tree_sha256": "f9527de0a0677cba69943b9505003c950d1124c4788b37b083dcb833158b17c4"
+        },
+        {
+          "bytes": 911926,
+          "name": "Western-parotia-EaseLint-a9e3988",
+          "regular_files": 278,
+          "symbolic_links": 0,
+          "tree_sha256": "003448f866a7912cbaca3ffd234c4a3dff1911413f99056b48a26cc0c0e1d14a"
+        },
+        {
+          "bytes": 512094,
+          "name": "Western-parotia-Net-accd348",
+          "regular_files": 117,
+          "symbolic_links": 0,
+          "tree_sha256": "f18fa30d1ed5ebd447fd42e95ff1fba1ce0ecabe384f88d847e4064470794b8c"
+        },
+        {
+          "bytes": 156394,
+          "name": "XenyriaNET-xeem-b635ea0",
+          "regular_files": 36,
+          "symbolic_links": 0,
+          "tree_sha256": "e36ac285779e07ea681cc161c39ef64ebe2c3a0930df19d5f72c90a9086be993"
+        },
+        {
+          "bytes": 289726,
+          "name": "YunaBraska-github-workflow-plugin-a13028a",
+          "regular_files": 62,
+          "symbolic_links": 0,
+          "tree_sha256": "e3ba143dba0ebbd9dba875face41a6a62b67ea852b043051563696c3a7c36fe1"
+        },
+        {
+          "bytes": 1149259,
+          "name": "ZhongFuCheng3y-hades-dfd5ea1",
+          "regular_files": 75,
+          "symbolic_links": 0,
+          "tree_sha256": "e69c48d5865d0a6cd766b0944624a6d514adcd8efdafc3bac9c15949e0a7c35a"
+        },
+        {
+          "bytes": 83850,
+          "name": "aaron-ai-rocketmq-opentelemetry-f943317",
+          "regular_files": 15,
+          "symbolic_links": 0,
+          "tree_sha256": "60fd803d8f022e12d13fc9b8c9065b5ef8d038d0b59aee7321cd2693b296281d"
+        },
+        {
+          "bytes": 92401,
+          "name": "achousa-telegram-gpt-bot-ff31db1",
+          "regular_files": 22,
+          "symbolic_links": 0,
+          "tree_sha256": "7ec56a48b4f431a4cd6fac10d6468ce14e003f4d757cf6d276184d80c201b27b"
+        },
+        {
+          "bytes": 115838,
+          "name": "acikek-hazard-diamond-faf1ee8",
+          "regular_files": 55,
+          "symbolic_links": 0,
+          "tree_sha256": "00fca3b0e83aa5e70dfa21448261448a6e15ef14546dc7e6162e0cdb5f7642eb"
+        },
+        {
+          "bytes": 117365,
+          "name": "admin4j-admin4j-json-dedd7eb",
+          "regular_files": 52,
+          "symbolic_links": 0,
+          "tree_sha256": "5a55d1ac9b9539911283d3999bca6652ab2179da15a8dcb4d0c77ba16e5d3d5b"
+        },
+        {
+          "bytes": 123970,
+          "name": "adorabled4-springboot-template-c06b07d",
+          "regular_files": 55,
+          "symbolic_links": 0,
+          "tree_sha256": "e9780a5c8a20df53d7068bcdae9c97cd46d85dce7a7e02ee5fc9a8c0b9ed55fa"
+        },
+        {
+          "bytes": 113448,
+          "name": "adryd325-sneaky-df32bca",
+          "regular_files": 25,
+          "symbolic_links": 0,
+          "tree_sha256": "3b207d04bc8920c23f96ea994f2dfbc824b8f797d1df3c0aae7cf8e0d7adc8ef"
+        },
+        {
+          "bytes": 646885,
+          "name": "akang943578-java-bard-api-7352c25",
+          "regular_files": 23,
+          "symbolic_links": 0,
+          "tree_sha256": "d51cb3e428200cd8fb56793d12bed5ea4133067a1df850fff10b79c8baea03dc"
+        },
+        {
+          "bytes": 466243,
+          "name": "akshayp7-playwright-java-cucumber-f722d27",
+          "regular_files": 36,
+          "symbolic_links": 0,
+          "tree_sha256": "e32d77a7760fc7cb08562c20530f3ee7ecf7959883cfef3815a90a45bde25ba3"
+        },
+        {
+          "bytes": 420306,
+          "name": "aliturgutbozkurt-city-application-23ee1fb",
+          "regular_files": 72,
+          "symbolic_links": 0,
+          "tree_sha256": "88bf4c349888f689856a8f2faef00ec829ca0e6af46826d271350d3c440ac74f"
+        },
+        {
+          "bytes": 80881,
+          "name": "aliyun-alibabacloud-package-deployment-plugin-af7d0f8",
+          "regular_files": 82,
+          "symbolic_links": 0,
+          "tree_sha256": "0c02ea7d671fc1830afbf65809e7b5b734477adc9b5859374a09baa5475a3aea"
+        },
+        {
+          "bytes": 486124,
+          "name": "aliyun-alibabacloud-push-reactnative-plugin-bf5b821",
+          "regular_files": 107,
+          "symbolic_links": 0,
+          "tree_sha256": "171f6f816c078b5e752c36b154cf3f428e0ccce7b9fd1d4cd0e3f3ecf98c28fe"
+        },
+        {
+          "bytes": 233085,
+          "name": "apache-incubator-paimon-shade-bfc2f24",
+          "regular_files": 50,
+          "symbolic_links": 0,
+          "tree_sha256": "dca630ac7aa60a5dedc0ddd27a9dbc3c3afe9b163775d726054623c3957ea57f"
+        },
+        {
+          "bytes": 128579,
+          "name": "applejuiceyy-FiguraStockfish-9530a39",
+          "regular_files": 43,
+          "symbolic_links": 0,
+          "tree_sha256": "1ebcf70d36a96ba9eca32f69f64dbe62d3010b0aba77c21f9e15b202624a5847"
+        },
+        {
+          "bytes": 150683,
+          "name": "aress31-burpgpt-79ea6b9",
+          "regular_files": 26,
+          "symbolic_links": 0,
+          "tree_sha256": "f3abbb6bbf0cd19361e491dcf38225018a2b07dcf78b96ad60d3c61da7e9fca3"
+        },
+        {
+          "bytes": 56674,
+          "name": "aserto-dev-aserto-java-8042222",
+          "regular_files": 17,
+          "symbolic_links": 0,
+          "tree_sha256": "d701341adf6f79774b7b5d79108ca6efb3344bd851a888629d3b18e5b5a583ba"
+        },
+        {
+          "bytes": 221434,
+          "name": "aws-personalize-kafka-connector-cb28efc",
+          "regular_files": 36,
+          "symbolic_links": 0,
+          "tree_sha256": "e4a400b4b3856a6fb012d039456b024e717e40564767cbe034e4d3930147692c"
+        },
+        {
+          "bytes": 54018,
+          "name": "blessedmusicalturkeys-project-release-notes-d9120d6",
+          "regular_files": 17,
+          "symbolic_links": 0,
+          "tree_sha256": "8ebebef8707ef5ee93d702d89fe326218c3da5de69c7fd31a1dc87cf01702122"
+        },
+        {
+          "bytes": 189821,
+          "name": "bouchraakl-LotMaster-Backend-eae3cc8",
+          "regular_files": 41,
+          "symbolic_links": 0,
+          "tree_sha256": "07109ab0471eb619f32bc691e972a486e76aa50635f518dcb2e9f2de900c6642"
+        },
+        {
+          "bytes": 167463,
+          "name": "brokiem-BedrockReplay-adc9701",
+          "regular_files": 52,
+          "symbolic_links": 0,
+          "tree_sha256": "6b6a8e6ab16a081e2b429322c7887441a585c14ff89a3c6d6ff36dad8fc55a14"
+        },
+        {
+          "bytes": 602859,
+          "name": "burningtnt-SimpleWEBP-0bdd60c",
+          "regular_files": 112,
+          "symbolic_links": 0,
+          "tree_sha256": "2c35aeb8df98a1e5a97095881fe7a5ef71055cd1cb6a18572e927c5a4546cdc0"
+        },
+        {
+          "bytes": 112330,
+          "name": "camunda-community-hub-camunda-modeler-template-generator-155826e",
+          "regular_files": 41,
+          "symbolic_links": 0,
+          "tree_sha256": "1fc1ed5d9e49e1863cfe67866835395ecb4b0d3f0c7b9a8972755e21c9e1cae0"
+        },
+        {
+          "bytes": 175867,
+          "name": "carlrobertoh-openai-client-7a73e99",
+          "regular_files": 63,
+          "symbolic_links": 0,
+          "tree_sha256": "350ecbedbb4978dd08eff469884b91d488632cdd2717b81917e0286e0a30cd2c"
+        },
+        {
+          "bytes": 42817,
+          "name": "ckmu32-Bot-Checker-c582a74",
+          "regular_files": 19,
+          "symbolic_links": 0,
+          "tree_sha256": "5dcfb583394e681cd340b27626449ab6da6a6c8553619521083eb5f8e762dca2"
+        },
+        {
+          "bytes": 139147,
+          "name": "conena-therlock-0000c84",
+          "regular_files": 38,
+          "symbolic_links": 0,
+          "tree_sha256": "b86aeea376863e156acc4869858906c0c7f44bb07328bdcf498812be62ef28e9"
+        },
+        {
+          "bytes": 164671,
+          "name": "coralblocks-CoralME-ec2b736",
+          "regular_files": 34,
+          "symbolic_links": 0,
+          "tree_sha256": "d3da0d187ccc5d2b118931171dd2db594a7060af6592624d2336cb58137a134a"
+        },
+        {
+          "bytes": 228484,
+          "name": "criccomini-twister-4e63c85",
+          "regular_files": 41,
+          "symbolic_links": 0,
+          "tree_sha256": "9332d5e85e9c0a4a8133479f28808c6d2db7d1edf9b32ab827b79e929cfeff63"
+        },
+        {
+          "bytes": 64876,
+          "name": "czqclm-aicq-open-ai-api-a7b76bc",
+          "regular_files": 33,
+          "symbolic_links": 0,
+          "tree_sha256": "63b6c6b972275f682562ef135f151b7cfc985913cb8f27606a4df51ce621b200"
+        },
+        {
+          "bytes": 621155,
+          "name": "danielsobrado-edgar-cik-cusip-ticker-sector-service-745194d",
+          "regular_files": 47,
+          "symbolic_links": 0,
+          "tree_sha256": "13c304ab60e2fa28d85b3651dbd4aa3a74089b0ce9482effbbbf19d8e5c4d6b8"
+        },
+        {
+          "bytes": 113828,
+          "name": "dannegm-BlockEntities-7256b11",
+          "regular_files": 48,
+          "symbolic_links": 0,
+          "tree_sha256": "8047f4103c224a467f4f3b9eb2f68430af4d3e902cda3d4f1d942bcdaa062471"
+        },
+        {
+          "bytes": 119029,
+          "name": "darkevilmac-FedUp-d741f7d",
+          "regular_files": 28,
+          "symbolic_links": 0,
+          "tree_sha256": "605598bbcf4f0c5d02a0cc002272c18540278b65fbd95a686e99956847308d35"
+        },
+        {
+          "bytes": 701256,
+          "name": "dataplatform-lab-deltastore-017c850",
+          "regular_files": 440,
+          "symbolic_links": 0,
+          "tree_sha256": "9a91f37b7abd0919943d6f55690d2c896dd5211cbd4744c407f80819da2b8ea9"
+        },
+        {
+          "bytes": 1430643,
+          "name": "dd8023dd-chatgpt-web-server-7bd2f76",
+          "regular_files": 150,
+          "symbolic_links": 0,
+          "tree_sha256": "a1cc3510555fb377d89081f8a16efec5407ec94e244495c8354cc345da76607f"
+        },
+        {
+          "bytes": 265456,
+          "name": "decodableco-decodable-pipeline-sdk-af78b8a",
+          "regular_files": 63,
+          "symbolic_links": 0,
+          "tree_sha256": "dba6dbf3293ab091df97b913dc5feb8808db183e2778ae9e816cc7f54c7c09a9"
+        },
+        {
+          "bytes": 210935,
+          "name": "deeround-jdbc-plus-a0dcdfd",
+          "regular_files": 60,
+          "symbolic_links": 0,
+          "tree_sha256": "5cd8a38e016a10210e8dd8593dc29d235f50e24c18f7dba903e9e2392c59aff6"
+        },
+        {
+          "bytes": 1501674,
+          "name": "deshaw-pjrmi-4212d0a",
+          "regular_files": 89,
+          "symbolic_links": 1,
+          "tree_sha256": "13b54a56c2c0c6d8b4cf3d0109512434a5a3044d4b8ec3684654495102053af5"
+        },
+        {
+          "bytes": 91403,
+          "name": "digitalinnovationone-spring-boot-3-rest-api-template-55aab88",
+          "regular_files": 23,
+          "symbolic_links": 0,
+          "tree_sha256": "ab93194cd5fd642ef0d0e715867857e32e830051dd9f766e33e680986e51df2c"
+        },
+        {
+          "bytes": 14366,
+          "name": "dmitriyvolk-redrover-draw-b9b5e7d",
+          "regular_files": 24,
+          "symbolic_links": 0,
+          "tree_sha256": "99fe8424264e281ea853ab5b912416fc9a64b9e8109b3f3831d14c18be19b886"
+        },
+        {
+          "bytes": 595400,
+          "name": "dudu-Dev0-WearGPT-2a5428e",
+          "regular_files": 137,
+          "symbolic_links": 0,
+          "tree_sha256": "26058f54b240f0d61e3b297815cc256dbd2069734711d90d5ca643ba45829572"
+        },
+        {
+          "bytes": 182584,
+          "name": "enzogebauer-duckling_animes-a00d26d",
+          "regular_files": 62,
+          "symbolic_links": 0,
+          "tree_sha256": "97abb4864e1873f54beec43936a7184c1736f09e2e99d9f5579f06f396766824"
+        },
+        {
+          "bytes": 146380,
+          "name": "enzulode-networking-library-dfda932",
+          "regular_files": 33,
+          "symbolic_links": 0,
+          "tree_sha256": "c061f1aea0573c1d7970bddabfcaf2b8944233a265f204f8bed68fe14b260c7d"
+        },
+        {
+          "bytes": 245777,
+          "name": "ericblue-ChatGPT-Twilio-Java-e88e8a0",
+          "regular_files": 34,
+          "symbolic_links": 0,
+          "tree_sha256": "39dc49180db301fa0a6fba0b594ffc5877ca48bfeaa25374acf10c9688fe5332"
+        },
+        {
+          "bytes": 3543471,
+          "name": "felldo-JEmoji-a3e9bdb",
+          "regular_files": 33,
+          "symbolic_links": 0,
+          "tree_sha256": "31d549eb7934f9ea7013c86594b77a95051611399951569e89e248e2ca88a899"
+        },
+        {
+          "bytes": 212940,
+          "name": "filipe-oliv95-TrabalhoBancoPOO_Grupo7-e86048d",
+          "regular_files": 74,
+          "symbolic_links": 0,
+          "tree_sha256": "04daf4fb2ed80a1b7dbf83c9b194ca3c2ec0cd369e655e9b44fd851928b7dcee"
+        },
+        {
+          "bytes": 40371,
+          "name": "florianpirchner-java-gpt-commands-8f92fe9",
+          "regular_files": 19,
+          "symbolic_links": 0,
+          "tree_sha256": "fa4c8f512504a974fbbbed572b8b3745feff5a96f4fda7394c85ca7e3d0dbfc8"
+        },
+        {
+          "bytes": 99583,
+          "name": "flytegg-ls-projects-d0e70ee",
+          "regular_files": 59,
+          "symbolic_links": 0,
+          "tree_sha256": "383fbf48747c11e94ed62b7258c78798e06c2cfb0aaee198f09a461e560e1479"
+        },
+        {
+          "bytes": 140278,
+          "name": "frank89722-Staaaaaaaaaaaack-65a0402",
+          "regular_files": 44,
+          "symbolic_links": 0,
+          "tree_sha256": "544e638dc2fde7e41c6530bc13f75774c843cbdf42c0f18d72f429a35ff1399b"
+        },
+        {
+          "bytes": 138278,
+          "name": "frazik-main-AmplifyGPT-ac49c2a",
+          "regular_files": 37,
+          "symbolic_links": 0,
+          "tree_sha256": "db35d5409fe1caa00c07d5ac43129f5aabe53df47e6423bd26a622cfac50d07d"
+        },
+        {
+          "bytes": 105478,
+          "name": "froobynooby-SeeMore-8347860",
+          "regular_files": 25,
+          "symbolic_links": 0,
+          "tree_sha256": "8e3e458e91fbcbca242ceac9b06aa251156fa9442265dde9b4f2ed8ed5b437d1"
+        },
+        {
+          "bytes": 31940,
+          "name": "george-java-native-obfuscation-study-76ae062",
+          "regular_files": 29,
+          "symbolic_links": 0,
+          "tree_sha256": "99d87583dc2408e6339a4a841ada5f3465a3b2f470d94499dfb8808fbefa23f1"
+        },
+        {
+          "bytes": 60403,
+          "name": "gerasiovM-ParticleAPI-376987e",
+          "regular_files": 33,
+          "symbolic_links": 0,
+          "tree_sha256": "6dd3fe2a348e42fca8156584d4bbae8cddf9206a1c3da453f432a0fdc3889880"
+        },
+        {
+          "bytes": 149024,
+          "name": "germanosin-kafka-leader-election-bfac281",
+          "regular_files": 31,
+          "symbolic_links": 0,
+          "tree_sha256": "724b7001a47d18277b81719d1411753fbfc7a2c0cb3c77188a343d679470dcad"
+        },
+        {
+          "bytes": 119388,
+          "name": "google-cql-on-beam-82f1c68",
+          "regular_files": 20,
+          "symbolic_links": 0,
+          "tree_sha256": "d6b7f02b2e213717a39cb05229be0f1358abbbd4911d9ed541fb9d00823ee913"
+        },
+        {
+          "bytes": 72540,
+          "name": "grcreutzberg-dice-api-d58bb3d",
+          "regular_files": 23,
+          "symbolic_links": 0,
+          "tree_sha256": "c5eab60fbea2ad8d74b79fe80730dabe51826277b37d750e277bbb4f80f7a165"
+        },
+        {
+          "bytes": 1057050,
+          "name": "gtomitsuka-rn-phone-number-input-2f2e43b",
+          "regular_files": 124,
+          "symbolic_links": 0,
+          "tree_sha256": "115db002872e5e0c8d9a66be9bf686e55b10e81a804a44a4c4f268702127af30"
+        },
+        {
+          "bytes": 52124,
+          "name": "heartalborada-del-newbingAPI-1102bfb",
+          "regular_files": 25,
+          "symbolic_links": 0,
+          "tree_sha256": "a02531b5bc00c70c652a6173aa31dcca35e3aece60abd10a38d8e421120053b6"
+        },
+        {
+          "bytes": 94390,
+          "name": "hiparker-lint-rpc-framework-e64aac0",
+          "regular_files": 67,
+          "symbolic_links": 0,
+          "tree_sha256": "7869783d81ad876dddc1932378cdc489c172589df816eac8c19e11649e3b2ad8"
+        },
+        {
+          "bytes": 110538,
+          "name": "iAldrich23xX-libasynWebhook-52a1773",
+          "regular_files": 52,
+          "symbolic_links": 0,
+          "tree_sha256": "1d7cd7c72f43bf594107bd88167d04b04204f01b03114af40a5718154d848a79"
+        },
+        {
+          "bytes": 161182,
+          "name": "iamr0s-Dhizuku-API-009d517",
+          "regular_files": 96,
+          "symbolic_links": 0,
+          "tree_sha256": "ded4232370dd990746db7dfe08e3fef2374cf7862b482233e4a3f4231ffb9f74"
+        },
+        {
+          "bytes": 2643460,
+          "name": "jaketracey-opax-44a71f1",
+          "regular_files": 288,
+          "symbolic_links": 0,
+          "tree_sha256": "6137d87b7009130609c38fa5909f2fd41a61e9b9693aed46c47a9faa3ad8d735"
+        },
+        {
+          "bytes": 274353,
+          "name": "jaredlll08-searchables-2cb19ff",
+          "regular_files": 95,
+          "symbolic_links": 0,
+          "tree_sha256": "5d620b45bfeb4d1bf692ff112abc066bfa44dbc68658c677400c8c77d2f04cfc"
+        },
+        {
+          "bytes": 404001,
+          "name": "jcsirot-dagger-java-sdk-366c947",
+          "regular_files": 58,
+          "symbolic_links": 0,
+          "tree_sha256": "3bc4319708e6be62777026927ab6d1f8760b0ba69f37e85253e11b227cbfdda1"
+        },
+        {
+          "bytes": 707339,
+          "name": "k0hlii-reservationsystem-cf95137",
+          "regular_files": 33,
+          "symbolic_links": 0,
+          "tree_sha256": "735f9c17441e761f88ddcd4285b50af95e666bb44f85a59a24b540dc1b6e6fb8"
+        },
+        {
+          "bytes": 190054,
+          "name": "ka0un-DiscordLeaderboards-ffaaf38",
+          "regular_files": 63,
+          "symbolic_links": 0,
+          "tree_sha256": "08d3cedb5ebc9f5a36b7362402d7c1919268c43082b68348d22d775f10a169e7"
+        },
+        {
+          "bytes": 316627,
+          "name": "keith2018-SharedTexture-1995d41",
+          "regular_files": 59,
+          "symbolic_links": 0,
+          "tree_sha256": "4f875caee21f780e40d5c90ae099cbdd38181525e496ad2465c083f631b7d8f1"
+        },
+        {
+          "bytes": 189081,
+          "name": "kingschan1204-easycrawl-a5aade8",
+          "regular_files": 52,
+          "symbolic_links": 0,
+          "tree_sha256": "75e4a91e7ae71dbdef87837c442d5ac787166b383ed5fcee0b987698cdf24320"
+        },
+        {
+          "bytes": 243749,
+          "name": "klepto-unreflect-a818c39",
+          "regular_files": 46,
+          "symbolic_links": 0,
+          "tree_sha256": "27f74da1d575d8ceecf32ef529d0523c4c74cdd6cc8a43b800a59363b87798d8"
+        },
+        {
+          "bytes": 75655,
+          "name": "l3r8yJ-milan-9813ad6",
+          "regular_files": 57,
+          "symbolic_links": 0,
+          "tree_sha256": "5eaaa9facb52a695ae6edfbf61872f676ef0692443156041691cac32f1de27da"
+        },
+        {
+          "bytes": 101025,
+          "name": "landonjw-GooeyUI-e1b3d47",
+          "regular_files": 39,
+          "symbolic_links": 0,
+          "tree_sha256": "c489a86ccca26b49e661efa2d2919ca82a05c704de31614d382dda56a7e9cd79"
+        },
+        {
+          "bytes": 113085,
+          "name": "lihangfu-copilot-server-41b259b",
+          "regular_files": 32,
+          "symbolic_links": 0,
+          "tree_sha256": "72a0a12b01f9fbcd0a580f7520dedf6cadbfc07a94ad937e15f25ee242ed6eae"
+        },
+        {
+          "bytes": 141036,
+          "name": "limebrew-org-xpense-service-54b5f64",
+          "regular_files": 36,
+          "symbolic_links": 0,
+          "tree_sha256": "80283dac1b19acfabbafcb912d7ec81364eed206395aea9109ab4924ab7275d7"
+        },
+        {
+          "bytes": 528452,
+          "name": "lvoegl-chatters-api-da3fa86",
+          "regular_files": 52,
+          "symbolic_links": 0,
+          "tree_sha256": "3d4c5a1da3afe2902aabc7c2e3dd928fae39ee8a39ba32711f3473d1f9854b86"
+        },
+        {
+          "bytes": 121581,
+          "name": "making-webhook-verifier-edb251a",
+          "regular_files": 26,
+          "symbolic_links": 0,
+          "tree_sha256": "af3a8317b4a9d5fd8ae763ffb2656fcbf0fa08d5c3778653931f6e5ca4aca7bc"
+        },
+        {
+          "bytes": 194976,
+          "name": "matheusgmello-dslist-backend-4347223",
+          "regular_files": 32,
+          "symbolic_links": 0,
+          "tree_sha256": "83acfe1dc7a5293a64f5d06f473ca3f1ab36aed66ab9ba3db3a1499bd935a45a"
+        },
+        {
+          "bytes": 113352,
+          "name": "matheusgmello-workshop-springboot3-jpa-16e84f3",
+          "regular_files": 38,
+          "symbolic_links": 0,
+          "tree_sha256": "e6fa313eb6222ffc95da3c47012c516649d3a573df93e4457da076d9b5b0ea26"
+        },
+        {
+          "bytes": 116754,
+          "name": "mexicanminion-DND_Minecraft-5e7753b",
+          "regular_files": 35,
+          "symbolic_links": 0,
+          "tree_sha256": "85ccce9344d4fa1983305e3f0a2368b17ad3d3d974ae3cb142ca78e09468dfe3"
+        },
+        {
+          "bytes": 1210526,
+          "name": "microsoft-lst-bench-96ac3ca",
+          "regular_files": 764,
+          "symbolic_links": 0,
+          "tree_sha256": "1072d0a6930ee53a5dd75b63443140cad17c4b4fea52c13ee46da1c0a3460b0f"
+        },
+        {
+          "bytes": 333632,
+          "name": "mineblock11-SimpleBroadcast-47157bd",
+          "regular_files": 23,
+          "symbolic_links": 0,
+          "tree_sha256": "200cb3a14416ea6f05b92619f68fca41d4af45891753487eefd7d1698a466863"
+        },
+        {
+          "bytes": 386045,
+          "name": "ministryofjustice-laa-dces-report-service-ac8db88",
+          "regular_files": 100,
+          "symbolic_links": 0,
+          "tree_sha256": "057574135f4ad14c0f87b84abeeb1d8f1df54db8ae1c0873efe692df8fd39624"
+        },
+        {
+          "bytes": 684307,
+          "name": "minivv-gpt-copilot-b16ad12",
+          "regular_files": 29,
+          "symbolic_links": 0,
+          "tree_sha256": "872a4babc3e2c38b7e073719f5329cc3ecb44702e85174f76bde37e7377ef7c4"
+        },
+        {
+          "bytes": 228316,
+          "name": "mitrofmep-JBimer-fd7a0ba",
+          "regular_files": 73,
+          "symbolic_links": 0,
+          "tree_sha256": "18cc1e59397807274c98aa30ce0f3cb916597b6346d25b00a7dca23973b72bdb"
+        },
+        {
+          "bytes": 204221,
+          "name": "nando-cezar-design-patterns-music-19ebdb3",
+          "regular_files": 42,
+          "symbolic_links": 0,
+          "tree_sha256": "f0f43fd27544f4bfbf21dbc543050fc41007cd2e9eb7291df027b3e6d6c80c14"
+        },
+        {
+          "bytes": 414622,
+          "name": "newhoo-RestfulBox-Solon-8533971",
+          "regular_files": 27,
+          "symbolic_links": 0,
+          "tree_sha256": "361aa90e675e2a289151f0408d363e278975a117d41ef845d95c67fcc5e2bb7a"
+        },
+        {
+          "bytes": 191578,
+          "name": "nielsbasjes-conventional-commits-maven-release-151e36d",
+          "regular_files": 61,
+          "symbolic_links": 0,
+          "tree_sha256": "ddd01a38ce3e3f6854938b7b544c201ea2f87964a7887d013c8f19d9fe4faf4c"
+        },
+        {
+          "bytes": 339015,
+          "name": "noQ-sweden-noq-7f5b8d1",
+          "regular_files": 90,
+          "symbolic_links": 0,
+          "tree_sha256": "31b2239ef99c510cbafc183212c6c9d3e495ca560b6e687cd3e4d5d57f2c0eba"
+        },
+        {
+          "bytes": 156941,
+          "name": "nsce9806q-k-spring-security-8e88d3d",
+          "regular_files": 51,
+          "symbolic_links": 0,
+          "tree_sha256": "9dc3d4c95fe358fbe4425a7a55052d6a42cda69c2f501688b64a9d5427506eb2"
+        },
+        {
+          "bytes": 96517,
+          "name": "objectionary-flatty-688a3da",
+          "regular_files": 39,
+          "symbolic_links": 0,
+          "tree_sha256": "9d905bd1d2cedfad7f56359b370a6a5d420f120301b07d240c742a03baaf124e"
+        },
+        {
+          "bytes": 106140,
+          "name": "onebeastchris-visitors-abf022e",
+          "regular_files": 28,
+          "symbolic_links": 0,
+          "tree_sha256": "6f089f9f529b9c9369d5b3a8c44b67ae05b6576909081b3637abca6b8aa77bd0"
+        },
+        {
+          "bytes": 24789,
+          "name": "open-dingtalk-dingtalk-stream-sdk-java-quick-start-bb889b2",
+          "regular_files": 16,
+          "symbolic_links": 0,
+          "tree_sha256": "b8bd36f6cd2e11467212e809852f46073b4be0a96f13f791666ca8577b5e398b"
+        },
+        {
+          "bytes": 193536,
+          "name": "opendatadiscovery-oddrn-specification-0d29a61",
+          "regular_files": 117,
+          "symbolic_links": 0,
+          "tree_sha256": "247f8dd3af54bf4227bfbb7ad221e2f4fe4dc600c9f449abc48c1999628c907d"
+        },
+        {
+          "bytes": 47037,
+          "name": "openquartz-spring-cloud-feign-plugin-bdc8753",
+          "regular_files": 19,
+          "symbolic_links": 0,
+          "tree_sha256": "185a66b08c50df0290b80c9dc2640dd604067a76fccf76f2f8f9e8392f1dacfd"
+        },
+        {
+          "bytes": 164636,
+          "name": "pannous-jini-plugin-0b2b57a",
+          "regular_files": 43,
+          "symbolic_links": 0,
+          "tree_sha256": "45c6a018c5ab86c61179253491f1d3e398d53d8468e79fbcf666c8680e348954"
+        },
+        {
+          "bytes": 96640,
+          "name": "paulgutv-currency-converter-d95cf08",
+          "regular_files": 71,
+          "symbolic_links": 0,
+          "tree_sha256": "40567156c9a99598aa0c67fbb931fa39523418e716339a25e7ff6da4180aead9"
+        },
+        {
+          "bytes": 192437,
+          "name": "piiano-vault-java-8a95eec",
+          "regular_files": 53,
+          "symbolic_links": 0,
+          "tree_sha256": "8b6b45bedbc381eb3e295e2df547baef1d276cc411f88ef0885b987e309a0f71"
+        },
+        {
+          "bytes": 100715,
+          "name": "platzi-curso-java-spring-data-jpa-ab96de0",
+          "regular_files": 32,
+          "symbolic_links": 0,
+          "tree_sha256": "0fbd8bdf5e5479f0e0e71fe251a6868224784ce8885c2154f2c591bc470b7515"
+        },
+        {
+          "bytes": 100810,
+          "name": "platzi-curso-java-spring-security-c81e819",
+          "regular_files": 32,
+          "symbolic_links": 0,
+          "tree_sha256": "9fa4a17237ffa03bebff5605dd0ebd44f0d2178bc68154f649532c3345787a75"
+        },
+        {
+          "bytes": 70363,
+          "name": "polesmih-BuisnessDocumentForms_bot-6fa1315",
+          "regular_files": 49,
+          "symbolic_links": 0,
+          "tree_sha256": "33cc38c67694bba9fceb8abd5d37859662858ffea7b21e71ed79092460f5cb22"
+        },
+        {
+          "bytes": 235765,
+          "name": "powercasgamer-libby-c9b0491",
+          "regular_files": 64,
+          "symbolic_links": 0,
+          "tree_sha256": "adf07dcca385ae93b81874885d7f6d25a209f9f726e73feb29a24831bd22b5de"
+        },
+        {
+          "bytes": 201469,
+          "name": "pxpy-jump-to-controller-927384c",
+          "regular_files": 45,
+          "symbolic_links": 0,
+          "tree_sha256": "e4ad93c319fac489f1898ba97b832f89e93a727b4e639ecfa5ea97c437be6883"
+        },
+        {
+          "bytes": 511635,
+          "name": "qjc1024join-midjourney-bot-api-deac0e7",
+          "regular_files": 47,
+          "symbolic_links": 0,
+          "tree_sha256": "855b85a5b60be9a653a7ee85f467a6c25ccc40be0c7b726b2c72943c05d28a93"
+        },
+        {
+          "bytes": 98623,
+          "name": "quarkiverse-quarkus-bucket4j-a9c07c9",
+          "regular_files": 53,
+          "symbolic_links": 0,
+          "tree_sha256": "347fb106f78450811cb3d252667f2a31f3d16cfae0b4de8d63ff0bb9ab0275d6"
+        },
+        {
+          "bytes": 69394,
+          "name": "rdelfino-simple-api-gateway-client-27b5fb2",
+          "regular_files": 19,
+          "symbolic_links": 0,
+          "tree_sha256": "add8b003a3ea7af2cf7738e96a5ec6617e40dd0e6957d38dc279e8e9e8863b51"
+        },
+        {
+          "bytes": 110434,
+          "name": "rodrigolmacedo-app-consumo-eletro-682f95a",
+          "regular_files": 32,
+          "symbolic_links": 0,
+          "tree_sha256": "c353e1227f361f9b7988b28d6afc6debec1849434e0f56ab25253f845f670d16"
+        },
+        {
+          "bytes": 30220,
+          "name": "sammwyy-MCDeploy-e30a9a5",
+          "regular_files": 27,
+          "symbolic_links": 0,
+          "tree_sha256": "859440d2659e9afd93213e1b954563b7113c4ccce9d251ce93f32d97107d1888"
+        },
+        {
+          "bytes": 175383,
+          "name": "samokat-oss-performance-mockserver-3b28165",
+          "regular_files": 28,
+          "symbolic_links": 0,
+          "tree_sha256": "7757f542738c8462a55dc183b3f7b2aa4194e7f35fa7afdd0d5822c32892ff6f"
+        },
+        {
+          "bytes": 166902,
+          "name": "skfl-andersen-task-ccf50ec",
+          "regular_files": 54,
+          "symbolic_links": 0,
+          "tree_sha256": "5e1649ed212c5a4cfb5d8c1b9fc6535d84c8f58f2d5f01ee7e99f7b5e4b8d134"
+        },
+        {
+          "bytes": 143816,
+          "name": "skku-daniilkim-skku_swe300242_team1-7b9f8fc",
+          "regular_files": 46,
+          "symbolic_links": 0,
+          "tree_sha256": "e147a8c59e63d909eb4a9d8625d1dd826a8409bc2d0afaf0f383e9981c2991b6"
+        },
+        {
+          "bytes": 1797303,
+          "name": "solodroidx-multi-ads-sdk-4f23cdf",
+          "regular_files": 147,
+          "symbolic_links": 0,
+          "tree_sha256": "ccab8b5623e309a5515f14721bd1bbbec6cdb429e27f8802e22996eced15337f"
+        },
+        {
+          "bytes": 162565,
+          "name": "soujava-pom-editor-maven-plugin-0caa82a",
+          "regular_files": 50,
+          "symbolic_links": 0,
+          "tree_sha256": "db755daef0027438018a48e2ff33b58f77a835055ed0596e160d190577799f8c"
+        },
+        {
+          "bytes": 371323,
+          "name": "souslesens-jowl-0fd545e",
+          "regular_files": 46,
+          "symbolic_links": 0,
+          "tree_sha256": "6446ebd3b456c23df9cfe1a6f4ee13db835241668afa61559e1aea8e1d5453b6"
+        },
+        {
+          "bytes": 1254315,
+          "name": "sssdgithub-ddns4j-eadfbee",
+          "regular_files": 58,
+          "symbolic_links": 0,
+          "tree_sha256": "ccbf50f4c7eb1bcb1bf46aceaec0ccd81cc6a7aa1d977f46c0a5cd74e02098b0"
+        },
+        {
+          "bytes": 174679,
+          "name": "storycraft-serde-mc-757a9e4",
+          "regular_files": 53,
+          "symbolic_links": 0,
+          "tree_sha256": "1a753bd19ba3f308ed2bdbf0dc139b5a09b9e23998d9f227369f9043c6dec6ae"
+        },
+        {
+          "bytes": 143158,
+          "name": "strimzi-strimzi-mqtt-bridge-cb0a4b8",
+          "regular_files": 59,
+          "symbolic_links": 0,
+          "tree_sha256": "9c1b2b89842430205ffb80af39ff599e5e7214cea3bf4c2aaded80bfc6297d00"
+        },
+        {
+          "bytes": 53849,
+          "name": "stupdit1t-jackson-expand-boot-starter-b492b74",
+          "regular_files": 19,
+          "symbolic_links": 0,
+          "tree_sha256": "f5d16a1447b78fa0bc6ff5140d9d4d551359eda8deb522e95d87bd7e04844628"
+        },
+        {
+          "bytes": 205411,
+          "name": "suimz-chatgpt-web-java-37a4c63",
+          "regular_files": 53,
+          "symbolic_links": 0,
+          "tree_sha256": "2cfb68e9bd1f5fd2afab4fb06383e6aad001ddc532c5ec99de14001c50952c3d"
+        },
+        {
+          "bytes": 21562,
+          "name": "tati2002med-dashboarder-spring-mvc-api-61d5a07",
+          "regular_files": 15,
+          "symbolic_links": 0,
+          "tree_sha256": "f56363b0b5f4cf0af93b017b61b5eb659472461ed643d96fcbc5822b389eab09"
+        },
+        {
+          "bytes": 167264,
+          "name": "tballison-commoncrawl-fetcher-lite-2c106d1",
+          "regular_files": 45,
+          "symbolic_links": 0,
+          "tree_sha256": "36b73273c2a7053dab35d2aef29ce368aa0a795faf21666268042a66d1b1fae9"
+        },
+        {
+          "bytes": 184376,
+          "name": "tcheeric-nostr-bot-18de389",
+          "regular_files": 77,
+          "symbolic_links": 0,
+          "tree_sha256": "c8a3de710fd0a0652c876d03aa0cf9906d7d706361f2a3c1ff37252c3cf7a816"
+        },
+        {
+          "bytes": 701230,
+          "name": "telekom-phonenumber-normalizer-9a1b7ad",
+          "regular_files": 40,
+          "symbolic_links": 0,
+          "tree_sha256": "251715b5db350f0221d617056d7a4de0a8b5b15f6c2f2337607e12ca24f1fa7c"
+        },
+        {
+          "bytes": 84889,
+          "name": "terrarium-earth-Hermes-00fce0f",
+          "regular_files": 49,
+          "symbolic_links": 0,
+          "tree_sha256": "efcd27dbd534e843a0933b6bcedb8a3ea1689614812ecfa854bbcc8cd4e5e7a4"
+        },
+        {
+          "bytes": 1188808,
+          "name": "tomridder-ImitateTikTokPlayer-d6d79c5",
+          "regular_files": 86,
+          "symbolic_links": 0,
+          "tree_sha256": "e0748977422db5d3de3a754570f06a4823d4971c9f145d1ec34135144df82fba"
+        },
+        {
+          "bytes": 398692,
+          "name": "tylix-group-app-ca2c661",
+          "regular_files": 107,
+          "symbolic_links": 0,
+          "tree_sha256": "5d7bdcfb90233a5e3f430b30f41b254c9b1f7774c846f35528348e13a6f73543"
+        },
+        {
+          "bytes": 1253084,
+          "name": "unblu-ucascade-fa85c39",
+          "regular_files": 92,
+          "symbolic_links": 0,
+          "tree_sha256": "8ea80a9d98b2dd37806abcae778c693cfba49b99c90295b39d00cbe4e227d7ae"
+        },
+        {
+          "bytes": 274654,
+          "name": "unnamed-creative-faces-21686d7",
+          "regular_files": 43,
+          "symbolic_links": 0,
+          "tree_sha256": "92fc2c256590b859a322ae548f195727e9cfaa9a5e4d38d83995c7683588a95d"
+        },
+        {
+          "bytes": 65763,
+          "name": "upe-garanhuns-psw-2023.1-f069bf0",
+          "regular_files": 27,
+          "symbolic_links": 0,
+          "tree_sha256": "dd2057d25f4349d698216abb54cd4205b4696d43bc3e98c4c5dfce88485520e4"
+        },
+        {
+          "bytes": 30438,
+          "name": "vikastripathi707-BookStoreApp-8551fcb",
+          "regular_files": 24,
+          "symbolic_links": 0,
+          "tree_sha256": "72b81dc7a49178e338fc13deb9b852890b6485758bcefa995e919266ed7cb417"
+        },
+        {
+          "bytes": 1022965,
+          "name": "volodya-lombrozo-oop-statistics-filter-c298155",
+          "regular_files": 61,
+          "symbolic_links": 0,
+          "tree_sha256": "35b638224c4b0118f689b158bc004e2606c51fe26da6ccdb47516b93483fbe9f"
+        },
+        {
+          "bytes": 2402119,
+          "name": "vsantos1-java-microframework-web-a4674ab",
+          "regular_files": 55,
+          "symbolic_links": 0,
+          "tree_sha256": "5dc2e074386a829eaf05e300d577fe5bcf3b99140b72f94414b923389e70d8b5"
+        },
+        {
+          "bytes": 90452,
+          "name": "vudangngoc-janus-java-client-b9f0b37",
+          "regular_files": 35,
+          "symbolic_links": 0,
+          "tree_sha256": "d0039831073f2549cb6cf5218e4e8b7d81fc06abfd7bdf51119ff023b6d15874"
+        },
+        {
+          "bytes": 368528,
+          "name": "wandererex-wormhole-a724af4",
+          "regular_files": 37,
+          "symbolic_links": 0,
+          "tree_sha256": "6b6e27144707ca46ebafba195719d673f838e056c680f22cfe5ba991a2826bf8"
+        },
+        {
+          "bytes": 100490,
+          "name": "wenqiglantz-rds-hybrid-multitenancy-ad04a23",
+          "regular_files": 61,
+          "symbolic_links": 0,
+          "tree_sha256": "ff86ca6d2fb17694924e5383713776e51bc5c6486b1da5dc8466cb0943640e18"
+        },
+        {
+          "bytes": 438580,
+          "name": "wesleyfsousa01-workshop-spring-boot-mongoDB-2ed3895",
+          "regular_files": 32,
+          "symbolic_links": 0,
+          "tree_sha256": "2600a4cd5762d22ad63555b092baf10f69b6243ec179013aed3ab501a9ff0174"
+        },
+        {
+          "bytes": 170275,
+          "name": "wisp-forest-lavender-md-87862e2",
+          "regular_files": 44,
+          "symbolic_links": 0,
+          "tree_sha256": "29793f3febb7922643faaedb3eaaeac28fab622330fa75e8131ad1a3406af2b0"
+        },
+        {
+          "bytes": 269023,
+          "name": "xTracr-RealCamera-7675633",
+          "regular_files": 65,
+          "symbolic_links": 0,
+          "tree_sha256": "86f5b9da3765073d52da1fe30225607bbdeb4823207a2b22d141268cd1a65d6f"
+        },
+        {
+          "bytes": 104331,
+          "name": "xizixuejie-canal-spring-849e5c4",
+          "regular_files": 50,
+          "symbolic_links": 0,
+          "tree_sha256": "9a0f55094d3a9989b02d84903febb20c64f6bb674599f4f17a78c70de7ad58a9"
+        },
+        {
+          "bytes": 1476171,
+          "name": "xuanwenchao-Metaphor-0176f35",
+          "regular_files": 87,
+          "symbolic_links": 0,
+          "tree_sha256": "4800e72a557c198f53d963f67ec07f8ce28391a5379331bcd93f2faf76159a38"
+        },
+        {
+          "bytes": 151563,
+          "name": "yakampe-TDDPredict-d2aa06b",
+          "regular_files": 53,
+          "symbolic_links": 0,
+          "tree_sha256": "d5b4cfecc1f544d5d673f592a2dacc99593f2dabed029af88f3dcd82f8734c75"
+        },
+        {
+          "bytes": 43606,
+          "name": "yeliheng-EventBus-50cbec9",
+          "regular_files": 22,
+          "symbolic_links": 0,
+          "tree_sha256": "4415e873442a55f798b255dcbf4c3273bdd8b396d3400dc0544ff0f8b9df9fcd"
+        },
+        {
+          "bytes": 43219,
+          "name": "yhzdys-litchi-71b57c8",
+          "regular_files": 25,
+          "symbolic_links": 0,
+          "tree_sha256": "9047da54fc5ba32cf6f90a3d80de5319ac6296866a878fcfe06542801f928371"
+        },
+        {
+          "bytes": 138127,
+          "name": "yonetmen-ExceptionAI-287a40d",
+          "regular_files": 26,
+          "symbolic_links": 0,
+          "tree_sha256": "3e09ab19db0208306ee321a53528a5de7f64a9825f73caf03b5198e2074d13da"
+        },
+        {
+          "bytes": 47495,
+          "name": "zero-hua-geekhub-server-3919d7b",
+          "regular_files": 42,
+          "symbolic_links": 0,
+          "tree_sha256": "19fb7747ade42678bd6534eae996d44a73461391b38684d9256b81d6c87c5ddb"
+        },
+        {
+          "bytes": 81495,
+          "name": "zhongjinggz-geekdemo-4cec99e",
+          "regular_files": 55,
+          "symbolic_links": 0,
+          "tree_sha256": "dba5f5f8150ff8b00e577b765c4fcc30cee251a94df29e593d4ceee62456b7df"
+        },
+        {
+          "bytes": 69546,
+          "name": "zhouwentong1993-jimu-bae2d48",
+          "regular_files": 63,
+          "symbolic_links": 0,
+          "tree_sha256": "cb49d11caf5fddfb66dc0d21619df6f660e213fc3334bfe3b78aa885a10a565b"
+        },
+        {
+          "bytes": 249123,
+          "name": "zqzq3-chatgpt-botforQQ-c64fc49",
+          "regular_files": 25,
+          "symbolic_links": 0,
+          "tree_sha256": "3eae3cc1d9d5084ef996063a137f83f71fa476b9cd8a94a6ba3401db1f151929"
+        },
+        {
+          "bytes": 407920,
+          "name": "zymzrr-hand2number-fe6fd4b",
+          "regular_files": 37,
+          "symbolic_links": 0,
+          "tree_sha256": "3e492af152de2c1b5f51bdbd5329ed3bff9101fe3534944cc998c0309a2e14fe"
+        }
+      ],
+      "repositories_root": "data/repositories",
+      "repository_count": 239,
+      "source_revision": "crosscodeeval-content-sha256:1b1f85e21436a7b9549462538bf5063c96645d7d55c604c11a153ee2d2d1a499",
+      "task_bytes": 17427700,
+      "task_count": 2139,
+      "task_file": "data/completion_tasks/java/line_completion.jsonl",
+      "task_sha256": "4da8f1ff1efa112d126240d4a5e2425a2bda23f72ce06cfd2b0da3df03595d12"
+    },
+    "python": {
+      "language": "python",
+      "name": "crosscodeeval",
+      "repositories": [
+        {
+          "bytes": 1137110,
+          "name": "0xDebabrata-citrus-3621143",
+          "regular_files": 31,
+          "symbolic_links": 0,
+          "tree_sha256": "c50d00c2ec309553174e4242fd438f29a29327cc61f2ee2e1cb3ef4a84c47112"
+        },
+        {
+          "bytes": 50901,
+          "name": "20171130-llmux-249dcdb",
+          "regular_files": 30,
+          "symbolic_links": 0,
+          "tree_sha256": "c46a308ada6e5d642990fd5d219788eb9980f84517d29ae5058c90f828df20e6"
+        },
+        {
+          "bytes": 258504,
+          "name": "34j-boost-loss-ff08630",
+          "regular_files": 62,
+          "symbolic_links": 0,
+          "tree_sha256": "7cd40b6f45ab03b5eb95a4cb8e92910af0bc1e95e1c3fcbcdfd9eb34cd08dfa3"
+        },
+        {
+          "bytes": 852753,
+          "name": "3dlg-hcvc-M3DRef-CLIP-420419e",
+          "regular_files": 71,
+          "symbolic_links": 0,
+          "tree_sha256": "c33f357c768ce3121397869321b412da30036ded21102e314ef20d497cedc69b"
+        },
+        {
+          "bytes": 253734,
+          "name": "AICPS-RS2G-b4e985f",
+          "regular_files": 48,
+          "symbolic_links": 0,
+          "tree_sha256": "e55cad34411c8422d62379c3fae3d5892c69de581e0f196e6d9c435d7700184b"
+        },
+        {
+          "bytes": 832223,
+          "name": "Adam-Vandervorst-PyBHV-ff5dcca",
+          "regular_files": 102,
+          "symbolic_links": 0,
+          "tree_sha256": "d90111535fa764002d0d3f077b866e01b400297e86ab8cd85a27b87426c59364"
+        },
+        {
+          "bytes": 168930,
+          "name": "AdaptChat-adapt.py-9e079c0",
+          "regular_files": 43,
+          "symbolic_links": 0,
+          "tree_sha256": "80384997967646981fae2b07569a448f730aab4b88de0a9ef402465f0e5bed23"
+        },
+        {
+          "bytes": 95204,
+          "name": "Adeon18-Mori-Bazius-Backend-f33b8ba",
+          "regular_files": 103,
+          "symbolic_links": 0,
+          "tree_sha256": "c4bf4ca26d4d6f03e26b299c5ccb7164c7a068fa971c233fdb64561fe357e26c"
+        },
+        {
+          "bytes": 1199028,
+          "name": "AlexGidiotis-gpt-light-ae75a5e",
+          "regular_files": 48,
+          "symbolic_links": 0,
+          "tree_sha256": "d9ce01a89f66893d72991ba6def9f1ef4e1b0b10bffaedbfccc4f5fb77576f1f"
+        },
+        {
+          "bytes": 1165963,
+          "name": "AlphaDinosaur89-glang-de75a3e",
+          "regular_files": 116,
+          "symbolic_links": 0,
+          "tree_sha256": "a888953f857467995424060ad7a2b89256b25ce8f3ede1ef69648fa4a5cb2f80"
+        },
+        {
+          "bytes": 194795,
+          "name": "AntonOsika-gpt-engineer-fc80507",
+          "regular_files": 112,
+          "symbolic_links": 0,
+          "tree_sha256": "bb5aec00188902cd779e4db7cdf267c8cf1f411c54bad8b5eb8965c4c6fb0e8d"
+        },
+        {
+          "bytes": 815007,
+          "name": "Arbol-Project-gridded-etl-tools-320efc1",
+          "regular_files": 47,
+          "symbolic_links": 0,
+          "tree_sha256": "ef29b470f03ac0fe7b0314f00d562b911622f5dd28de5a314457ec0a269bcfe4"
+        },
+        {
+          "bytes": 339552,
+          "name": "BioMag-mtbi_meeg-b757aa8",
+          "regular_files": 51,
+          "symbolic_links": 0,
+          "tree_sha256": "c9cefbc5b49706ef3ec3d130370b7ae58bcef2bece6595fa7a30f046c8c0143b"
+        },
+        {
+          "bytes": 633535,
+          "name": "BlueBrain-Currentscape-29753e8",
+          "regular_files": 89,
+          "symbolic_links": 0,
+          "tree_sha256": "398a180cc31ff6cf049bcaa40167b498e1da158ccd42a2e5d04e0d10b1dd438f"
+        },
+        {
+          "bytes": 1019783,
+          "name": "BrianPugh-tamp-85634f4",
+          "regular_files": 101,
+          "symbolic_links": 0,
+          "tree_sha256": "46c0a60ec979dd2205a4594e6ce254508bb841fd4b463bd3f225eba399183b98"
+        },
+        {
+          "bytes": 222366,
+          "name": "CERT-EDF-generaptor-e71eb4c",
+          "regular_files": 39,
+          "symbolic_links": 0,
+          "tree_sha256": "681a6379859bfaed5a59fbcd0c051fad0169d14aabcb6973153f64f645c86794"
+        },
+        {
+          "bytes": 425706,
+          "name": "CMU-MultiComp-Lab-CMU-MultimodalSDK-3e27d37",
+          "regular_files": 63,
+          "symbolic_links": 0,
+          "tree_sha256": "ccb222b56a0b9e63e6ae98695b5d5fd0861348aaff2ec6b6e6a009467b08b1b1"
+        },
+        {
+          "bytes": 1935895,
+          "name": "CPJKU-paow-c8ead3d",
+          "regular_files": 64,
+          "symbolic_links": 0,
+          "tree_sha256": "edd3e2903211edf07d6227f05370a25bfb90cafa73598531367fadb16ea4df5b"
+        },
+        {
+          "bytes": 163527,
+          "name": "CassioML-cassio-7953897",
+          "regular_files": 46,
+          "symbolic_links": 0,
+          "tree_sha256": "933680054b28419cc66c10c78c334173895577ab55808d707f0aca037c500452"
+        },
+        {
+          "bytes": 190964,
+          "name": "Cerlancism-faster-whisper-webui-884f5fd",
+          "regular_files": 39,
+          "symbolic_links": 0,
+          "tree_sha256": "031a9f8dfcc7e9f67c7a9365bf982bfb71c02640b708dedb44acd1f5b34b455c"
+        },
+        {
+          "bytes": 1181534,
+          "name": "ChuloAI-BrainChulo-cacf3ac",
+          "regular_files": 107,
+          "symbolic_links": 0,
+          "tree_sha256": "c516a003b91be54f11aacc4b62329522c450d5557de69bf105b879a56d100b16"
+        },
+        {
+          "bytes": 45427,
+          "name": "CircuitSacul-io-775ac7c",
+          "regular_files": 32,
+          "symbolic_links": 0,
+          "tree_sha256": "5186509de3cf8cab63c1c7bc4c66873e91176f15f52c63fce6497f23c68df734"
+        },
+        {
+          "bytes": 989381,
+          "name": "Co1Li1La1-yoshino-bot-5fe202f",
+          "regular_files": 412,
+          "symbolic_links": 0,
+          "tree_sha256": "2873706b250770358eba4c04fbc8e10625ba98a2ba21273b6f6135fde2bbb6ef"
+        },
+        {
+          "bytes": 163773,
+          "name": "Cybereason-eztw-94a0ae9",
+          "regular_files": 29,
+          "symbolic_links": 0,
+          "tree_sha256": "e19f69c0c930f2fc5959f55f11fc4b1941d409443129d7acfcb7cededff7af1e"
+        },
+        {
+          "bytes": 203108,
+          "name": "DAMO-NLP-SG-MT-LLaMA-c72f7db",
+          "regular_files": 30,
+          "symbolic_links": 0,
+          "tree_sha256": "2cf66b483353c4bd286598e145d3c4ab40bc29132ba45345ea25b90124a75f18"
+        },
+        {
+          "bytes": 167023,
+          "name": "DFilyushin-habr-project-inn-0465f4f",
+          "regular_files": 45,
+          "symbolic_links": 0,
+          "tree_sha256": "41f838f02bd6fc89c90e6b6d2771fb678511b67dfb09c0c754b654485ae1a136"
+        },
+        {
+          "bytes": 87815,
+          "name": "DMSintalor-OJ-Be-f04ae6e",
+          "regular_files": 41,
+          "symbolic_links": 0,
+          "tree_sha256": "c10b07be967649dfb642780a4d66bef776d12192480f0938ffa88ad913a17316"
+        },
+        {
+          "bytes": 982665,
+          "name": "Donkie-Spoolman-2fcfc38",
+          "regular_files": 122,
+          "symbolic_links": 0,
+          "tree_sha256": "dc66f6b67ab07780c939372b3a1cdccc4c18087db5c4aeacb23591bbd51ea947"
+        },
+        {
+          "bytes": 499930,
+          "name": "Donnype-xtdb-py-fc89588",
+          "regular_files": 43,
+          "symbolic_links": 0,
+          "tree_sha256": "8fa6f0ad1d30a3a15f26c929f4ceb9276a20efa31c45fdf17777011440373631"
+        },
+        {
+          "bytes": 639666,
+          "name": "EdwardLeeLPZ-PowerBEV-7ead4ce",
+          "regular_files": 28,
+          "symbolic_links": 0,
+          "tree_sha256": "5ca57012c1ce4d0db37a187c4c9bc22ab97072b37d6b291f1e6a87e2ba25102c"
+        },
+        {
+          "bytes": 84049,
+          "name": "EleutherAI-concept-erasure-0d4dbcb",
+          "regular_files": 30,
+          "symbolic_links": 0,
+          "tree_sha256": "b09226006c95fe713404edd667a8051fd72e7f13dd52f267765bf71fc182ff50"
+        },
+        {
+          "bytes": 124511,
+          "name": "EmbedInAI-EmbedInDB-b2d7852",
+          "regular_files": 50,
+          "symbolic_links": 0,
+          "tree_sha256": "2b97f27877d347d8e18170a1fcee35c41164c69fd538a9df4c9f9bf2596e4e94"
+        },
+        {
+          "bytes": 614090,
+          "name": "FabienRoger-concistency-lenses-6500b44",
+          "regular_files": 75,
+          "symbolic_links": 0,
+          "tree_sha256": "8f9514aac0f40488e8d82be5f0bbd4cdb813d12a8a83405894c325d2e2b9ecbb"
+        },
+        {
+          "bytes": 1564261,
+          "name": "Facico-Chinese-Vicuna-1c4cbfc",
+          "regular_files": 78,
+          "symbolic_links": 0,
+          "tree_sha256": "1cb7eeb45e748b0a64cd3ddf4c181f8f4ec04134a7146b2752269701ffb8af48"
+        },
+        {
+          "bytes": 409135,
+          "name": "FizzleDorf-AIT-ad34668",
+          "regular_files": 59,
+          "symbolic_links": 0,
+          "tree_sha256": "d61d740bf22c877a394d36f3421c9cf3579df7623f718bd7f0bd3e98d64bccd8"
+        },
+        {
+          "bytes": 596361,
+          "name": "FrancescoSaverioZuppichini-LinkedInGPT-e0c1552",
+          "regular_files": 39,
+          "symbolic_links": 0,
+          "tree_sha256": "f14bafc07e61e510e698689038f607a04323b87cad615c2096d786d5eee33447"
+        },
+        {
+          "bytes": 1566577,
+          "name": "Fsoft-AIC-Class-Based-Influence-Functions-b957b78",
+          "regular_files": 127,
+          "symbolic_links": 0,
+          "tree_sha256": "6a5196c1070004a6b531bac2f49d5cc04f6dce9b7d64b28ff538c1a9894c0d07"
+        },
+        {
+          "bytes": 146419,
+          "name": "GChristensen-deepfloyd_if_lab-4644b93",
+          "regular_files": 42,
+          "symbolic_links": 0,
+          "tree_sha256": "33457b9da47f0434697b9843a70b344d49919e87de48d655ab1a701d6376de37"
+        },
+        {
+          "bytes": 1222594,
+          "name": "Gage-Technologies-embedding-server-6b66d47",
+          "regular_files": 137,
+          "symbolic_links": 0,
+          "tree_sha256": "4f64f1e700e646bbc9db53aa6cc9bfc7996da09854bb83d83b8007ff70819a06"
+        },
+        {
+          "bytes": 177966,
+          "name": "GenBench-genbench_cbt-caa63fb",
+          "regular_files": 43,
+          "symbolic_links": 0,
+          "tree_sha256": "cbb875e4a62e17084dd804b12dbe51c35e771d3342bd5efa4994029546e29604"
+        },
+        {
+          "bytes": 203285,
+          "name": "Genentech-walk-jump-3cfaa37",
+          "regular_files": 76,
+          "symbolic_links": 0,
+          "tree_sha256": "b07cade24bfd49d00a4eddd970bad831994622b6d47658b619d32bcdd4b52d61"
+        },
+        {
+          "bytes": 193055,
+          "name": "GoogleCloudPlatform-alloydb-python-connector-a397ea7",
+          "regular_files": 63,
+          "symbolic_links": 0,
+          "tree_sha256": "f76ca7619991dc132a827f2d6e57b0cd13eec1117e34e4c331416ce63269bfb6"
+        },
+        {
+          "bytes": 9151035,
+          "name": "HelsinkiUniCollab-WeatherBasedRecommender-cfd21fd",
+          "regular_files": 138,
+          "symbolic_links": 0,
+          "tree_sha256": "e3a9c2ec7af4142bd78b3ab92ec47ee5f53bc043274495e7fee0f3f355d1110e"
+        },
+        {
+          "bytes": 265957,
+          "name": "Herta-villa-Herta-villa-SDK-c862c3b",
+          "regular_files": 52,
+          "symbolic_links": 0,
+          "tree_sha256": "c32fa57e19880c59af083d6884ccd02f8b9fd1ad33d078d7dc67bb636a5f1011"
+        },
+        {
+          "bytes": 533949,
+          "name": "HiPer0-HiPer-48a2f6e",
+          "regular_files": 25,
+          "symbolic_links": 0,
+          "tree_sha256": "82f3d7288e3698df6df73274aa9a4fbb0520c9cfa9d619f212da379282f50a81"
+        },
+        {
+          "bytes": 245156,
+          "name": "Hxyou-IdealGPT-54f5acf",
+          "regular_files": 24,
+          "symbolic_links": 0,
+          "tree_sha256": "5827addeba27d682c47a15fed247ca52917cccb219346358f4a2e229b70bfc96"
+        },
+        {
+          "bytes": 106765,
+          "name": "IBM-auto-contrastive-generation-4874a25",
+          "regular_files": 30,
+          "symbolic_links": 0,
+          "tree_sha256": "dfe81f565fd15dcb5bfe89396459daac8b1067b86b05d5fc9cf315f9788b439d"
+        },
+        {
+          "bytes": 169896,
+          "name": "IBM-domain-adaptive-attribution-robustness-b4c2bee",
+          "regular_files": 46,
+          "symbolic_links": 0,
+          "tree_sha256": "064f428a10b73af71375d7c2833863b3ede6a32c7f680faeb3645b9524b82bb3"
+        },
+        {
+          "bytes": 694808,
+          "name": "Innocentsax-AirBnB_clone-a48e44b",
+          "regular_files": 97,
+          "symbolic_links": 0,
+          "tree_sha256": "6735ca971600c41f69147e6d3e74b1ac9e8c257aef043711963a092ab1bfa5bc"
+        },
+        {
+          "bytes": 386905,
+          "name": "IntelLabs-GraVi-T-08d95be",
+          "regular_files": 40,
+          "symbolic_links": 0,
+          "tree_sha256": "09bbbd490014b918b92d0e537d30aba7e341e83d89b097faf931267aca1f39c5"
+        },
+        {
+          "bytes": 288179,
+          "name": "IntelligenzaArtificiale-Free-Auto-GPT-095e991",
+          "regular_files": 41,
+          "symbolic_links": 0,
+          "tree_sha256": "870c82c72059f51b177e7c4b89f191d5c0cd496d5bfe1d6554f653fbad1db58a"
+        },
+        {
+          "bytes": 211098,
+          "name": "Jackory-RPBT-dbf3696",
+          "regular_files": 39,
+          "symbolic_links": 0,
+          "tree_sha256": "ee500fe47728e399096614deafaeb2e5c7077e40357cbac489c50f2254b6dabd"
+        },
+        {
+          "bytes": 161795,
+          "name": "Jason-Qiu-MultiSum_model-c4c58dd",
+          "regular_files": 28,
+          "symbolic_links": 0,
+          "tree_sha256": "87e9419b34d53bd507a406943718ceb2ea4524dea408d9a0e4a8599d9ce07dc5"
+        },
+        {
+          "bytes": 913839,
+          "name": "JerryYLi-svitt-c8806b3",
+          "regular_files": 51,
+          "symbolic_links": 0,
+          "tree_sha256": "f1f0549b478a15e6cc260a88d15a2808bb01f2aa52d67393ecce3df05ea93430"
+        },
+        {
+          "bytes": 77150,
+          "name": "JohnnyIrvin-shell-craft-26a7af7",
+          "regular_files": 39,
+          "symbolic_links": 0,
+          "tree_sha256": "d0d75016e7c954eecec7236b0880f872673ccb473dbf0d4fed155aff6e633de2"
+        },
+        {
+          "bytes": 2245204,
+          "name": "Josh-XT-AGiXT-828a01d",
+          "regular_files": 109,
+          "symbolic_links": 0,
+          "tree_sha256": "d43354d4a8286ae228301def2a50413bad8ea757003ea1391fadac7dfea77a86"
+        },
+        {
+          "bytes": 984446,
+          "name": "JunbongJang-contour-tracking-1219b66",
+          "regular_files": 32,
+          "symbolic_links": 0,
+          "tree_sha256": "cbe43dac96faceda4f7bd4a77ec0ceddbdf28516dffab5d2649f86c22d3406ab"
+        },
+        {
+          "bytes": 421851,
+          "name": "JuniusLuo-VecLucene-8a47c91",
+          "regular_files": 39,
+          "symbolic_links": 0,
+          "tree_sha256": "3176376032f95cb62454a48b52059b870723805a69ed5c4ef5040e5b9a4d7965"
+        },
+        {
+          "bytes": 109303,
+          "name": "K024-chatglm-q-eab6472",
+          "regular_files": 33,
+          "symbolic_links": 0,
+          "tree_sha256": "359cf18998dfb224ab687ef46e37d2f8f68683fe5b0bc0e5e5c5b79052566aed"
+        },
+        {
+          "bytes": 164296,
+          "name": "KTH-FlowAI-DeepReinforcementLearning_RayleighBenard2D_Control-d1a8dd6",
+          "regular_files": 22,
+          "symbolic_links": 0,
+          "tree_sha256": "3e7698de5e53a50f16e83d61ace2a1c9fd2c16dd6592fac21d9855bf347b708e"
+        },
+        {
+          "bytes": 370915,
+          "name": "Kamilfo-Developer-alice-sleepy-helper-skill-febf9f7",
+          "regular_files": 55,
+          "symbolic_links": 0,
+          "tree_sha256": "c3d0360e41a81dabb7094b4967ef3d741be48b6db97db745a51487d004737cd0"
+        },
+        {
+          "bytes": 172696,
+          "name": "KimmiShi-TorchDistPackage-cc385cc",
+          "regular_files": 44,
+          "symbolic_links": 0,
+          "tree_sha256": "c3abe1b26ebb557525d740e2c22aa4bff52884d3be901e10e53b872ad10c6629"
+        },
+        {
+          "bytes": 288717,
+          "name": "Kubenew-ChaosGPT-2c40353",
+          "regular_files": 54,
+          "symbolic_links": 0,
+          "tree_sha256": "0771e6e98edac3e1191aa92316daa4d8660445481abde0fa52d85a049219efc2"
+        },
+        {
+          "bytes": 560076,
+          "name": "KyGao-ABGNN-1832ca7",
+          "regular_files": 44,
+          "symbolic_links": 0,
+          "tree_sha256": "b0fd629837902dd5125e5f4ba3457eb49563de92cd6197c3ee0de6235d84e13c"
+        },
+        {
+          "bytes": 152036,
+          "name": "LLukas22-llm-rs-python-90e5e70",
+          "regular_files": 53,
+          "symbolic_links": 0,
+          "tree_sha256": "bafe3ca9012a8adbbcfe666f2001d1820ef80ed65051e4c81e1e4b1eeacfca25"
+        },
+        {
+          "bytes": 53758,
+          "name": "LeoMo-27-FastAPI-template-f19c7aa",
+          "regular_files": 54,
+          "symbolic_links": 0,
+          "tree_sha256": "cff28b68852c61988935a0f11c1699dcb2ca45ecae48e5db0fa858e40b9042be"
+        },
+        {
+          "bytes": 332610,
+          "name": "Lightning-AI-lit-llama-da71ade",
+          "regular_files": 65,
+          "symbolic_links": 0,
+          "tree_sha256": "b70e762eee201c72bc648b1240c8aa21e399e67287effa866e675371664d3ad0"
+        },
+        {
+          "bytes": 2919534,
+          "name": "LineIndent-material_design_flet-bca5bd8",
+          "regular_files": 117,
+          "symbolic_links": 0,
+          "tree_sha256": "0cf031c93e333a553cad2823017bdc2272b777e1acb1c19f47954f94df2efd83"
+        },
+        {
+          "bytes": 616693,
+          "name": "Materials-Data-Science-and-Informatics-somesy-a47ca93",
+          "regular_files": 100,
+          "symbolic_links": 0,
+          "tree_sha256": "d05136ead4d2ff976b17a94831149af1bdcd791ac6c05ddf01d9189d92e3713d"
+        },
+        {
+          "bytes": 376714,
+          "name": "MatteoSalvatori-INCE-23e589c",
+          "regular_files": 33,
+          "symbolic_links": 0,
+          "tree_sha256": "c645b10f273c1111fc69eefdee93836846d831dd41e914eb0aa1e5901cea61ef"
+        },
+        {
+          "bytes": 1133114,
+          "name": "Mattie-chatsnack-94305b2",
+          "regular_files": 58,
+          "symbolic_links": 0,
+          "tree_sha256": "4d0325ea9ea93945a86041e43d61d7e328e1be8ad303ab0eef27eeffabb95c15"
+        },
+        {
+          "bytes": 1316210,
+          "name": "Mikanwolfe-Kuro-55d0744",
+          "regular_files": 117,
+          "symbolic_links": 0,
+          "tree_sha256": "1f14dde720d1a3254ac62de89cc8bb43ad05c0bc9447d249527bfdaadfdbc9de"
+        },
+        {
+          "bytes": 89346,
+          "name": "N00Bception-AI-Powered-5G-OpenRAN-Optimizer-a0eac7b",
+          "regular_files": 43,
+          "symbolic_links": 0,
+          "tree_sha256": "fe16f144311c9a10b93b4c922ed7c4a2ffea9ca663412c2a3a1e57ad732d77b9"
+        },
+        {
+          "bytes": 317785,
+          "name": "NKI-AI-STAPLER-bf072e9",
+          "regular_files": 110,
+          "symbolic_links": 0,
+          "tree_sha256": "baa3da5c06a94b25c8cf06590c74631d20c9dfd4b17d6098334455ad0f83c292"
+        },
+        {
+          "bytes": 1372535,
+          "name": "NREL-BuildingsBench-cc4b03d",
+          "regular_files": 75,
+          "symbolic_links": 0,
+          "tree_sha256": "17ac221b2dd0b6a94b8e3cba518a0cbeb444f511d0bcbc42e4dbb8afd595d57c"
+        },
+        {
+          "bytes": 548219,
+          "name": "NVIDIA-ISAAC-ROS-ros2_benchmark-d7725da",
+          "regular_files": 113,
+          "symbolic_links": 0,
+          "tree_sha256": "281cba2026a47b18dbcf85165795be60427d4b1b5bb37a0d196427be7a4474dc"
+        },
+        {
+          "bytes": 3230466,
+          "name": "NoFish-528-encodec-pytorch-9c2f4a0",
+          "regular_files": 47,
+          "symbolic_links": 0,
+          "tree_sha256": "06610610cfba78ab8e3e7042875a066d19a88d374369fa61862fa2f20520d0f0"
+        },
+        {
+          "bytes": 125015,
+          "name": "OHDSI-Apollo-57fa612",
+          "regular_files": 34,
+          "symbolic_links": 0,
+          "tree_sha256": "0220f0ca5228ef0e05d3b92641837353d9325781a6606f62c8899c22a75dd352"
+        },
+        {
+          "bytes": 1634164,
+          "name": "OSIPI-TF2.4_IVIM-MRI_CodeCollection-686d23e",
+          "regular_files": 58,
+          "symbolic_links": 0,
+          "tree_sha256": "2db54726f0e84918e74ccab035a197e0e44694b562a14479f430cfe31003b389"
+        },
+        {
+          "bytes": 883460,
+          "name": "OUIsolutions-CWebStudio-633d7c6",
+          "regular_files": 141,
+          "symbolic_links": 0,
+          "tree_sha256": "aa404c6384fa70081d06756f5a7a8cdc08b6afbd86516c2eaa4ab4fa80fbd9da"
+        },
+        {
+          "bytes": 931799,
+          "name": "Open-Swarm-Net-GPT-Swarm-edfddce",
+          "regular_files": 55,
+          "symbolic_links": 0,
+          "tree_sha256": "962da3ce43732f76fafba03b249ba02bcfca8ee5b8aee41698bc6aec67a48f48"
+        },
+        {
+          "bytes": 1307436,
+          "name": "OpenAccess-AI-Collective-axolotl-2c37bf6",
+          "regular_files": 93,
+          "symbolic_links": 0,
+          "tree_sha256": "9dc661907f5a46041e092fcf6aef634fafc6f18f4ed095635d03e94b7aaf96e2"
+        },
+        {
+          "bytes": 676521,
+          "name": "OpenGSL-OpenGSL-b40738c",
+          "regular_files": 262,
+          "symbolic_links": 0,
+          "tree_sha256": "46c361ded5fa9fa7d2cef75a4771349cccffedcc31ac3f518d35f5d50e7fa8c7"
+        },
+        {
+          "bytes": 1325821,
+          "name": "OpenGVLab-VideoMAEv2-9492db0",
+          "regular_files": 61,
+          "symbolic_links": 2,
+          "tree_sha256": "041c43f07c0cbb8614b47fd4cfe2be408792d67e6a4b88ca3e4415ed308c974e"
+        },
+        {
+          "bytes": 257929,
+          "name": "OvO1111-EfficientSubclassLearning-afdd90e",
+          "regular_files": 34,
+          "symbolic_links": 0,
+          "tree_sha256": "66e5faf5af40c9b4587c531072ef96819a42f5b3d2ea7c567ae70fa6e6fb4eb3"
+        },
+        {
+          "bytes": 299984,
+          "name": "Panzer-Jack-ChatGLM_VITS_For_QQ-Rob-5b11f0a",
+          "regular_files": 72,
+          "symbolic_links": 0,
+          "tree_sha256": "1ee8f75d78d18f0b2b4c5c6673e39191f109411922626130da2b5f242dd7d086"
+        },
+        {
+          "bytes": 278138,
+          "name": "PatrickKalkman-python-di-2230ea4",
+          "regular_files": 42,
+          "symbolic_links": 0,
+          "tree_sha256": "753a793610a5ad2296dc4ba4e8636e6eae5a60fe6e15d26048297c5174c840f2"
+        },
+        {
+          "bytes": 249380,
+          "name": "PatrickKalkman-python-eda-e98886c",
+          "regular_files": 61,
+          "symbolic_links": 0,
+          "tree_sha256": "bcfa62a533d20846beabf434bde14f91b6860553e2ac8710b9d3df3642144b85"
+        },
+        {
+          "bytes": 231055,
+          "name": "Priesemann-Group-nninfo-8289154",
+          "regular_files": 55,
+          "symbolic_links": 0,
+          "tree_sha256": "aeffcb09be7259b77dcdf19c233d317c23cd6bbcbb61fa5288ce2f82459f20c9"
+        },
+        {
+          "bytes": 160634,
+          "name": "Quantomatic-zxlive-c7b5c28",
+          "regular_files": 30,
+          "symbolic_links": 0,
+          "tree_sha256": "c398cbcb0bbcfdc065c2541ec16391f3c2bca5d0443ce9ac3a8c68f7c74954c9"
+        },
+        {
+          "bytes": 1376783,
+          "name": "RTIInternational-teehr-2bd727d",
+          "regular_files": 108,
+          "symbolic_links": 0,
+          "tree_sha256": "2c0f128df86431854bf18e757209b5c1f2b73bc5f04a260738a5f104ebb2fe11"
+        },
+        {
+          "bytes": 84271,
+          "name": "RangiLyu-llama.mmengine-1887d56",
+          "regular_files": 31,
+          "symbolic_links": 0,
+          "tree_sha256": "35fecd24784f14bd0c37930b900b3fdec4de435c8d531607d06ec32bf6aee769"
+        },
+        {
+          "bytes": 421557,
+          "name": "RobertoCorti-gptravel-bcf49dd",
+          "regular_files": 55,
+          "symbolic_links": 0,
+          "tree_sha256": "0b6d502e19ee4225a2caed16d773594a98671ce9e1fa4826a24db4d5de777c07"
+        },
+        {
+          "bytes": 263642,
+          "name": "RobinSchfr-Lightning-control-for-Nanoleaf-dedf122",
+          "regular_files": 32,
+          "symbolic_links": 0,
+          "tree_sha256": "bab27cc4788eecd917767e89cd591ecbd57cd1e7d4604c95543084deb3dce578"
+        },
+        {
+          "bytes": 209605,
+          "name": "SAIC-iSmart-API-saic-python-client-29b99ad",
+          "regular_files": 38,
+          "symbolic_links": 0,
+          "tree_sha256": "008219194012384a2ee3a8c185c85cf263cd174e7ffa4ad62702893e17e040e5"
+        },
+        {
+          "bytes": 91820,
+          "name": "SEIAROTg-autobean-format-2a51179",
+          "regular_files": 40,
+          "symbolic_links": 0,
+          "tree_sha256": "25e6de53d1ec36ff3ddd6051f39d3eaa6b04760c422bea8a860565271c21ad1a"
+        },
+        {
+          "bytes": 421229,
+          "name": "SKbarbon-swoopyui-a4fb25d",
+          "regular_files": 110,
+          "symbolic_links": 0,
+          "tree_sha256": "2ff2912011e6ade3de7baf4ee0ee90fc2409148bb851bf534a5ecc8ec339829f"
+        },
+        {
+          "bytes": 940074,
+          "name": "Significant-Gravitas-Auto-GPT-Plugins-3975893",
+          "regular_files": 75,
+          "symbolic_links": 0,
+          "tree_sha256": "bff7d5f437eccba1b83fa919bcf806b6557ebe6517d309d4e99dc955cff6acb4"
+        },
+        {
+          "bytes": 54375,
+          "name": "SilicalNZ-TapTitans2py-0d5409d",
+          "regular_files": 38,
+          "symbolic_links": 0,
+          "tree_sha256": "0079d3aa27b40c1febb04d3dee4988af62aee794ef4ba8f90e42066177d2cc2f"
+        },
+        {
+          "bytes": 655121,
+          "name": "SindiLab-scANNA-b65b3d8",
+          "regular_files": 35,
+          "symbolic_links": 0,
+          "tree_sha256": "1ebe99cad07711d1feea223834ba39292f4d2c563a9a3bd50c5b34151aa35c25"
+        },
+        {
+          "bytes": 57748,
+          "name": "SolarisNeko-suger-python-67383eb",
+          "regular_files": 44,
+          "symbolic_links": 0,
+          "tree_sha256": "d7d2a1a00a071d0f3d1442c4562f0a18333b3afd501e2e37626ee2061556e4fd"
+        },
+        {
+          "bytes": 125798,
+          "name": "Spawning-Inc-datadiligence-9e949d2",
+          "regular_files": 52,
+          "symbolic_links": 0,
+          "tree_sha256": "10c35d0af19ee8765d25234a710f7527ce01a15e4f85abeda1b9ee229f377478"
+        },
+        {
+          "bytes": 165458,
+          "name": "Srameo-DNF-974080a",
+          "regular_files": 61,
+          "symbolic_links": 0,
+          "tree_sha256": "afe83e0c77030cffe830c5f5abafcd080088304f1664d3b1da9701582222f647"
+        },
+        {
+          "bytes": 5946748,
+          "name": "Stardust-hyx-Instruction_Tuning-62e36d0",
+          "regular_files": 69,
+          "symbolic_links": 0,
+          "tree_sha256": "10f93fe88b4afc336d5f0e1c474e35b8de785c6a771574715e8535c25266d3ef"
+        },
+        {
+          "bytes": 46511,
+          "name": "Stevenic-promptrix-py-6ed7059",
+          "regular_files": 25,
+          "symbolic_links": 0,
+          "tree_sha256": "80af6aeeb15e7338cecf6e99952bfdf3cb7920dfb42476fc1d12659abf5dbb49"
+        },
+        {
+          "bytes": 363990,
+          "name": "StigLidu-AutoTruss-ffb5707",
+          "regular_files": 65,
+          "symbolic_links": 0,
+          "tree_sha256": "57fecd60a29b72b77c7101cb85adbb062443153f4093727c3af733ebee1a27db"
+        },
+        {
+          "bytes": 74878,
+          "name": "SuperpoweredAI-task-tree-agent-45b0a49",
+          "regular_files": 27,
+          "symbolic_links": 0,
+          "tree_sha256": "1dcb92c59ceaedb99feaf3c6da3fe6b2e1471c686d3e746f9aa73c70fdc23892"
+        },
+        {
+          "bytes": 472080,
+          "name": "Sygil-Dev-muse-maskgit-pytorch-7d7c00c",
+          "regular_files": 44,
+          "symbolic_links": 0,
+          "tree_sha256": "c24b01f8c2942fd56ca9a8c69536eb0bbb1987b9b9a0209c21dccc23258a1487"
+        },
+        {
+          "bytes": 233658,
+          "name": "Textualize-frogmouth-965b92e",
+          "regular_files": 41,
+          "symbolic_links": 0,
+          "tree_sha256": "a0e517d40f1795df6d5b43e79f34f6ae7fece81ed536fae912a8364e9e459f2c"
+        },
+        {
+          "bytes": 638817,
+          "name": "TheStageAI-TorchIntegral-baf578b",
+          "regular_files": 35,
+          "symbolic_links": 0,
+          "tree_sha256": "eac48ff21ceb84d1ac0cf11b336d549b2af19bf7f2ff3f4bcbdab76b216caac6"
+        },
+        {
+          "bytes": 703751,
+          "name": "Thetacz-nautobot-plugin-device-resources-4caef01",
+          "regular_files": 49,
+          "symbolic_links": 0,
+          "tree_sha256": "325750b0fe1e6aa1b72deceeb56f506533c45057f46b9f6e062800e1ed640191"
+        },
+        {
+          "bytes": 258668,
+          "name": "Tlntin-ChatGLM2-6B-TensorRT-bd55117",
+          "regular_files": 46,
+          "symbolic_links": 0,
+          "tree_sha256": "b7de66ca10e19c214328f69ef856a8276706abcd01abac45e70d5bc0193b801b"
+        },
+        {
+          "bytes": 771539,
+          "name": "Typing-Monkeys-complex-network-link-prediction-cf69190",
+          "regular_files": 44,
+          "symbolic_links": 0,
+          "tree_sha256": "5ad769790d333b23ad36a4e298c3ce23f2e11e818d8b79482ad831acc86da69c"
+        },
+        {
+          "bytes": 295432,
+          "name": "UKPLab-nlpeer-f81f4bb",
+          "regular_files": 41,
+          "symbolic_links": 0,
+          "tree_sha256": "1b19f0377a32531fed3b90b3e96743e9d16013da89f096d1614906a8c1e6631b"
+        },
+        {
+          "bytes": 878955,
+          "name": "UMEssen-matrix-scala-bd97a56",
+          "regular_files": 323,
+          "symbolic_links": 0,
+          "tree_sha256": "4d513d45a83dcda8297705b489db6b987f93187063d65b2b66c674ff8036f4b1"
+        },
+        {
+          "bytes": 3083161,
+          "name": "YangXiaocui1215-GMP-d3cb04f",
+          "regular_files": 67,
+          "symbolic_links": 0,
+          "tree_sha256": "5a3058fc4d93080e8e07e667888070e940a0cf9a0140b232f67dc9e9ecf4ac33"
+        },
+        {
+          "bytes": 299663,
+          "name": "Ying1123-llm-caching-multiplexing-2dc7e69",
+          "regular_files": 43,
+          "symbolic_links": 0,
+          "tree_sha256": "a314012f518ae019fd0de74445f64745136fc1e90362b165cb221738549b19b9"
+        },
+        {
+          "bytes": 287403,
+          "name": "ZJUM3-LLMEval_RCC-a731888",
+          "regular_files": 26,
+          "symbolic_links": 0,
+          "tree_sha256": "c165e5ad4a19a1003b1cedc0ca3af8b400d924eb26ed973d7c345514d42f1092"
+        },
+        {
+          "bytes": 456516,
+          "name": "ZX-Yin-ms-nerf-9009137",
+          "regular_files": 68,
+          "symbolic_links": 0,
+          "tree_sha256": "b6fafdfb1b19958fb90fed04bd8c0e1704f55e8f53bf0af6dcb98bcb6b81a950"
+        },
+        {
+          "bytes": 2415889,
+          "name": "Zhang-Zhiyuan-zzy-hotpot-3a13089",
+          "regular_files": 150,
+          "symbolic_links": 0,
+          "tree_sha256": "2ff2696c59c09ae824b7000d52d073a091760f57801cd2196234a93188f26042"
+        },
+        {
+          "bytes": 320622,
+          "name": "ZhangJD-ong-MoSID-Breast-Tumor-Segmentation-from-Multi-parametric-MRI-e826e12",
+          "regular_files": 69,
+          "symbolic_links": 0,
+          "tree_sha256": "f86ef156257c94756717f2f17d41c619f5638196c2b17e6cc999ace628365235"
+        },
+        {
+          "bytes": 551167,
+          "name": "Zhendong-Wang-Patch-Diffusion-929b0c0",
+          "regular_files": 31,
+          "symbolic_links": 0,
+          "tree_sha256": "5480ba807782a36adc91b786bb4ffd7fd2ae22755af0cf78b17a45da43ddb20b"
+        },
+        {
+          "bytes": 245027,
+          "name": "ZhengPeng7-CoSOD_fps_collection-bee3764",
+          "regular_files": 43,
+          "symbolic_links": 0,
+          "tree_sha256": "d819b02f70a3fe1cf4aab47c867ed359d555edc1900f400e07f004e04639f71c"
+        },
+        {
+          "bytes": 1556311,
+          "name": "ZikangXiong-STL-Mobile-Robot-eecd396",
+          "regular_files": 51,
+          "symbolic_links": 0,
+          "tree_sha256": "f040d8d42b0c8f0b63dfa8daae2e28622a14027a06461f7274863ffb90272edf"
+        },
+        {
+          "bytes": 1145960,
+          "name": "adobe-aepp-0e23c55",
+          "regular_files": 76,
+          "symbolic_links": 0,
+          "tree_sha256": "619cf9ca51e29db55be567b46b4d6ba1d517e9d34aa008e66b2fd73bffc40341"
+        },
+        {
+          "bytes": 1158707,
+          "name": "adrienbrignon-mkdocs-exporter-bdbd7b5",
+          "regular_files": 60,
+          "symbolic_links": 0,
+          "tree_sha256": "96b7ca807d163be42462e78ff114cd78c67015f27cd16cb1bdfb1886baee4473"
+        },
+        {
+          "bytes": 184304,
+          "name": "aiplan4eu-UP4ROS-59c1358",
+          "regular_files": 98,
+          "symbolic_links": 0,
+          "tree_sha256": "5401dffb31689a8269c203bd8051f1972ad15c055310c5e5558035ef3865d06b"
+        },
+        {
+          "bytes": 176090,
+          "name": "airdot-io-airdot-deployer-4897777",
+          "regular_files": 54,
+          "symbolic_links": 0,
+          "tree_sha256": "c554d5881cc2a2d29ff6e4d7c17e48653acea563409deb0c54e8231821480cc3"
+        },
+        {
+          "bytes": 64337,
+          "name": "alex-zaikman-fastapi-postgres-tmpl-cc200aa",
+          "regular_files": 34,
+          "symbolic_links": 0,
+          "tree_sha256": "38f1a3379136e318fd449f83ae8cc78ee6834abfe2427281d969b195987aa55a"
+        },
+        {
+          "bytes": 670140,
+          "name": "algorand-conduit-bcb54fd",
+          "regular_files": 155,
+          "symbolic_links": 0,
+          "tree_sha256": "6f6b4b4a0a8c17ed34fc3818f07089ac546d671d8108f1fdc4d7d2d2e7eb97cd"
+        },
+        {
+          "bytes": 332090,
+          "name": "alteryx-locust-grasshopper-632db06",
+          "regular_files": 78,
+          "symbolic_links": 0,
+          "tree_sha256": "45d2729f9d69dcc814f256eb099e571298ba024d96cacad8fbf6ed6fadac32b5"
+        },
+        {
+          "bytes": 154298,
+          "name": "amazon-science-ope-learn-action-embeddings-4ff26bf",
+          "regular_files": 37,
+          "symbolic_links": 0,
+          "tree_sha256": "369213d13ad6156c9d0569e02b9aa656cd211e3f3708d5d84927519cd8fb01fc"
+        },
+        {
+          "bytes": 291668,
+          "name": "amazon-science-random-tma-43df305",
+          "regular_files": 39,
+          "symbolic_links": 0,
+          "tree_sha256": "4d55630c09ef070bb3a1908a1c7168543cc37de42221f98c651455d92562260f"
+        },
+        {
+          "bytes": 233991,
+          "name": "amd-Open-Field-Health-Check-415e8a6",
+          "regular_files": 58,
+          "symbolic_links": 0,
+          "tree_sha256": "307ac5add8f2d09fa7bb75e28a66726763e6a698cc81e041066cbd0d859d5fc7"
+        },
+        {
+          "bytes": 4371482,
+          "name": "anarchy-ai-LLM-VM-83da960",
+          "regular_files": 76,
+          "symbolic_links": 0,
+          "tree_sha256": "db73383fb128813bcfe6adb1605da262c7a9cda57d4727cfb5c8534722627ab9"
+        },
+        {
+          "bytes": 1194162,
+          "name": "ansys-pyaedt-toolkit-template-73b2fc9",
+          "regular_files": 71,
+          "symbolic_links": 0,
+          "tree_sha256": "6b2ff10934361ae323a448c6b28168d158927d3e390c78d0fd1b7e3a770cb284"
+        },
+        {
+          "bytes": 217908,
+          "name": "apple-ml-tract-ad25296",
+          "regular_files": 42,
+          "symbolic_links": 0,
+          "tree_sha256": "de6e640fbcb7680f83b9c6f1ab8d80b9c01dbf4350ecd2e77fd491ac713b0f7c"
+        },
+        {
+          "bytes": 316937,
+          "name": "appsignal-appsignal-python-5a0cfa9",
+          "regular_files": 46,
+          "symbolic_links": 0,
+          "tree_sha256": "6639fa550cf260eca41a9cef04e562eb9c7d5651ebbcf01e6ca3666017547430"
+        },
+        {
+          "bytes": 220341,
+          "name": "argus-hdps-rico-426daa0",
+          "regular_files": 58,
+          "symbolic_links": 0,
+          "tree_sha256": "948dbf968de324a69cd366be4d157177b940ca2980e72df3dddc795f88222d9b"
+        },
+        {
+          "bytes": 1989660,
+          "name": "ashi-ta-speechGLUE-724cf40",
+          "regular_files": 89,
+          "symbolic_links": 4,
+          "tree_sha256": "5fbc4846a64ed77119a1142c099179e30f845b5bfd623871aba63a7c4d9e7425"
+        },
+        {
+          "bytes": 1112338,
+          "name": "aws-samples-amazon-codewhisperer-immersion-day-7b3dc66",
+          "regular_files": 95,
+          "symbolic_links": 0,
+          "tree_sha256": "d6e73acd8bbea6159f69821c70a0df2c6545b070599e5edccbd7681eac34f44c"
+        },
+        {
+          "bytes": 184573,
+          "name": "awslabs-decode-answer-logical-form-08d5790",
+          "regular_files": 37,
+          "symbolic_links": 0,
+          "tree_sha256": "e4266f1cd4ac148ce9958ce70acc8467f1bc23e7dc0f9234cb8ff0d584b04a5d"
+        },
+        {
+          "bytes": 101152,
+          "name": "axelmunch-laser-tag-38f6fc0",
+          "regular_files": 61,
+          "symbolic_links": 0,
+          "tree_sha256": "82146783bc79612c8342e52e6f0330ede8dd8d995cb2f8a555f62dbe7d2edb8e"
+        },
+        {
+          "bytes": 101024,
+          "name": "babylm-baseline-pretraining-43acf2a",
+          "regular_files": 28,
+          "symbolic_links": 0,
+          "tree_sha256": "d42c7296f19bd591e821b4c3c79d6210a50c4305a81c2486697b8b461ee773a7"
+        },
+        {
+          "bytes": 179702,
+          "name": "bazingagin-npc_gzip-928659e",
+          "regular_files": 38,
+          "symbolic_links": 0,
+          "tree_sha256": "10f4e0cbfd23fa60660ba62cee5ea3671193b0b807361d7a09a479657e80eec3"
+        },
+        {
+          "bytes": 253576,
+          "name": "beidongjiedeguang-openai-forward-c2c2757",
+          "regular_files": 56,
+          "symbolic_links": 0,
+          "tree_sha256": "6aec37feb0919027430f287aa3e81836ba980634c0f8b3c1a70b49138195b95f"
+        },
+        {
+          "bytes": 299366,
+          "name": "bharatsubedi-PARseq_torch-8ffcb95",
+          "regular_files": 53,
+          "symbolic_links": 0,
+          "tree_sha256": "75ce6e157610e4c3c94115693d5d8ff6e7037da05ed77662330b61188cddc11a"
+        },
+        {
+          "bytes": 497938,
+          "name": "blurgyy-jaxngp-adbe49e",
+          "regular_files": 85,
+          "symbolic_links": 0,
+          "tree_sha256": "1e7534875b7d90caa13050b7fd1c45e9beb3aec9cc6c0e3fda67a2604a01e009"
+        },
+        {
+          "bytes": 268996,
+          "name": "blurry-dev-blurry-1d20aad",
+          "regular_files": 71,
+          "symbolic_links": 0,
+          "tree_sha256": "3f265ed8c35c7fe3fda57af13553c6fc36a75076b02b6683f784674bfdf3ae03"
+        },
+        {
+          "bytes": 262633,
+          "name": "bond-anton-BDPotentiometer-872a7e2",
+          "regular_files": 48,
+          "symbolic_links": 0,
+          "tree_sha256": "3a7119275e6bb422b5e2812a6fc51bb207ff2da9edc1814f053fa45f04f34696"
+        },
+        {
+          "bytes": 862934,
+          "name": "brdav-cma-fdae11a",
+          "regular_files": 45,
+          "symbolic_links": 0,
+          "tree_sha256": "402af5a4953b44fe929548bdb13299b57f85ec91f6151bd142a7fbb71b6a93de"
+        },
+        {
+          "bytes": 146188,
+          "name": "briandelmsft-STAT-Function-f91d421",
+          "regular_files": 38,
+          "symbolic_links": 0,
+          "tree_sha256": "d1f6fed806c25a289479b98ebb1600cbe7728b8d52283b29dfa4868750a431da"
+        },
+        {
+          "bytes": 313380,
+          "name": "brown-ivl-Cafi-Net-6171499",
+          "regular_files": 44,
+          "symbolic_links": 0,
+          "tree_sha256": "68e5f677631920ed9e249ee17d2f89317923d04b8f6ff51caad6391cb1cb3a27"
+        },
+        {
+          "bytes": 424974,
+          "name": "bswck-configzen-42ed40f",
+          "regular_files": 70,
+          "symbolic_links": 0,
+          "tree_sha256": "95a78fe995a1e97dbc386d5a5f51a1bc0d5888e66d8c4e2f81ec8ec11359f199"
+        },
+        {
+          "bytes": 649228,
+          "name": "bufbuild-protovalidate-python-2eee9ba",
+          "regular_files": 84,
+          "symbolic_links": 0,
+          "tree_sha256": "653c98d133f852eefa50ac178d56fbd2a26a4cce50036e3318fb50ddf84bb65b"
+        },
+        {
+          "bytes": 253644,
+          "name": "build-aau-lcabyg_web_api_doc-b001c5d",
+          "regular_files": 95,
+          "symbolic_links": 0,
+          "tree_sha256": "cbd109fbb13bb57e0776a3d3b52c6b7c49b69b56033ad5998babb8955dc3c8a5"
+        },
+        {
+          "bytes": 560159,
+          "name": "bxdoan-venom-auto-da0fcfa",
+          "regular_files": 36,
+          "symbolic_links": 0,
+          "tree_sha256": "310c98e46dd03105891b83b7ea376880ebf84b042117beb4f41aac20c1792678"
+        },
+        {
+          "bytes": 1628570,
+          "name": "bytedance-uss-0c15a08",
+          "regular_files": 42,
+          "symbolic_links": 0,
+          "tree_sha256": "880bc3f35e73554bc63c01745be0903c87e97f25d52d345c9eb8d8f6a11d137b"
+        },
+        {
+          "bytes": 54885,
+          "name": "bytewax-rt-embed-7069fc6",
+          "regular_files": 31,
+          "symbolic_links": 0,
+          "tree_sha256": "339cbce8b54e1aaf0129665186df7e0fc91e8ab0cba78390fbc07cf25ba350bd"
+        },
+        {
+          "bytes": 360131,
+          "name": "callowayproject-bump-my-version-0cf1cb5",
+          "regular_files": 115,
+          "symbolic_links": 0,
+          "tree_sha256": "e31c09f4d5e472c140d541193d8aabcdaea36725936aacde2ebc4983e21c3ba0"
+        },
+        {
+          "bytes": 297115,
+          "name": "camenduru-minigpt4-439e050",
+          "regular_files": 57,
+          "symbolic_links": 0,
+          "tree_sha256": "1e596c80884082de73cd3a54cd6695a815de1f52b5c1d621cc3344a707a15f8e"
+        },
+        {
+          "bytes": 113321,
+          "name": "caniko-pydantic-numpy-abcfd59",
+          "regular_files": 31,
+          "symbolic_links": 0,
+          "tree_sha256": "d824d96266b903b0f1c03f2dad1978dcd55e3758a1c18b6f6c1ce94e3bfd555e"
+        },
+        {
+          "bytes": 1570624,
+          "name": "canpool-QxRibbon-4bbd7f5",
+          "regular_files": 322,
+          "symbolic_links": 0,
+          "tree_sha256": "07a64b895c35a95ec114a0cd842b57136c681fb35b73a47e44a851e8d3db771a"
+        },
+        {
+          "bytes": 68219,
+          "name": "celluloseai-sdk-9bb71fb",
+          "regular_files": 68,
+          "symbolic_links": 0,
+          "tree_sha256": "0953d35087c9509f5947a30a4c42d10d391993c85715703b5caa5b00e8042eec"
+        },
+        {
+          "bytes": 57910,
+          "name": "celyes-checkr-dabd705",
+          "regular_files": 58,
+          "symbolic_links": 0,
+          "tree_sha256": "389968431da7c8b82ea3bffaa47852dc21268a14cf070a4485053c67b7e84fdb"
+        },
+        {
+          "bytes": 1310029,
+          "name": "ch3njust1n-generative-api-a2ac928",
+          "regular_files": 122,
+          "symbolic_links": 0,
+          "tree_sha256": "244190d2a860289842972d9ad75443eb822bb057a88937d6ae5e78163a803496"
+        },
+        {
+          "bytes": 340637,
+          "name": "chainstacklabs-chainbench-177c49e",
+          "regular_files": 45,
+          "symbolic_links": 0,
+          "tree_sha256": "61acd785d004ceb6cf0de76f36993eef1c38733ad00bdc96c69f9276d21a0b4b"
+        },
+        {
+          "bytes": 508967,
+          "name": "chatnoir-eu-web-content-extraction-benchmark-221b650",
+          "regular_files": 62,
+          "symbolic_links": 0,
+          "tree_sha256": "9b694a33fa31115bcd3a548e2f637a2eab301aaf0d7730b38710a59859599e8c"
+        },
+        {
+          "bytes": 217000,
+          "name": "ches-001-metatune-278c315",
+          "regular_files": 30,
+          "symbolic_links": 0,
+          "tree_sha256": "7e0a203c89596c8b854bb1433f120166d04940f4a1d2123db3b3e90421e0eb45"
+        },
+        {
+          "bytes": 162750,
+          "name": "chrisdewa-ardilla-312a373",
+          "regular_files": 46,
+          "symbolic_links": 0,
+          "tree_sha256": "43c7c550354ecc6ac7e27828b2a554886bc3a43019b16a1b049cf9267c98b81c"
+        },
+        {
+          "bytes": 343551,
+          "name": "chrisli-kw-AutoTradingPlatform-e59fcfe",
+          "regular_files": 42,
+          "symbolic_links": 0,
+          "tree_sha256": "92d8e2ec9effb1938871e594d563df61c21fa7a9895dce9c0463a8c7bc32b90e"
+        },
+        {
+          "bytes": 1385465,
+          "name": "chrisrude-oobabot-fa234d6",
+          "regular_files": 63,
+          "symbolic_links": 0,
+          "tree_sha256": "e38903a1cc28c672d75a7c271ad9e1e1bda0800d3d6ca8d11518fa663444d27f"
+        },
+        {
+          "bytes": 7170544,
+          "name": "chunbolang-R2Net-856e1cc",
+          "regular_files": 39,
+          "symbolic_links": 0,
+          "tree_sha256": "a5ea09832535f7102322a12e61632539d45f185ed2e07a36d8505cbf37f43492"
+        },
+        {
+          "bytes": 1224424,
+          "name": "chunmeifeng-FedPR-f5c3e67",
+          "regular_files": 33,
+          "symbolic_links": 0,
+          "tree_sha256": "5501a164b584beb99c26d5bed4a62733ad914daa8ca6a48d61c5ea4aaee203f2"
+        },
+        {
+          "bytes": 247005,
+          "name": "cibere-kick.py-03541c0",
+          "regular_files": 52,
+          "symbolic_links": 0,
+          "tree_sha256": "c084195e6ab5eb92c6bf97aa026f0e729fdeea964fd60ac02cd4f5b9366c1154"
+        },
+        {
+          "bytes": 491725,
+          "name": "clear-nus-NCDSSM-7212bba",
+          "regular_files": 62,
+          "symbolic_links": 0,
+          "tree_sha256": "c91dde0411443ab7ad8e269dc289328ec89a216c382c6d381f79f6f812ed8d00"
+        },
+        {
+          "bytes": 308371,
+          "name": "colindecourt-darod-ab4878e",
+          "regular_files": 42,
+          "symbolic_links": 0,
+          "tree_sha256": "f4fb19d83f0923ca2077f36f1450886e7355740e8372fe49155b642f7d60d189"
+        },
+        {
+          "bytes": 512304,
+          "name": "congtuong-docile-44e4fce",
+          "regular_files": 73,
+          "symbolic_links": 0,
+          "tree_sha256": "17d3ba355f4706068729c55e365abe4c06a1081f8392ca6fc8c05dc33859858f"
+        },
+        {
+          "bytes": 421493,
+          "name": "continue-revolution-sd-webui-segment-anything-5df716b",
+          "regular_files": 47,
+          "symbolic_links": 0,
+          "tree_sha256": "b351f750a62025c326a5dca08af4dc3e1d808ebaeb17a4b3d8374ea42ed2089d"
+        },
+        {
+          "bytes": 373561,
+          "name": "continuum-llms-acad-gpt-9513178",
+          "regular_files": 53,
+          "symbolic_links": 0,
+          "tree_sha256": "cd10e9c5770960ae0d699524d4b08fcce3a302641290fbf0ec8fe2e6f0f6a5a2"
+        },
+        {
+          "bytes": 69278,
+          "name": "continuum-llms-chatgpt-memory-ee08ccc",
+          "regular_files": 36,
+          "symbolic_links": 0,
+          "tree_sha256": "3a4bb658767205b6eb576ec52b20f1122ec3ae978b3f8fa46267222a4c5e2873"
+        },
+        {
+          "bytes": 3047461,
+          "name": "crowdgames-sturgeon-pub-a235e6d",
+          "regular_files": 166,
+          "symbolic_links": 0,
+          "tree_sha256": "cfa65de4d26bcc5a7365c1b37a142bc6048175b668ceae8792e158c7b711ce90"
+        },
+        {
+          "bytes": 1732460,
+          "name": "crypto-jobs-fyi-crawler-b0596e6",
+          "regular_files": 49,
+          "symbolic_links": 0,
+          "tree_sha256": "834208efc952ea5d2bce1f3440f9e63990ad15ccbbf912d20052177513a186fd"
+        },
+        {
+          "bytes": 37119,
+          "name": "cupidbow20000-cosmos20000-049e193",
+          "regular_files": 37,
+          "symbolic_links": 0,
+          "tree_sha256": "0e4edc5193c3f5b1575b794adb895b672cf9826739834f3b5672e588980cbaf8"
+        },
+        {
+          "bytes": 149392,
+          "name": "czczup-GPTrans-1f6f651",
+          "regular_files": 43,
+          "symbolic_links": 0,
+          "tree_sha256": "32e86d8d9a5326482a49d54ea650e85f452b86657ed71a5ea4053ab2c9f33058"
+        },
+        {
+          "bytes": 676801,
+          "name": "dSupertramp-PubGPT-253ec52",
+          "regular_files": 34,
+          "symbolic_links": 0,
+          "tree_sha256": "7e2106585c1fe73f706026e0595da6fac2b7ad2b6fb51b6984ad9e1de17e01d3"
+        },
+        {
+          "bytes": 117724,
+          "name": "danilonumeroso-dar-64e8631",
+          "regular_files": 42,
+          "symbolic_links": 0,
+          "tree_sha256": "de8b804a7d07a02c27b08a70fe4120c56535778897d732dd62991c2b7d20af06"
+        },
+        {
+          "bytes": 851793,
+          "name": "danyi1212-celery-insights-a742653",
+          "regular_files": 243,
+          "symbolic_links": 0,
+          "tree_sha256": "1ddf3e9b7e87f590171bf29c7e56946fc33882b119fb37337438f4d998ef80a2"
+        },
+        {
+          "bytes": 2598788,
+          "name": "datasig-ac-uk-RoughPy-fbd9016",
+          "regular_files": 437,
+          "symbolic_links": 0,
+          "tree_sha256": "7ad27697e1c0e7ca9f0cda348132f93ee1de8f2f5934e7af9fa1a538566f0c5c"
+        },
+        {
+          "bytes": 343618,
+          "name": "david-a-jetter-pydantic-dynamo-ff0aa6d",
+          "regular_files": 39,
+          "symbolic_links": 0,
+          "tree_sha256": "5de832c84b47e5833796e20f23fe8bd3d52e684e70749552b1574cbaca2cec4f"
+        },
+        {
+          "bytes": 52409,
+          "name": "david-stan-dagfed-chain-0a60a23",
+          "regular_files": 27,
+          "symbolic_links": 0,
+          "tree_sha256": "aa466b8ac47fd44e3411bec450cc3e242cf2d51a829bafd1e612e2c448c97eee"
+        },
+        {
+          "bytes": 61873,
+          "name": "davidmaamoaix-singleline-311d35f",
+          "regular_files": 30,
+          "symbolic_links": 0,
+          "tree_sha256": "2e62ee37c1320cdf1e163daa5de07e025cb955bf23b151fd11acb4983c148a31"
+        },
+        {
+          "bytes": 115439,
+          "name": "davisyoshida-qax-34f0905",
+          "regular_files": 28,
+          "symbolic_links": 0,
+          "tree_sha256": "ee969279a16d9c1fbeabb4b7900ed6f6f903c29a64fa6db183b8a867fd27ed20"
+        },
+        {
+          "bytes": 1389925,
+          "name": "dbt-labs-dbt-meshify-a11e507",
+          "regular_files": 134,
+          "symbolic_links": 0,
+          "tree_sha256": "ebc011fc23902c7b80ef908c115d4b3fba57cce9c1229d16572ede3523d45a0b"
+        },
+        {
+          "bytes": 1278343,
+          "name": "ddPn08-rvc-webui-c4a12a8",
+          "regular_files": 72,
+          "symbolic_links": 0,
+          "tree_sha256": "405a189e9c0f3cccaebd6ef88c6acc497687201b2238e942ef0b62a7c9c695a3"
+        },
+        {
+          "bytes": 69384,
+          "name": "deadblue-py115-ecdcb93",
+          "regular_files": 41,
+          "symbolic_links": 0,
+          "tree_sha256": "8e76cb84ce69c884959c3e02f0df45f1152589f109eb32f6fd9e1d998312c8b6"
+        },
+        {
+          "bytes": 278929,
+          "name": "decodableco-dbt-decodable-8ef941c",
+          "regular_files": 71,
+          "symbolic_links": 0,
+          "tree_sha256": "2c7ce365dad52c2c845dc4c1421ce8e0e25c6a9df28fb43b8e69a41c224d4b80"
+        },
+        {
+          "bytes": 195609,
+          "name": "deep-diver-PingPong-7ace26b",
+          "regular_files": 39,
+          "symbolic_links": 0,
+          "tree_sha256": "b2255f4959df38b43ec2259b40b102a3f7b977fd2b0262d7d196eccb5fa0ac8a"
+        },
+        {
+          "bytes": 1693502,
+          "name": "deep-diver-TFX-WandB-05c63c4",
+          "regular_files": 37,
+          "symbolic_links": 0,
+          "tree_sha256": "926c62dffb52c3b8d62e10b75948978f235c7e4c23af91ee2419d09193fe82c7"
+        },
+        {
+          "bytes": 1359381,
+          "name": "deepmatterltd-rdfreader-a811645",
+          "regular_files": 78,
+          "symbolic_links": 0,
+          "tree_sha256": "c3d94f3cf894d221e3a2df2469397b10514d203f9c3d13c0614a8d4f82cf0115"
+        },
+        {
+          "bytes": 247735,
+          "name": "devchat-ai-devchat-a8c53d2",
+          "regular_files": 44,
+          "symbolic_links": 0,
+          "tree_sha256": "2f50af8145dfa51e8d9ea8816a5266a03162d96ddff05d2d8f924eb144b8b85d"
+        },
+        {
+          "bytes": 45439,
+          "name": "dichem-django-excel-report-686e1da",
+          "regular_files": 28,
+          "symbolic_links": 0,
+          "tree_sha256": "02d050271e9bcd61622e67287c09c58231028d1b41621f73f1970eb7ae414ccc"
+        },
+        {
+          "bytes": 168135,
+          "name": "diohabara-pychd-b1d0a38",
+          "regular_files": 38,
+          "symbolic_links": 0,
+          "tree_sha256": "613bad52a43fcc1da31c1f71d433d76e742fb69aac27df60d29ecaca60eebe98"
+        },
+        {
+          "bytes": 1379341,
+          "name": "diptanu-indexify-216ecf2",
+          "regular_files": 181,
+          "symbolic_links": 0,
+          "tree_sha256": "0eef36e7aa350d946a5d9caf6277373a19aab6b3cc087ded0d7408b220ffbce0"
+        },
+        {
+          "bytes": 825646,
+          "name": "dishb-hive-f0bf4b5",
+          "regular_files": 49,
+          "symbolic_links": 0,
+          "tree_sha256": "8f0e3a5a3f26c25c6a9c5435aa2e1c8f0ce35f453e8f363222572ddf970309a7"
+        },
+        {
+          "bytes": 503165,
+          "name": "dmemsys-SMART-dc4de6f",
+          "regular_files": 164,
+          "symbolic_links": 0,
+          "tree_sha256": "44852e9ec8dbbf942abef9e2a098067efcc71e877a1ac58dbbc9595a5668b99e"
+        },
+        {
+          "bytes": 5802868,
+          "name": "dmlc-tl2cgen-9d135f4",
+          "regular_files": 222,
+          "symbolic_links": 0,
+          "tree_sha256": "dc7530f6b7cda4293dc4e93001fe124dca3e6d6e1a39441c013534c5f1901e4a"
+        },
+        {
+          "bytes": 1274200,
+          "name": "doccano-doccano-mini-0ef6c33",
+          "regular_files": 42,
+          "symbolic_links": 0,
+          "tree_sha256": "1c2674bdd4ec934448581027c9a9df3c928cae50a5fe1b81cc8378c97b900352"
+        },
+        {
+          "bytes": 683246,
+          "name": "dory111111-Pengenuity-297d9ee",
+          "regular_files": 32,
+          "symbolic_links": 0,
+          "tree_sha256": "cd269592210390299376fcf9364805b4ba2cc20f8f6a4cd8bc6c683da34a31f7"
+        },
+        {
+          "bytes": 57155,
+          "name": "doublewinter0-auto-dns-d9e3a40",
+          "regular_files": 49,
+          "symbolic_links": 0,
+          "tree_sha256": "1e06c1039b15f487458079effae60d99888344b45b47dfe08f4447d6e003af9c"
+        },
+        {
+          "bytes": 90802,
+          "name": "dpasse-extr-f695d3c",
+          "regular_files": 43,
+          "symbolic_links": 0,
+          "tree_sha256": "af461bd41a19661fcf58a51aac7440144f0f1f7ef54a06957370f0930ce7f3ed"
+        },
+        {
+          "bytes": 385564,
+          "name": "dropreg-ChatMLM-273477a",
+          "regular_files": 42,
+          "symbolic_links": 0,
+          "tree_sha256": "31366a8f555d6aaf2727fdc05ce3c32c1f17e42b3a548331d4a562574124ed81"
+        },
+        {
+          "bytes": 46667,
+          "name": "drubinstein-python-compose-f3ab44c",
+          "regular_files": 48,
+          "symbolic_links": 0,
+          "tree_sha256": "cf2674d1deae3b8ce4cce5b3ad8b86816e86d117caa96d81d273dc9c25d538df"
+        },
+        {
+          "bytes": 1255321,
+          "name": "edarchimbaud-systematic-trading-a9fec02",
+          "regular_files": 253,
+          "symbolic_links": 0,
+          "tree_sha256": "2b89fd85eda63d98b31eea0c1c5c9b11c6394462e3e746f25b5876b5a1560ee8"
+        },
+        {
+          "bytes": 64905,
+          "name": "edsaav-nail-64acdc6",
+          "regular_files": 50,
+          "symbolic_links": 0,
+          "tree_sha256": "443e9f0eca70118451d987b52379b455ab0b274a1c48707d1fa180ac4ea0ed5e"
+        },
+        {
+          "bytes": 669387,
+          "name": "egrinstein-gnn_ssl-74c7b5a",
+          "regular_files": 51,
+          "symbolic_links": 0,
+          "tree_sha256": "4f78b095f36b9a3343678cc0c2eefe9db37529ad9d323cead7555b1e196ae175"
+        },
+        {
+          "bytes": 43486,
+          "name": "eimenhmdt-autoresearcher-5235ee7",
+          "regular_files": 39,
+          "symbolic_links": 0,
+          "tree_sha256": "416ddec5c8d07a83121bd853aaa2149eccfaa9666cecaa88c36eea83ba94c5d6"
+        },
+        {
+          "bytes": 403955,
+          "name": "elementsinteractive-twyn-4517d87",
+          "regular_files": 57,
+          "symbolic_links": 0,
+          "tree_sha256": "111c447630caf78c9ea433648916a91e460d66ae510f3f034b8c0ef855b2fe95"
+        },
+        {
+          "bytes": 1062775,
+          "name": "eloimoliner-BABE-777b624",
+          "regular_files": 153,
+          "symbolic_links": 0,
+          "tree_sha256": "86dc1b979a3d9bdf2b555ea4f7404f18e608da9fe24f5e78119ec445a121a494"
+        },
+        {
+          "bytes": 106451,
+          "name": "entangled-entangled.py-4dcbb63",
+          "regular_files": 63,
+          "symbolic_links": 0,
+          "tree_sha256": "36f1384dc2cf2259bf43f69526406992e9644465c6438dd313925f580f66eab8"
+        },
+        {
+          "bytes": 157868,
+          "name": "entbappy-cnnClassifier-acadb8a",
+          "regular_files": 42,
+          "symbolic_links": 0,
+          "tree_sha256": "6757672220b8fc85566957dff24020ebde6f5f186af9ff48c78d0bbac16c205d"
+        },
+        {
+          "bytes": 797219,
+          "name": "epfml-landmark-attention-111ee30",
+          "regular_files": 67,
+          "symbolic_links": 0,
+          "tree_sha256": "1a1e81798f75314d5438c94efff4f0d8135c844970e3e4740a3f972b7cd234ad"
+        },
+        {
+          "bytes": 723903,
+          "name": "ergodicio-adept-2c7eee5",
+          "regular_files": 40,
+          "symbolic_links": 0,
+          "tree_sha256": "cca29acddd1af8f584ab3c60e1f9c5c7e001d09091e606fafec034b9800d11a6"
+        },
+        {
+          "bytes": 482071,
+          "name": "esnya-lm-talkbot-f072b85",
+          "regular_files": 46,
+          "symbolic_links": 0,
+          "tree_sha256": "6e2b33b69b1042becfdc96ba16f7e8da5c18a24c2f5f0083f1c3af038f3d6073"
+        },
+        {
+          "bytes": 385985,
+          "name": "eugenos-programos-Own-language-with-LLVM-lite-c8b9e08",
+          "regular_files": 40,
+          "symbolic_links": 0,
+          "tree_sha256": "2a303504a53cce33f92b7c259226edc9e5972e001c24131254d7f2114b2cc301"
+        },
+        {
+          "bytes": 222427,
+          "name": "eurobios-scb-acrocord-94aeb5e",
+          "regular_files": 43,
+          "symbolic_links": 0,
+          "tree_sha256": "098d31ac38ae964d6a76b3f1982eeefe37234af553244ef2e5d7fa8be48166af"
+        },
+        {
+          "bytes": 706247,
+          "name": "evalplus-evalplus-8b713cd",
+          "regular_files": 59,
+          "symbolic_links": 0,
+          "tree_sha256": "943b69719e4c20776694a7b1afbc919f3fefe5af565b852bfe3630506c36d068"
+        },
+        {
+          "bytes": 375139,
+          "name": "ezhang7423-language-control-diffusion-63cdafb",
+          "regular_files": 51,
+          "symbolic_links": 0,
+          "tree_sha256": "ead26e693dbe1cc4995b179915c9f936fd3dee96f326c334f2b233e0e6be4326"
+        },
+        {
+          "bytes": 543090,
+          "name": "f-inc-dynamic-e4036a7",
+          "regular_files": 93,
+          "symbolic_links": 0,
+          "tree_sha256": "48311018f3d8bdd1ff2d1cd632022221bb55b7ae61e059d19d3280bed7f515c9"
+        },
+        {
+          "bytes": 625169,
+          "name": "facebookresearch-AudioDec-9b49838",
+          "regular_files": 82,
+          "symbolic_links": 0,
+          "tree_sha256": "d8f5694b28b999b13a8a0332ffe7c551f3b9718ef6421912ec3fab359c0dda37"
+        },
+        {
+          "bytes": 391835,
+          "name": "fbdp1202-tts_data_engine-02353ab",
+          "regular_files": 38,
+          "symbolic_links": 0,
+          "tree_sha256": "7f83440f1418ec18d3d576619dcad727fb4923d9b2bb1c59bd3cbb8db7dc309e"
+        },
+        {
+          "bytes": 71096,
+          "name": "filipporomani-whatsapp-b2c7ba4",
+          "regular_files": 37,
+          "symbolic_links": 0,
+          "tree_sha256": "b761be78d46519990b6a2b76bd9dbff9789383f6ea087f6f81ad3a2496fa7300"
+        },
+        {
+          "bytes": 105617,
+          "name": "finopsfoundation-focus-spec-validator-7efbac5",
+          "regular_files": 130,
+          "symbolic_links": 59,
+          "tree_sha256": "b7de9bf42fb1c0db351b2af59cc94f5ff3d09d8a6c1b7b8ea14b95ee82c42e14"
+        },
+        {
+          "bytes": 315031,
+          "name": "fivexl-terraform-aws-sso-elevator-fd46f09",
+          "regular_files": 64,
+          "symbolic_links": 0,
+          "tree_sha256": "695381d7c49a3a71563323936f05a1a1a9f79c443aab3a0bdf0dc1150a16c9a7"
+        },
+        {
+          "bytes": 151972,
+          "name": "flatironinstitute-mountainsort5-3e85076",
+          "regular_files": 56,
+          "symbolic_links": 0,
+          "tree_sha256": "9ec4a84187221cd195d294b26c19d5d03c3ccc5340c4e7b9ebef856f2bb315f3"
+        },
+        {
+          "bytes": 75757,
+          "name": "francoismdj-netbox-kea-dhcp-f53d9df",
+          "regular_files": 36,
+          "symbolic_links": 0,
+          "tree_sha256": "7a59a5a3d2c54f02ffecc8d317ed79eb117c794861b792390c7cb76fba2e2d9a"
+        },
+        {
+          "bytes": 590000,
+          "name": "freddyaboulton-gradio-tools-f0297df",
+          "regular_files": 31,
+          "symbolic_links": 0,
+          "tree_sha256": "82eedfebec0adef6b27a15c7623eb57750a0e9928c7f6214aa0f66964a707089"
+        },
+        {
+          "bytes": 187602,
+          "name": "fritzsedlazeck-Spectre-01b8ed5",
+          "regular_files": 34,
+          "symbolic_links": 0,
+          "tree_sha256": "050df8a25b5271478bd10f8a241dcd57215eecdd02a229604d6a1e237c3a8a2b"
+        },
+        {
+          "bytes": 123867,
+          "name": "fuzzylabs-matcha-examples-c780c2e",
+          "regular_files": 64,
+          "symbolic_links": 0,
+          "tree_sha256": "519a3423ae9c613bec8de9d8ce5c6a815b268c809b82f739c13bf7d587274194"
+        },
+        {
+          "bytes": 1108351,
+          "name": "gabacode-chatGPDP-4701532",
+          "regular_files": 48,
+          "symbolic_links": 0,
+          "tree_sha256": "45dbeba81a6bacd8cd73a9658af1d4f9bdf6aa575e7b0f28d0cea52f062f747f"
+        },
+        {
+          "bytes": 180719,
+          "name": "gabrielmbmb-kaflow-1c5ec86",
+          "regular_files": 38,
+          "symbolic_links": 0,
+          "tree_sha256": "be06e1f7d8f165b31299cccbe10ada2cb1eb884f51714b9f2eab7393e0f69ce2"
+        },
+        {
+          "bytes": 931311,
+          "name": "gdsfactory-gf180-3407e7a",
+          "regular_files": 121,
+          "symbolic_links": 0,
+          "tree_sha256": "e53ee7c41054cc3a87184ff41436d9c8d0f55fca5adb07da207db50431a28927"
+        },
+        {
+          "bytes": 376598,
+          "name": "gdsfactory-kplugins-7a5f7b4",
+          "regular_files": 57,
+          "symbolic_links": 0,
+          "tree_sha256": "a759ca2ed8764f04d6abaef26c48324802a988b0e3238804c15e5039db2d26a0"
+        },
+        {
+          "bytes": 94065,
+          "name": "geoffwhittington-meshtastic-matrix-relay-ffe969f",
+          "regular_files": 29,
+          "symbolic_links": 0,
+          "tree_sha256": "9813fef67e8ec4a7c87552f82b32e3c8bc44f24f72fa47b0e123efd6fbcd8055"
+        },
+        {
+          "bytes": 1306035,
+          "name": "gitguesser-gitguesser-297d633",
+          "regular_files": 60,
+          "symbolic_links": 0,
+          "tree_sha256": "14071569fbddc51415a7627a560e1b43a272a99c1daf0f027dcfc0c35e7caae0"
+        },
+        {
+          "bytes": 2159843,
+          "name": "gnbonney-SymLogos-08a26af",
+          "regular_files": 46,
+          "symbolic_links": 0,
+          "tree_sha256": "73d06ec40d715a03b5bd0b9d422f7d237d0d181ac48861076eba7276b1ff5285"
+        },
+        {
+          "bytes": 328482,
+          "name": "google-lineax-4e8a44a",
+          "regular_files": 69,
+          "symbolic_links": 0,
+          "tree_sha256": "911dfa1830c4c56fc07faeacf8f11a7c2c3317086fbdceb503a23869ea2294ca"
+        },
+        {
+          "bytes": 360008,
+          "name": "google-research-precondition-861d2da",
+          "regular_files": 35,
+          "symbolic_links": 0,
+          "tree_sha256": "48af676b67312de2a6ba76486c00982f88b683aa0a84ab847b8b25d76acfe050"
+        },
+        {
+          "bytes": 48386,
+          "name": "gorarakelyan-langchain-chatbot-72a8678",
+          "regular_files": 29,
+          "symbolic_links": 0,
+          "tree_sha256": "923567fb437bb503e0a65c77cc8320cc38fb26da6b67a49659db7ceaad088e41"
+        },
+        {
+          "bytes": 618529,
+          "name": "graphcore-PopTransformer-1314598",
+          "regular_files": 101,
+          "symbolic_links": 0,
+          "tree_sha256": "fd31bee6098458add51da2c0e941ff27b287bad66a98841e9dc18972078eb61e"
+        },
+        {
+          "bytes": 928396,
+          "name": "graphcore-research-unit-scaling-demo-9d9daed",
+          "regular_files": 43,
+          "symbolic_links": 0,
+          "tree_sha256": "4edd9a1abacd5a93b8dc85fada87f8b864d9c73def6b3e454372709c5675b0fe"
+        },
+        {
+          "bytes": 161965,
+          "name": "griffinbholt-decisionmaking-code-py-e08645e",
+          "regular_files": 55,
+          "symbolic_links": 0,
+          "tree_sha256": "3b38b1a0695604cec4b088f8f1c6109ae49c9bac1dd3cbf5774cc69d1b71708f"
+        },
+        {
+          "bytes": 338768,
+          "name": "happen2me-subgraph-retrieval-toolkit-5655cb3",
+          "regular_files": 65,
+          "symbolic_links": 0,
+          "tree_sha256": "2ab3d2269cbd032c42f634aa14103ec1baf8a059f06aaf3ee3b5750c72bec6ba"
+        },
+        {
+          "bytes": 1032815,
+          "name": "havenhq-haven-fa692f2",
+          "regular_files": 137,
+          "symbolic_links": 0,
+          "tree_sha256": "f303eae9001550b6877569ec0e5bc565dffe532c86d2fe5a841bf670558d6f8b"
+        },
+        {
+          "bytes": 630574,
+          "name": "hbqjzx-wxxiaozhi-dfc4a65",
+          "regular_files": 65,
+          "symbolic_links": 0,
+          "tree_sha256": "563f424d97199ced2392d092704d581a20a09a3097c8f98050a5926dc7636eb4"
+        },
+        {
+          "bytes": 82881,
+          "name": "hcmlab-GANonymization-a917aba",
+          "regular_files": 24,
+          "symbolic_links": 0,
+          "tree_sha256": "6899fddafab911bd8619c19343454df7e51f27cd93f027eb3e4af7554fbea603"
+        },
+        {
+          "bytes": 524133,
+          "name": "heng840-All_pipeline_Information_Extraction-e94dd96",
+          "regular_files": 65,
+          "symbolic_links": 0,
+          "tree_sha256": "ef504b4d40a9f4f25b137b6933ccdb03750fbc6d79a92268ee2e6d2ca8655a54"
+        },
+        {
+          "bytes": 315791,
+          "name": "heshuting555-PAP-FZS3D-e3fc6cb",
+          "regular_files": 43,
+          "symbolic_links": 0,
+          "tree_sha256": "2d3387c6f3a02abb7c2824ddd449aa3953fb46811b25c23bc650e52e77b46a42"
+        },
+        {
+          "bytes": 957335,
+          "name": "hq0709-Depth-NeuS-49d93d4",
+          "regular_files": 43,
+          "symbolic_links": 0,
+          "tree_sha256": "90360298300cb2a8ef555c4ff46be49965de7766f2f91dca131066bd00c2a3a0"
+        },
+        {
+          "bytes": 159381,
+          "name": "huanranchen-EnergyBasedGenerativeModel-ad5989a",
+          "regular_files": 33,
+          "symbolic_links": 0,
+          "tree_sha256": "a2f8c31fbb54cf49f112a8b0b62859047349f9075b954e1a6d4122c322d74625"
+        },
+        {
+          "bytes": 1030355,
+          "name": "hugofloresgarcia-vampnet-6de4eeb",
+          "regular_files": 34,
+          "symbolic_links": 0,
+          "tree_sha256": "031e748292f395f9ad5661cc7b5448d5111683417746e9a6f096207ab63f2c2b"
+        },
+        {
+          "bytes": 149317,
+          "name": "husisy-arxiv-gpt-ef98efb",
+          "regular_files": 41,
+          "symbolic_links": 0,
+          "tree_sha256": "3c9c4edb82f256b111d7a217d7a94ccdbf2c2bf27bb09d13e8a6b5f9f0cfb5de"
+        },
+        {
+          "bytes": 250267,
+          "name": "hynnsk-HP-cd48934",
+          "regular_files": 44,
+          "symbolic_links": 0,
+          "tree_sha256": "e287f020c691b507c997fb7c88fa4ba74f71faee28f55ce43d348b9f2cb5ae12"
+        },
+        {
+          "bytes": 178790,
+          "name": "hyp3rd-telegram-discord-bridge-24fa2fb",
+          "regular_files": 60,
+          "symbolic_links": 0,
+          "tree_sha256": "cfa6c04e0b117b32b372aba1eb7249d8d6f4cd42cf1c633b56fd113989e2094f"
+        },
+        {
+          "bytes": 536116,
+          "name": "hyperliquid-dex-hyperliquid-python-sdk-6ddfbfb",
+          "regular_files": 50,
+          "symbolic_links": 0,
+          "tree_sha256": "be67147110ded8233667258eba323c1f57c5cbec8eff9f1b901393e07aa52c43"
+        },
+        {
+          "bytes": 80301,
+          "name": "ieasybooks-tafrigh-4aece79",
+          "regular_files": 29,
+          "symbolic_links": 0,
+          "tree_sha256": "b63ddab740e30efe6962070a5b034c6433c334114f009dc20b05210d6828b123"
+        },
+        {
+          "bytes": 193832,
+          "name": "imaginationtech-constrainedrandom-db5b49a",
+          "regular_files": 42,
+          "symbolic_links": 0,
+          "tree_sha256": "5683c97cd9bf0a0960a2f573cf836833d139ccac230361d2949727bebe895c6b"
+        },
+        {
+          "bytes": 769646,
+          "name": "inWeb3ai-chatWeb3-cf1c933",
+          "regular_files": 46,
+          "symbolic_links": 0,
+          "tree_sha256": "e0da3a2e8a2e76dc8da6cac8ef7b95919d66f80f746d11fce946331d885c6a6c"
+        },
+        {
+          "bytes": 371875,
+          "name": "ingra14m-mipnerf360-pytorch-bfc1e77",
+          "regular_files": 40,
+          "symbolic_links": 0,
+          "tree_sha256": "b12085b1561e404557dad85cd28fdb95a3f2f340f39c7edc0603be4371d9aca6"
+        },
+        {
+          "bytes": 199648,
+          "name": "ini-multigrid-01ee811",
+          "regular_files": 36,
+          "symbolic_links": 0,
+          "tree_sha256": "dac9397714cfde8a5522a7c368491639cea10ef56ef79644bf9dc5ab0af6c0d1"
+        },
+        {
+          "bytes": 101553,
+          "name": "iqmo-org-magic_duckdb-62e6fcc",
+          "regular_files": 38,
+          "symbolic_links": 0,
+          "tree_sha256": "88216f5ace0d8612669f09a316dfc77194c1feaf33bb43da573d489a15b52085"
+        },
+        {
+          "bytes": 380263,
+          "name": "irgolic-AutoPR-10e2891",
+          "regular_files": 57,
+          "symbolic_links": 0,
+          "tree_sha256": "12129b9d3bed46209646f0ec965bf1307ffd12a034ba3d23e1c7cee949453d32"
+        },
+        {
+          "bytes": 330383,
+          "name": "ironwoodcall-TagTracker-bb1e3d9",
+          "regular_files": 36,
+          "symbolic_links": 0,
+          "tree_sha256": "e35cb7ab07e1cc9d08aa38122200fdbc41cb9c37cdd3bfa20b1c1b810389195b"
+        },
+        {
+          "bytes": 141824,
+          "name": "iryna-kondr-scikit-llm-38ad5e9",
+          "regular_files": 55,
+          "symbolic_links": 0,
+          "tree_sha256": "b9e31e9adcaf72a22ab654cb56c454db7caf60b987bfb13c2d19f8cd06b6fa72"
+        },
+        {
+          "bytes": 220206,
+          "name": "isayahc-Semi-Automated-Youtube-Channel-80b0201",
+          "regular_files": 40,
+          "symbolic_links": 0,
+          "tree_sha256": "77c71207df7f7fb3f8a51f2e5a87dcc6e83416febcca5cea13256bedd822ec5e"
+        },
+        {
+          "bytes": 65127,
+          "name": "iuiaoin-wechat-gptbot-b379085",
+          "regular_files": 46,
+          "symbolic_links": 0,
+          "tree_sha256": "0b8ba37c27ad4477576d4f66b32c047f4e1adde7bf9ce8d2f196f508cf3b08d2"
+        },
+        {
+          "bytes": 862183,
+          "name": "jamescalam-ask-lex-plugin-3769174",
+          "regular_files": 60,
+          "symbolic_links": 0,
+          "tree_sha256": "1db7d601bc0700e93d4aa1cf82b75b6a0521797f41774fca9aed2c4782d634d4"
+        },
+        {
+          "bytes": 396992,
+          "name": "janghyuk-choi-slot-attention-lightning-2993443",
+          "regular_files": 138,
+          "symbolic_links": 0,
+          "tree_sha256": "508d0ee97b79f39738dae3cd4ab1e2e8afb2982f88d38923928515f1fabee2cb"
+        },
+        {
+          "bytes": 231199,
+          "name": "jannerm-ddpo-f0b6ca7",
+          "regular_files": 45,
+          "symbolic_links": 0,
+          "tree_sha256": "f7af1f855949ef409f3a172f0744d2c61a4554c11aa7e044a0098b9fc1011024"
+        },
+        {
+          "bytes": 128611,
+          "name": "janvarev-OneRingTranslator-e4dab8d",
+          "regular_files": 36,
+          "symbolic_links": 0,
+          "tree_sha256": "8f0d9744244edb1e0de05e58179142b548cb2d337b730069e58b01c0b8287714"
+        },
+        {
+          "bytes": 260541,
+          "name": "javiber-scrat-748926a",
+          "regular_files": 49,
+          "symbolic_links": 0,
+          "tree_sha256": "1da3ea122b51bb53833cdba11c7bf731ebf91b3acef6265abf2b31c4756ad04f"
+        },
+        {
+          "bytes": 427543,
+          "name": "jborean93-dpapi-ng-57143c3",
+          "regular_files": 85,
+          "symbolic_links": 0,
+          "tree_sha256": "a34c60689bd3d020c3e859478f0ceef5bdfbdbfc65ad7089634e7df3b6b93531"
+        },
+        {
+          "bytes": 926888,
+          "name": "jdum-asciinema-scene-82f586d",
+          "regular_files": 39,
+          "symbolic_links": 0,
+          "tree_sha256": "507dac07b172fc50c3ec5463f02bbfa6f49d0e245ae72022c79126eed94bb227"
+        },
+        {
+          "bytes": 95057,
+          "name": "jfamestad-TexasHoldemAgents-a171a13",
+          "regular_files": 37,
+          "symbolic_links": 0,
+          "tree_sha256": "c3138e9eaccdc5188b8c08dc69cabe62b6867baa8098a8e74bcd55dcd15ef565"
+        },
+        {
+          "bytes": 408139,
+          "name": "jfc43-stratified-adv-rej-bfdc043",
+          "regular_files": 59,
+          "symbolic_links": 0,
+          "tree_sha256": "8136b3d3c2dff19bc462c461444e7bdd94c7b8f911a2558adfdf27008b5410e6"
+        },
+        {
+          "bytes": 193067,
+          "name": "jiangjiechen-uncommongen-7d1c76e",
+          "regular_files": 28,
+          "symbolic_links": 0,
+          "tree_sha256": "9550670c593912f03089c167c4cb7badcea7568198ffd1de72c4129d245962d7"
+        },
+        {
+          "bytes": 126138,
+          "name": "jiggy-ai-jiggybase-068b82b",
+          "regular_files": 40,
+          "symbolic_links": 0,
+          "tree_sha256": "cb811c35f4fecb6d818b717e879367f8e738068447dbbc74df824264c91a3730"
+        },
+        {
+          "bytes": 1156988,
+          "name": "jtext-103-jddb-077b729",
+          "regular_files": 45,
+          "symbolic_links": 0,
+          "tree_sha256": "bd8a1e1740f6fd3cdcb549301b26f723b3e7b0a2d7740959153698f8f3449169"
+        },
+        {
+          "bytes": 1043200,
+          "name": "kabachuha-sd-webui-text2video-20ead10",
+          "regular_files": 57,
+          "symbolic_links": 0,
+          "tree_sha256": "138306303ab8039d60703c4361dcec8a33cdaae18c955d86babec16ae1a415ff"
+        },
+        {
+          "bytes": 249380,
+          "name": "kabeer11000-autollm-53e7404",
+          "regular_files": 47,
+          "symbolic_links": 0,
+          "tree_sha256": "2ebe392fc6f5e925a547c25a87047214ea88b301fdd61620f35b3a563a2db781"
+        },
+        {
+          "bytes": 600635,
+          "name": "kadirnar-segment-anything-video-039392c",
+          "regular_files": 44,
+          "symbolic_links": 0,
+          "tree_sha256": "5d7c190144311e27cceb2f9d7f2196308bda41db902c4dc22f45d9a881219d94"
+        },
+        {
+          "bytes": 193878,
+          "name": "kaiko-ai-typedspark-cf5bc65",
+          "regular_files": 80,
+          "symbolic_links": 0,
+          "tree_sha256": "f204b958bb0dd92137ed83d4c9e0aab48cf2549d05161ecea6a78492f8198d2d"
+        },
+        {
+          "bytes": 43751,
+          "name": "kaiokendev-superbig-be5500b",
+          "regular_files": 35,
+          "symbolic_links": 0,
+          "tree_sha256": "5ac353ffd02ea3805c4958ab0b2196ab364c7a5a2afaf5818bd31a3a9e4986bc"
+        },
+        {
+          "bytes": 1091345,
+          "name": "kiran94-prfiesta-c37e012",
+          "regular_files": 47,
+          "symbolic_links": 0,
+          "tree_sha256": "c9d47825297017ef74233e6b47b556ce75589ae9c130b9db9418ad1bf11c328e"
+        },
+        {
+          "bytes": 161059,
+          "name": "kit-cel-mokka-8a555d9",
+          "regular_files": 54,
+          "symbolic_links": 0,
+          "tree_sha256": "440064d202909142c909e2fa742001fd114c25e5ea463ee190c8a2ce19674964"
+        },
+        {
+          "bytes": 65260,
+          "name": "knexer-ai-storyteller-86da1d3",
+          "regular_files": 31,
+          "symbolic_links": 0,
+          "tree_sha256": "095886206426842f1f732ecc042b994997180d8f57b6e8fcdcae0e64179d5606"
+        },
+        {
+          "bytes": 115662,
+          "name": "knrdl-acme-ca-server-53598ad",
+          "regular_files": 58,
+          "symbolic_links": 0,
+          "tree_sha256": "80ed4e47f37b1dd7420340dd58617c55e25542c2bdd97ba0c284515b44b880ba"
+        },
+        {
+          "bytes": 1227583,
+          "name": "kraemer-lab-GRAPEVNE-1d241a8",
+          "regular_files": 257,
+          "symbolic_links": 0,
+          "tree_sha256": "5996465d29603ca5edff22af346e7cffb4b907cf1a864a1a9f7ae61e2d39121e"
+        },
+        {
+          "bytes": 149958,
+          "name": "krishnaik06-Chicken-Disease-Classification-Projects-d0f5e13",
+          "regular_files": 45,
+          "symbolic_links": 0,
+          "tree_sha256": "2bddf40861a3251bd0e97af9d6aea79b85076c985cbb134c15414147fc55e909"
+        },
+        {
+          "bytes": 260359,
+          "name": "krishnaik06-Text-Summarization-NLP-Project-3308112",
+          "regular_files": 40,
+          "symbolic_links": 0,
+          "tree_sha256": "f016f1a7c56010177d628af0ac26e7c98da7d313950e761342d2fce73eb52dc5"
+        },
+        {
+          "bytes": 285671,
+          "name": "kumitterer-matrix-gptbot-d2c6682",
+          "regular_files": 54,
+          "symbolic_links": 0,
+          "tree_sha256": "4154a25c5fc76abed2819cdb8e2a8c5b0ecdcb3d8e8d9e151a969974da4ba918"
+        },
+        {
+          "bytes": 296625,
+          "name": "kyegomez-Blockwise-Parallel-Transformer-f849b04",
+          "regular_files": 30,
+          "symbolic_links": 0,
+          "tree_sha256": "65882985db0f9b1fcea7ea79ef149835680d9694bf18496687c20c696a65fe21"
+        },
+        {
+          "bytes": 70488,
+          "name": "lambrou-SemTerm-b57ef90",
+          "regular_files": 51,
+          "symbolic_links": 0,
+          "tree_sha256": "6d8441fff9d367f693f4af0ddc9eca09196a0833aed135ce07e075b7d84dd381"
+        },
+        {
+          "bytes": 824625,
+          "name": "langchain-ai-kork-3ff7137",
+          "regular_files": 54,
+          "symbolic_links": 0,
+          "tree_sha256": "7f744649e864814063893fd24686b0732f25ee74416d0d3f9759aced96a280dd"
+        },
+        {
+          "bytes": 1113954,
+          "name": "last-war-photoshare-fastapi-67888ff",
+          "regular_files": 83,
+          "symbolic_links": 0,
+          "tree_sha256": "64a3cc2442f79ac306abba1d452d198c96ea0626a4d9fb95e70044b361c983cf"
+        },
+        {
+          "bytes": 73597,
+          "name": "leandl-wvalidate-8cb9603",
+          "regular_files": 36,
+          "symbolic_links": 0,
+          "tree_sha256": "9bf070f8a9888bb8d24ad7250aadab48fae85029d6f669dbe8a01ca5a5f38c3d"
+        },
+        {
+          "bytes": 456610,
+          "name": "leggedrobotics-rayen-2ac7086",
+          "regular_files": 105,
+          "symbolic_links": 0,
+          "tree_sha256": "fd1ce84cbd5f8cc53777870e85a662bd721ca229adff397ae9ccf423c98b920e"
+        },
+        {
+          "bytes": 62878,
+          "name": "leonelhs-face-shine-8f21b90",
+          "regular_files": 37,
+          "symbolic_links": 0,
+          "tree_sha256": "610f6b9bf781d988e54b1decd591a0d05c5ae9add3057fa8cc61e2fa83924a69"
+        },
+        {
+          "bytes": 588059,
+          "name": "lhenault-simpleAI-1ac4954",
+          "regular_files": 80,
+          "symbolic_links": 0,
+          "tree_sha256": "18261befd18dd825b9ad81a891963dfe92423e7e56407fe252586e26707cf257"
+        },
+        {
+          "bytes": 506909,
+          "name": "libsql-libsql-client-py-484c7d3",
+          "regular_files": 70,
+          "symbolic_links": 0,
+          "tree_sha256": "464bd105662f6146ec05ffe010fe747ffebf1aa9e9d1b5c8ef55f1b85fd1efda"
+        },
+        {
+          "bytes": 126421,
+          "name": "light1726-BetaVAE_VC-08902f2",
+          "regular_files": 30,
+          "symbolic_links": 0,
+          "tree_sha256": "6a9132a413ad89f6cb4b2297cd5acdaf6f1bab7e16a53442814e2b84341cf465"
+        },
+        {
+          "bytes": 332987,
+          "name": "line-Meta-AI-Video-Similarity-Challenge-3rd-Place-Solution-b8cf098",
+          "regular_files": 86,
+          "symbolic_links": 0,
+          "tree_sha256": "e250e17ed28b8c01d352fa2d8124f713e9250db1daf831e7edc83343091c5437"
+        },
+        {
+          "bytes": 496245,
+          "name": "liuzuxin-OSRL-6ede2c2",
+          "regular_files": 41,
+          "symbolic_links": 0,
+          "tree_sha256": "77b7f799b10ee536021693e27afc8d93746e9e483050ac1d844e6f22f216c5b0"
+        },
+        {
+          "bytes": 488672,
+          "name": "livekit-client-sdk-python-b14fa6c",
+          "regular_files": 52,
+          "symbolic_links": 0,
+          "tree_sha256": "62e64d7d2befedca1f5d864c9fe8d210a3787506a52ada5458409b1ae7edf007"
+        },
+        {
+          "bytes": 33602,
+          "name": "llmapi-io-llmapi-server-cdae9ca",
+          "regular_files": 37,
+          "symbolic_links": 0,
+          "tree_sha256": "28ba3684f3c3829869b9de76eef4735f89456c070877fbb9993164524995a6a9"
+        },
+        {
+          "bytes": 338307,
+          "name": "log10-io-log10-d605f37",
+          "regular_files": 52,
+          "symbolic_links": 0,
+          "tree_sha256": "06da1147bafa8e15404adf482fa97c984bc2db8ad4268a20039d6291a13136cf"
+        },
+        {
+          "bytes": 40935,
+          "name": "lskyset-priconne-asset-extractor-3d54812",
+          "regular_files": 29,
+          "symbolic_links": 0,
+          "tree_sha256": "f658f6c8600ac3e0b48731060ba199a73b5955062e019f094551d407fa93b4a6"
+        },
+        {
+          "bytes": 157669,
+          "name": "lucmos-powermanim-1bcf62a",
+          "regular_files": 68,
+          "symbolic_links": 0,
+          "tree_sha256": "5122911946b988c169a73f6da57a0b0b92b60a6646a619bd5412479aea5098fb"
+        },
+        {
+          "bytes": 166501,
+          "name": "lwb2099-stable_diffusion_pytorch-dbdb663",
+          "regular_files": 34,
+          "symbolic_links": 0,
+          "tree_sha256": "7c469d8273f89e5c23ab60581520e9396ab4578493c34bd1b034520859abf837"
+        },
+        {
+          "bytes": 76015,
+          "name": "lxjmaster-ja3requests-90a33e6",
+          "regular_files": 32,
+          "symbolic_links": 0,
+          "tree_sha256": "54346bfe5391bf51f6fd26caf2cd68013e4d227443f6570697f3c4d7fea003b4"
+        },
+        {
+          "bytes": 283847,
+          "name": "manoskary-vocsep_ijcai2023-ae7bef9",
+          "regular_files": 52,
+          "symbolic_links": 0,
+          "tree_sha256": "c54411eb48ab03b24fc7081dd7458a857399c2232c1e3eb2c4a43e3935f4acd6"
+        },
+        {
+          "bytes": 1740369,
+          "name": "marcpage-pylavi-90a3e81",
+          "regular_files": 57,
+          "symbolic_links": 0,
+          "tree_sha256": "6a232f4ec64a9ced3d836262efda6edf1bc3f74721ca5d0de070f691b45e29d3"
+        },
+        {
+          "bytes": 737218,
+          "name": "maxvanspengler-hyperbolic_learning_library-f6cfca3",
+          "regular_files": 63,
+          "symbolic_links": 0,
+          "tree_sha256": "85436c285871868e8c5b972fadeb0fcfb63f668e0ab1563b1cbf45590b6b547d"
+        },
+        {
+          "bytes": 114018,
+          "name": "maybelinot-yamx-5e304a5",
+          "regular_files": 40,
+          "symbolic_links": 0,
+          "tree_sha256": "620fdc248d4bd985940ba43f95ab012bd62eb41a79b838bfea6ddbc6917acfb8"
+        },
+        {
+          "bytes": 330482,
+          "name": "mboot-github-WhoisDomain-0b5dbb3",
+          "regular_files": 95,
+          "symbolic_links": 0,
+          "tree_sha256": "7f7f6b54421e91937cdeca78ecb73c452515d2367adb2fe153602b7d6cc9ac59"
+        },
+        {
+          "bytes": 304946,
+          "name": "mecene-studio-debugGpt-20e9b61",
+          "regular_files": 86,
+          "symbolic_links": 0,
+          "tree_sha256": "cb1e51f8d8fe360b9d92fdb34ffd4daea2239ebd7a3709a43ac8f3fa6d88f16a"
+        },
+        {
+          "bytes": 3530353,
+          "name": "medley56-space_packet_parser-d94290c",
+          "regular_files": 49,
+          "symbolic_links": 0,
+          "tree_sha256": "39e0bb0f261ea33d8bd9a15a3f121cb4ca52e28163ae8a6dfdd529826a2444ba"
+        },
+        {
+          "bytes": 1726487,
+          "name": "meh9-game-of-life-8767f07",
+          "regular_files": 58,
+          "symbolic_links": 0,
+          "tree_sha256": "da589200ab06d11ec994bbbbe833a33fdbaa57a0a63241b1e73e3281131a67e2"
+        },
+        {
+          "bytes": 387997,
+          "name": "melMass-comfy_mtb-3b07984",
+          "regular_files": 67,
+          "symbolic_links": 0,
+          "tree_sha256": "7f66f8631ce058db4bf1d7c5cd73241eea4384daa78d8ff8b461d82d9c6af1e6"
+        },
+        {
+          "bytes": 363499,
+          "name": "memew1se-OpenRSS-f7b766b",
+          "regular_files": 69,
+          "symbolic_links": 0,
+          "tree_sha256": "e838436df5f90f30ed3ff8caae859d130b56b88f0d6eaf87e275ff570f32c337"
+        },
+        {
+          "bytes": 79677,
+          "name": "metalbobinou-python-ListComparator-00b6794",
+          "regular_files": 57,
+          "symbolic_links": 0,
+          "tree_sha256": "b69737eacded87d75d1688f3d0f1f6e3815aa7e6045ad9d6fcb9be700c546c98"
+        },
+        {
+          "bytes": 99285,
+          "name": "microsoft-DPSDA-79f0868",
+          "regular_files": 33,
+          "symbolic_links": 0,
+          "tree_sha256": "134d8184e772447f64978ca8205415b6118a79c7c844d497ec48d985f6a6b71c"
+        },
+        {
+          "bytes": 3148475,
+          "name": "microsoft-deep-language-networks-e7accd0",
+          "regular_files": 72,
+          "symbolic_links": 0,
+          "tree_sha256": "16101865cd55533ddfcf0137078f9ed6d734024ce81361ad0a7cdbdf676b015d"
+        },
+        {
+          "bytes": 109246,
+          "name": "microsoft-gpt-review-b0b9842",
+          "regular_files": 60,
+          "symbolic_links": 0,
+          "tree_sha256": "99dd1a5626db1497d204ddb4703192cb71efe1af006a6ecd93637ad7a7960077"
+        },
+        {
+          "bytes": 234550,
+          "name": "microsoft-seqrecord-55c8d91",
+          "regular_files": 44,
+          "symbolic_links": 0,
+          "tree_sha256": "e7d768a0ffc232b010a28b845b8b921b1677858cdeb7572666a26840e5c41e2d"
+        },
+        {
+          "bytes": 27647,
+          "name": "mihirh19-todo_web_app-fed9043",
+          "regular_files": 45,
+          "symbolic_links": 0,
+          "tree_sha256": "c2848c9473f6e408c6109fc67dd1ea149e51196b63fdac2ce5a498988dfe5840"
+        },
+        {
+          "bytes": 119594,
+          "name": "minyoungg-vqtorch-d0022ea",
+          "regular_files": 26,
+          "symbolic_links": 0,
+          "tree_sha256": "c0a9899676f3e3b680dd71f4999e6fc6cdd7c68199961584998f77b27226816f"
+        },
+        {
+          "bytes": 285570,
+          "name": "ml-opt-lab-sdmgrad-86963c6",
+          "regular_files": 40,
+          "symbolic_links": 0,
+          "tree_sha256": "3de160cf97d8d5929ed531af79138e665594cccdcc10c75ba0fdc096f62345f2"
+        },
+        {
+          "bytes": 1096414,
+          "name": "ml-research-SLASH-8d0f42d",
+          "regular_files": 64,
+          "symbolic_links": 0,
+          "tree_sha256": "679062c0822979b0bbc3ac9d0892694d228f92916b082e06e9b89d7287561dc9"
+        },
+        {
+          "bytes": 250605,
+          "name": "mlfoundations-dataset2metadata-a673a83",
+          "regular_files": 34,
+          "symbolic_links": 0,
+          "tree_sha256": "f528b9571933da5f4cc5d777a5beebb74835778fc69798b4803a42137f86eee7"
+        },
+        {
+          "bytes": 44801,
+          "name": "mobarski-aidapter-48fd7a8",
+          "regular_files": 28,
+          "symbolic_links": 0,
+          "tree_sha256": "c1ffbe71b8b59b0592e1a30b53c55323acc2fb6c574abf9bbb57e111c8ab888c"
+        },
+        {
+          "bytes": 192926,
+          "name": "motherofcoconuts-async-dramatiq-b9512a1",
+          "regular_files": 43,
+          "symbolic_links": 0,
+          "tree_sha256": "71291ec7f69c57feaff4ff6f4e9fa3d23a91b30db906b0521e8e1c2fed29eb7e"
+        },
+        {
+          "bytes": 137908,
+          "name": "mp3guy-SymE3-445731e",
+          "regular_files": 35,
+          "symbolic_links": 0,
+          "tree_sha256": "efc8ede68c9b7ac6e8a52def9422eca345d65ac833ed060c8f640d51ccb4c9eb"
+        },
+        {
+          "bytes": 627102,
+          "name": "mraniki-dxsp-71b0c1e",
+          "regular_files": 52,
+          "symbolic_links": 0,
+          "tree_sha256": "69d76e6332cc16d10368420ce2f795db8be83f759c753625befab54c4781f220"
+        },
+        {
+          "bytes": 233075,
+          "name": "nccgroup-libslub-7732a54",
+          "regular_files": 53,
+          "symbolic_links": 0,
+          "tree_sha256": "6d91cd5411235688cfef1adadcd075113b6468aecdaa502ad03f2473f7f5a648"
+        },
+        {
+          "bytes": 388488,
+          "name": "neo4j-NaLLM-ca04662",
+          "regular_files": 75,
+          "symbolic_links": 0,
+          "tree_sha256": "bb9e2c99fd095cd16aa40031029e31e1cf1d7c203f12c35ef0ed24a16e2f93d3"
+        },
+        {
+          "bytes": 201729,
+          "name": "netorc-community-netorc-324512e",
+          "regular_files": 55,
+          "symbolic_links": 0,
+          "tree_sha256": "6df796365fe9f86e3d3e4b1218ea22c67ab071c316633280751f746d29577d16"
+        },
+        {
+          "bytes": 412800,
+          "name": "nicolasebastianelli-speech-ai-323473b",
+          "regular_files": 40,
+          "symbolic_links": 0,
+          "tree_sha256": "cf62940624a9d572cae34da0a0aa32da7128dc5fa9ad026a31762e2b3ad83df4"
+        },
+        {
+          "bytes": 399550,
+          "name": "nobu-g-JGLUE-evaluation-scripts-2a39b31",
+          "regular_files": 110,
+          "symbolic_links": 0,
+          "tree_sha256": "7736658978212130adb069aa856543158993aff83c5d4c7b7e9abcd4d824a15d"
+        },
+        {
+          "bytes": 473192,
+          "name": "nvidia-holoscan-holoscan-test-suite-e7a809d",
+          "regular_files": 41,
+          "symbolic_links": 0,
+          "tree_sha256": "ea46f28543b3fd0bf6ae8928f68e65e583930ec572a0b575d63cbfb926a326a7"
+        },
+        {
+          "bytes": 128438,
+          "name": "nyaarium-blender-nyaatools-4fc69af",
+          "regular_files": 56,
+          "symbolic_links": 0,
+          "tree_sha256": "a2eeed4e49ef4f6682f3bfa2128f122f2214a442e3c9ec75674f6f5c07ed4066"
+        },
+        {
+          "bytes": 194341,
+          "name": "obahamonde-aiofauna-67993d2",
+          "regular_files": 28,
+          "symbolic_links": 0,
+          "tree_sha256": "ea7951fac47afd16036760540598974892107c3d33d3664d1c739a046f7180bb"
+        },
+        {
+          "bytes": 170395,
+          "name": "odtuyzt-chrono-kit-923b505",
+          "regular_files": 29,
+          "symbolic_links": 0,
+          "tree_sha256": "ecaca1210ef69e2e6ed83756170edc3ed2e026bcd56707c7f350098e4bf5c7db"
+        },
+        {
+          "bytes": 240914,
+          "name": "omron-sinicx-action-constrained-RL-benchmark-47b85fb",
+          "regular_files": 54,
+          "symbolic_links": 0,
+          "tree_sha256": "f15284be06d9e584f2993c4c4ec38d88ba0bcf75325418a4db3974c725b078f8"
+        },
+        {
+          "bytes": 214976,
+          "name": "open-mmlab-Multimodal-GPT-9c73e47",
+          "regular_files": 45,
+          "symbolic_links": 0,
+          "tree_sha256": "139f191b73018803787b97aad4e7e326b2c85cfd4315dd594ff9acfb3225c710"
+        },
+        {
+          "bytes": 1212325,
+          "name": "opensean-kedro-graphql-75c7dae",
+          "regular_files": 79,
+          "symbolic_links": 0,
+          "tree_sha256": "0d8015ce54de7821dc5c61c13a4a0a274b26ceeb3fc2ae7beda1d60efbb67a08"
+        },
+        {
+          "bytes": 466168,
+          "name": "operand-agency-07b1076",
+          "regular_files": 92,
+          "symbolic_links": 0,
+          "tree_sha256": "902bda591cc53647acdb1c137c60df668b339025bb1f642a098f0834c04efc4b"
+        },
+        {
+          "bytes": 928048,
+          "name": "opticore-netbox-celery-553cbe6",
+          "regular_files": 70,
+          "symbolic_links": 0,
+          "tree_sha256": "9e0d2d789b423b39b081d04a74b1f3df57ece999c750f63ece166fad31316f3b"
+        },
+        {
+          "bytes": 638122,
+          "name": "opticore-netbox-nornir-3cd275e",
+          "regular_files": 51,
+          "symbolic_links": 0,
+          "tree_sha256": "831a97ff8bd69d0cf718ef87eb1402b9d9bd68f0f5bf01ffb1dfc1b25212b31e"
+        },
+        {
+          "bytes": 1038428,
+          "name": "oriyor-reasoning-on-cots-9ae01ce",
+          "regular_files": 48,
+          "symbolic_links": 0,
+          "tree_sha256": "7fd1e1b0b940a0d64d881c957a79e3a4e8be46b46a5bdb9861b0e32bb281e47f"
+        },
+        {
+          "bytes": 70449,
+          "name": "orsinium-labs-pytypest-80c40ed",
+          "regular_files": 53,
+          "symbolic_links": 0,
+          "tree_sha256": "5c17b77bf1faab3fcd159519c89c32b5cde2d28b03e92cb8e7756395576a5af9"
+        },
+        {
+          "bytes": 2864513,
+          "name": "ortursucceeh-Project-PhotoShare-1942d61",
+          "regular_files": 83,
+          "symbolic_links": 0,
+          "tree_sha256": "8635a103814a5981245a517d797b8c0aac82dc201795f645574abdea766c6bab"
+        },
+        {
+          "bytes": 211686,
+          "name": "patio-python-patio-f65bd65",
+          "regular_files": 47,
+          "symbolic_links": 0,
+          "tree_sha256": "dd2afb22ebeceb2d4c15f0b0bde5e55feee7cce4944ae7418f20332d67501260"
+        },
+        {
+          "bytes": 510429,
+          "name": "paulpanwang-Cas6D-245489d",
+          "regular_files": 53,
+          "symbolic_links": 0,
+          "tree_sha256": "31f91c74fd65a16db38d0b2bb70018dc098b09cf092de575b172a25570f5c2d3"
+        },
+        {
+          "bytes": 341008,
+          "name": "paulromano-endf-python-745bbb5",
+          "regular_files": 50,
+          "symbolic_links": 0,
+          "tree_sha256": "ecdaa478374684a9e6ace7f73d0897b841ff5af05b30f1099809d4b5a7f44d20"
+        },
+        {
+          "bytes": 58067,
+          "name": "pawelkn-xapi-python-788a721",
+          "regular_files": 29,
+          "symbolic_links": 0,
+          "tree_sha256": "fb29c5c26aa724a20abf66db12e97d6d6c835b3d28477867bdd151f8e7490874"
+        },
+        {
+          "bytes": 144128,
+          "name": "peach-db-peachdb-0fb089b",
+          "regular_files": 44,
+          "symbolic_links": 0,
+          "tree_sha256": "df68f8517d069d01a70cfb0494cbe0e9f4288354063fc7dbd327b8ce41ee426e"
+        },
+        {
+          "bytes": 338041,
+          "name": "penvm-penvm-1846b0f",
+          "regular_files": 50,
+          "symbolic_links": 0,
+          "tree_sha256": "1b54c065b493a1e0cf3a1b12566988d7c7590a98058093e2117a2929280dca6c"
+        },
+        {
+          "bytes": 840898,
+          "name": "phac-nml-rebar-aef5b97",
+          "regular_files": 38,
+          "symbolic_links": 0,
+          "tree_sha256": "e7abc927e9f5fa10824da0be8fe8839fe5ce937ed7a37fc991fe5c9efda969dd"
+        },
+        {
+          "bytes": 88343,
+          "name": "philtabor-ProtoRL-31f81e7",
+          "regular_files": 47,
+          "symbolic_links": 0,
+          "tree_sha256": "02176b52413af8277ff3588597292b50719963d06ddbb41b86b175946bd92c55"
+        },
+        {
+          "bytes": 155998,
+          "name": "piercefreeman-vectordb-orm-0b7fe7d",
+          "regular_files": 34,
+          "symbolic_links": 0,
+          "tree_sha256": "16fb9e8c2e08dff17087a18829456d6ea08fd05f2d60f90da6ef17fdf44ed708"
+        },
+        {
+          "bytes": 250905,
+          "name": "pimoroni-badger2040-24d6eb6",
+          "regular_files": 71,
+          "symbolic_links": 0,
+          "tree_sha256": "c9ace5e3d0986771c1df6cc9653afc40c150ddfcd199604f4b7c3a61d69cc2e9"
+        },
+        {
+          "bytes": 564202,
+          "name": "pitaya1001-hta-c83dc5c",
+          "regular_files": 39,
+          "symbolic_links": 0,
+          "tree_sha256": "c6ed93bb3e93688425e248bfbc577795980d85236944ccd8d86d0d7822659273"
+        },
+        {
+          "bytes": 93640,
+          "name": "pnkraemer-matfree-9b88279",
+          "regular_files": 68,
+          "symbolic_links": 0,
+          "tree_sha256": "eff380e911873561af3c5c5132f154ee5f7986120fffb02e78ea42658cdb9afe"
+        },
+        {
+          "bytes": 1207340,
+          "name": "pomponchik-instld-1df14ba",
+          "regular_files": 50,
+          "symbolic_links": 0,
+          "tree_sha256": "aeb1a01552ac70b6aff09e00f02f9ebec0d6802cebc732e684980999ff98fe26"
+        },
+        {
+          "bytes": 669068,
+          "name": "pp-mo-ncdata-555ff35",
+          "regular_files": 45,
+          "symbolic_links": 0,
+          "tree_sha256": "0bda6e2e23b7e09413358e1e496b0ba968eed67a92094380d5bfe8cddadc4022"
+        },
+        {
+          "bytes": 82256,
+          "name": "ppoitier-sign-language-tools-46eadf9",
+          "regular_files": 57,
+          "symbolic_links": 0,
+          "tree_sha256": "a59058d3ce295525fc0ff5deeccee6f0ac87b4fc6183ddb8d440aabbe0a7cac2"
+        },
+        {
+          "bytes": 93173,
+          "name": "pro470-Live-Save-for-Blender-3b5c1c2",
+          "regular_files": 59,
+          "symbolic_links": 0,
+          "tree_sha256": "891d317af6e6b3bf1153039f18e65f267812cd55672efec17400832a0aaa657d"
+        },
+        {
+          "bytes": 42885,
+          "name": "probcomp-LLaMPPL-56ef219",
+          "regular_files": 26,
+          "symbolic_links": 0,
+          "tree_sha256": "f79052320bfceb8c610213d17b78a7aef18f5f95b942423bc95c3e1d88552811"
+        },
+        {
+          "bytes": 1166543,
+          "name": "profcomff-social-api-d0b645b",
+          "regular_files": 46,
+          "symbolic_links": 0,
+          "tree_sha256": "1f00b247fd7a08fd390a2f7e07b0d7bdc6d1f89959e22c730c6190f7a7404404"
+        },
+        {
+          "bytes": 72460,
+          "name": "prophecy-io-spark-ai-fd52ad1",
+          "regular_files": 40,
+          "symbolic_links": 0,
+          "tree_sha256": "596bc2fef3792a82d6170297d3c3d0c2388c75c9c1abd03b325fe00098846f46"
+        },
+        {
+          "bytes": 1750656,
+          "name": "pycob-pyvibe-1c1c138",
+          "regular_files": 60,
+          "symbolic_links": 0,
+          "tree_sha256": "f635be7c0878667f9c58199729be9ec01535d8bf4b792d99de4ef4ac6c9955b8"
+        },
+        {
+          "bytes": 229271,
+          "name": "pygfx-gfxmorph-0a3a9d9",
+          "regular_files": 24,
+          "symbolic_links": 0,
+          "tree_sha256": "6ac18b945ca0f45876624b8750c0ae328226f3ae403fae254a5d3bfd6fd0e7c0"
+        },
+        {
+          "bytes": 612322,
+          "name": "quarkslab-pastis-d790def",
+          "regular_files": 83,
+          "symbolic_links": 0,
+          "tree_sha256": "c0b0f0bbd0d52d3f475ea63a726456d080b3b0e9dfa8fc7146a215533466cef5"
+        },
+        {
+          "bytes": 2769535,
+          "name": "quarkslab-tritondse-9805288",
+          "regular_files": 76,
+          "symbolic_links": 0,
+          "tree_sha256": "9880e4cd27c3fd97cbd6543c09eeb12b2aa63b84aef5d2de3eab29ac6e261939"
+        },
+        {
+          "bytes": 409351,
+          "name": "questdb-questdb-connect-459ecb6",
+          "regular_files": 37,
+          "symbolic_links": 0,
+          "tree_sha256": "4324b1829c088951fc7150bb2dad8a13cd3ea55b0358eaa0a912fdf669046eff"
+        },
+        {
+          "bytes": 208916,
+          "name": "radar-research-lab-MFGLib-7f12f9d",
+          "regular_files": 60,
+          "symbolic_links": 0,
+          "tree_sha256": "b79b7f4f5027fa3f2988de9e0a2644b4d00946b13d7cad4a3b2ff274e7b55cc6"
+        },
+        {
+          "bytes": 569012,
+          "name": "reko-beep-hsr-data-c73208a",
+          "regular_files": 43,
+          "symbolic_links": 0,
+          "tree_sha256": "0a02729f23f08c820665aae735331bdeb02976d0391cf4dd5d2214a1edb70478"
+        },
+        {
+          "bytes": 122925,
+          "name": "remixer-dec-botality-ii-f8402d5",
+          "regular_files": 59,
+          "symbolic_links": 0,
+          "tree_sha256": "43a436662521bdef285efdcaf286ca73ef92c8da068138a70b192a4eac4d3486"
+        },
+        {
+          "bytes": 2068057,
+          "name": "rgbkrk-chatlab-c126c9f",
+          "regular_files": 102,
+          "symbolic_links": 0,
+          "tree_sha256": "c03bca9e5ed87a76d4d1b05796720d1d7c32094270ca60a171105ea9deda1afe"
+        },
+        {
+          "bytes": 208048,
+          "name": "rmihaylov-falcontune-6bd029e",
+          "regular_files": 33,
+          "symbolic_links": 0,
+          "tree_sha256": "cf0c17fdffa41388d95166e4d1e47d729c9439364949436b0dca73e4b8e0f55c"
+        },
+        {
+          "bytes": 492268,
+          "name": "roboflow-cvevals-4d29537",
+          "regular_files": 76,
+          "symbolic_links": 0,
+          "tree_sha256": "3d8abcf7f8ec3ad47b02c37b4641d143e8a83808517ff67bc12d39247bef9d26"
+        },
+        {
+          "bytes": 83119,
+          "name": "rosemary666-chatgpt-3adfb2d",
+          "regular_files": 53,
+          "symbolic_links": 0,
+          "tree_sha256": "00c104e99bffa44b4558cb98367cb31186ae6d708780c1c479af402924141c36"
+        },
+        {
+          "bytes": 90630,
+          "name": "run-llama-llama-lab-3364c9e",
+          "regular_files": 41,
+          "symbolic_links": 0,
+          "tree_sha256": "a8cec5ea8d44f1927e36761c07c207a68cc48fd0a6bb6ca079f46b5f44d31b52"
+        },
+        {
+          "bytes": 243184,
+          "name": "ryongithub-GatedPromptTuning-1de14b5",
+          "regular_files": 72,
+          "symbolic_links": 0,
+          "tree_sha256": "3ebce61036cf8686e053c636c80b8c3a802a3667f20797b565dad39a92df2e11"
+        },
+        {
+          "bytes": 327474,
+          "name": "s41m0n-enid-227634a",
+          "regular_files": 31,
+          "symbolic_links": 0,
+          "tree_sha256": "8b2bc558d83cf7f8f14cf037160543f856a34a5c1f23d0b550489097214a073c"
+        },
+        {
+          "bytes": 527879,
+          "name": "salesforce-AuditNLG-c473044",
+          "regular_files": 55,
+          "symbolic_links": 0,
+          "tree_sha256": "4f7c6ad09fd506bcfb55be70b12ea15749e4d8a050c6afce389c2c946907e4f7"
+        },
+        {
+          "bytes": 502649,
+          "name": "satyapravin-Deribit-Option-Arb-c6fead7",
+          "regular_files": 29,
+          "symbolic_links": 0,
+          "tree_sha256": "8fc587ba72970c60e9bb1791346ff9cb5035574acc12004c10d964cd16cd51fd"
+        },
+        {
+          "bytes": 493828,
+          "name": "sauljabin-kayak-9fc4a65",
+          "regular_files": 47,
+          "symbolic_links": 0,
+          "tree_sha256": "27194026e6d09cc9afbfe1ec510f66cd5957b8bd3373796285194ca074fb89bf"
+        },
+        {
+          "bytes": 296506,
+          "name": "scottjiao-SlotGAT_ICML23-4aa4583",
+          "regular_files": 36,
+          "symbolic_links": 0,
+          "tree_sha256": "2f88b1d47e883fa9e4f8e2f09ae3fcaf54d6f5c74fe10531f118530e1b91e5ad"
+        },
+        {
+          "bytes": 422530,
+          "name": "sebastienrousseau-pain001-86a271f",
+          "regular_files": 71,
+          "symbolic_links": 0,
+          "tree_sha256": "23cc13ee7349a761a228e267afa6a3b3ad96083eb02648fd4b26e6e2a52d18e3"
+        },
+        {
+          "bytes": 324956,
+          "name": "shijiuchen-Nodens-5589567",
+          "regular_files": 155,
+          "symbolic_links": 0,
+          "tree_sha256": "2efb8096853b5ed461505e6f25e7d10322476155250db648980ab4ff7f305b91"
+        },
+        {
+          "bytes": 889144,
+          "name": "shug2k-content-review-tool-93305bb",
+          "regular_files": 58,
+          "symbolic_links": 0,
+          "tree_sha256": "4c574e1cf2fdf99969311f409bc45ba5cc7088a5bdb86fde793db9d827fb3f52"
+        },
+        {
+          "bytes": 670799,
+          "name": "slawekradzyminski-personal-ai-assistant-2736d10",
+          "regular_files": 38,
+          "symbolic_links": 0,
+          "tree_sha256": "eb00972a63061e8166efd2c8935b2320b0d49bb920253ef660ab69321be48c0d"
+        },
+        {
+          "bytes": 137843,
+          "name": "slewie-HypONIC-5b95063",
+          "regular_files": 51,
+          "symbolic_links": 0,
+          "tree_sha256": "98cb48e5fcaa348ec4e2682cc54648fc85b81346c3b483600d7732d36fb2a643"
+        },
+        {
+          "bytes": 195965,
+          "name": "slonogram-slonogram-9f86552",
+          "regular_files": 58,
+          "symbolic_links": 0,
+          "tree_sha256": "efc76604994395bc4608b23d9f0dc10180a2cb52a59bf6403e4400e92717837a"
+        },
+        {
+          "bytes": 349067,
+          "name": "smpanaro-more-ane-transformers-d5aec6f",
+          "regular_files": 67,
+          "symbolic_links": 0,
+          "tree_sha256": "b7b43bef7654e69e3ec089ae6200842cf8c858ecf34b455bfa68794a3b8cc43c"
+        },
+        {
+          "bytes": 2014485,
+          "name": "snu-mllab-Efficient-CNN-Depth-Compression-2828ae8",
+          "regular_files": 36,
+          "symbolic_links": 0,
+          "tree_sha256": "145d8337fee91ae524433f42b05f1207759b6a2366846914da603689ca36fc77"
+        },
+        {
+          "bytes": 85426,
+          "name": "solo-spice-sospice-64c941b",
+          "regular_files": 57,
+          "symbolic_links": 0,
+          "tree_sha256": "7ef387fdd4f7836ed0b44b35ab9396b12b3fb8f6b9bbd6d8c57c8d6188e3bd9d"
+        },
+        {
+          "bytes": 293047,
+          "name": "somaonishi-MTR-33b87b3",
+          "regular_files": 67,
+          "symbolic_links": 0,
+          "tree_sha256": "2ba877722a51e912f124900dbd99c713b9ce4a86e949fd25e4143cf2a9a2e30e"
+        },
+        {
+          "bytes": 2781478,
+          "name": "sonic-net-sonic-platform-vpp-e8483f4",
+          "regular_files": 450,
+          "symbolic_links": 9,
+          "tree_sha256": "dcce81c493ef17c1554e6540299dfe65df777227bfab09c923aac3908db9ae11"
+        },
+        {
+          "bytes": 7153869,
+          "name": "speedb-io-log-parser-d600b0e",
+          "regular_files": 77,
+          "symbolic_links": 0,
+          "tree_sha256": "bfa2478f72eba61bdbfc487cf5ab2f760a07d6cc7a15979ab13b81eda19fa974"
+        },
+        {
+          "bytes": 2892265,
+          "name": "sprite-neu-SPREAD-API-a2ee03a",
+          "regular_files": 39,
+          "symbolic_links": 0,
+          "tree_sha256": "abacca60c053d048f58f5d02aa8c2a9745078c66224696b92abc25640e27ae54"
+        },
+        {
+          "bytes": 38341,
+          "name": "sshh12-llm_oracle-79c8b59",
+          "regular_files": 25,
+          "symbolic_links": 0,
+          "tree_sha256": "12eacf37b5cc795e96ce62f13a9ced281d1335acd310124816449ef3130ef655"
+        },
+        {
+          "bytes": 191035,
+          "name": "stac-utils-stac-asset-a83c660",
+          "regular_files": 55,
+          "symbolic_links": 0,
+          "tree_sha256": "b31135fad7d0f3fb2a9d3166b448890e974e66077c00a8a53b0336d11b93c019"
+        },
+        {
+          "bytes": 186482,
+          "name": "steklyashka33-Minecraft-Mod-Translator-92de64d",
+          "regular_files": 47,
+          "symbolic_links": 0,
+          "tree_sha256": "a1cf0366795b43a1bcd3476af364336bf0305165ce26206d6e257717cb2519b7"
+        },
+        {
+          "bytes": 171185,
+          "name": "stn-tap-jquants-336373c",
+          "regular_files": 50,
+          "symbolic_links": 0,
+          "tree_sha256": "8dd6eb0a087b6457685f9844fd833779826e14757e264c7fa9aea1ee71ea78d0"
+        },
+        {
+          "bytes": 257862,
+          "name": "swan-utokyo-deir-385d351",
+          "regular_files": 29,
+          "symbolic_links": 0,
+          "tree_sha256": "4af84e6ce71f1d276d8fe54cbcc8d092fb88d6d98e53ec6ab59aa577948ef957"
+        },
+        {
+          "bytes": 174253,
+          "name": "sweetice-PEER-CVPR23-142442f",
+          "regular_files": 30,
+          "symbolic_links": 0,
+          "tree_sha256": "f30b9fe0e63aa8f9c8ae9c923b29ebba0b3d8ed9884b6ed43fcd9fad3fbda8f7"
+        },
+        {
+          "bytes": 217408,
+          "name": "taptorestart-forms-40b1a91",
+          "regular_files": 55,
+          "symbolic_links": 0,
+          "tree_sha256": "ba7bcbfc50bb3440e20a4119815e42ae09a753e2cd46a0858e2d73dd85eab5b9"
+        },
+        {
+          "bytes": 285629,
+          "name": "tarsil-databasez-01b23b0",
+          "regular_files": 77,
+          "symbolic_links": 0,
+          "tree_sha256": "9734caaeecd30182e16cdf19bb86aae709d4ecaedec4ceac9ea61557f3c6188e"
+        },
+        {
+          "bytes": 247024,
+          "name": "tconbeer-textual-textarea-24fab5a",
+          "regular_files": 39,
+          "symbolic_links": 0,
+          "tree_sha256": "22b1f70bcd1b645cc9d610f0a64a7edcb316c814fadd8d1128a95796d81e66e2"
+        },
+        {
+          "bytes": 675872,
+          "name": "techonomydev-django-crispy-tableselect-e2e7016",
+          "regular_files": 51,
+          "symbolic_links": 0,
+          "tree_sha256": "82aa257c7bb7b3647cc256b76acdb2e24ab1596bc85436dbaccda620f89fe51d"
+        },
+        {
+          "bytes": 343964,
+          "name": "teelinsan-parallel-decoding-b16a009",
+          "regular_files": 36,
+          "symbolic_links": 0,
+          "tree_sha256": "dd72894d5b90cff48664f69e70a6cb8b9a569d03827a2db94929bb06487792ec"
+        },
+        {
+          "bytes": 563133,
+          "name": "thb1314-maskrcnn-tensorrt-1bafff6",
+          "regular_files": 64,
+          "symbolic_links": 0,
+          "tree_sha256": "4b0fc70cf89fba08b6fbaae8185e070b69952d8c4dd9ea0ec23c02116b1071ad"
+        },
+        {
+          "bytes": 349423,
+          "name": "theneonwhale-frt-photo-share-6659afb",
+          "regular_files": 51,
+          "symbolic_links": 0,
+          "tree_sha256": "0590864cb226c1a9b5b5e8972fb4091babe1983c5884a48a321ba63f3c401198"
+        },
+        {
+          "bytes": 722998,
+          "name": "thismlguy-code-genie-58f789c",
+          "regular_files": 70,
+          "symbolic_links": 0,
+          "tree_sha256": "245879342274b3956f8aad2584fc95e09b48230300ce200cc405b24ce1e4f6ef"
+        },
+        {
+          "bytes": 252395,
+          "name": "thuliu-yt16-dualvector-e5ae56e",
+          "regular_files": 40,
+          "symbolic_links": 0,
+          "tree_sha256": "e12d9963e56f5c6f5e444b8bb54fa9d2880ef5c3064a4dd21ef65af33f19146a"
+        },
+        {
+          "bytes": 160409,
+          "name": "tigrisdata-tigris-client-python-667d484",
+          "regular_files": 44,
+          "symbolic_links": 0,
+          "tree_sha256": "41ed41f2c5605a081a4e8b1f08b2c634d77a90dfa45b8a6cce026208f1f5b933"
+        },
+        {
+          "bytes": 336322,
+          "name": "tmori-generative-agents-81cabfd",
+          "regular_files": 132,
+          "symbolic_links": 0,
+          "tree_sha256": "7e19c8703a434365b054c14fcaba147ac8708a92f003d08f3ca717c656edaf58"
+        },
+        {
+          "bytes": 337996,
+          "name": "tongyuantongyu-cycmunet-3c34dbe",
+          "regular_files": 94,
+          "symbolic_links": 0,
+          "tree_sha256": "9dfd39e8c881b12ebe24ebe1e49dc29a68fe66062f9f1fe478abe6be49a4461f"
+        },
+        {
+          "bytes": 95422,
+          "name": "traas-stack-holoinsight-ai-b235643",
+          "regular_files": 46,
+          "symbolic_links": 0,
+          "tree_sha256": "0062f84e3d3a3ae65905c98952bfbfebec5a5c6d52d80b8e88bcb1632621fa0a"
+        },
+        {
+          "bytes": 562536,
+          "name": "tricktreat-DiffusionNER-cb095cd",
+          "regular_files": 33,
+          "symbolic_links": 0,
+          "tree_sha256": "2d4b814060a81ae2b052a8a4b69ee4c1dbcd18cd605fe5ddcf540a5fb10abc06"
+        },
+        {
+          "bytes": 1028344,
+          "name": "tricktreat-PromptNER-3857235",
+          "regular_files": 38,
+          "symbolic_links": 0,
+          "tree_sha256": "9c3371a6e739b646a76f5fb327c61ec00894b15941924b04fdb77e59beb89910"
+        },
+        {
+          "bytes": 132989,
+          "name": "tungduongbk-airflow-custom-plugins-f0f571d",
+          "regular_files": 40,
+          "symbolic_links": 0,
+          "tree_sha256": "2a434c30c4b85f031d83fb0539ae1ed889ea597b06cf6c04a297db18da67a692"
+        },
+        {
+          "bytes": 1653476,
+          "name": "turboderp-exllama-a544085",
+          "regular_files": 70,
+          "symbolic_links": 0,
+          "tree_sha256": "a1220749a4f823328a6b2b3b1aeeb9c251555907414fc4d83f59a63a6496db26"
+        },
+        {
+          "bytes": 278405,
+          "name": "twopointone-stripe-integrations-ec992eb",
+          "regular_files": 67,
+          "symbolic_links": 0,
+          "tree_sha256": "6c8b672a65907a2c15b6f979b82fd76b7a1080dc3164362eca747d994050de37"
+        },
+        {
+          "bytes": 301749,
+          "name": "uezo-aiavatarkit-37d28f7",
+          "regular_files": 28,
+          "symbolic_links": 0,
+          "tree_sha256": "56d673343b34b77a76a732623caf3697fb25940df63104e0fd4fb7ef85b97ce6"
+        },
+        {
+          "bytes": 107499,
+          "name": "uripeled2-llm-client-sdk-66af541",
+          "regular_files": 56,
+          "symbolic_links": 0,
+          "tree_sha256": "72548c0ad592a0d05f53ae18514916b5307dce47f17fa5a60b3281df40c1ad37"
+        },
+        {
+          "bytes": 1500594,
+          "name": "usecakework-async-backend-c288d0b",
+          "regular_files": 370,
+          "symbolic_links": 0,
+          "tree_sha256": "1b7fdd8caa817247ad865bed9ade37cb2052d129d6974144920d1e845d0e554b"
+        },
+        {
+          "bytes": 1493740,
+          "name": "utiasDSL-fmpc_socp-de13764",
+          "regular_files": 65,
+          "symbolic_links": 0,
+          "tree_sha256": "4ac96ba2e71e1df8d7827a3adbb7a56b884b40ce2d09e9857599baeab33e8d72"
+        },
+        {
+          "bytes": 733786,
+          "name": "v-mikhaylov-tfold-release-e2bae1f",
+          "regular_files": 37,
+          "symbolic_links": 0,
+          "tree_sha256": "87e8637c8f115b879553251918312e6340d3c746f8bf24e0b2ee1eb06ef22d6b"
+        },
+        {
+          "bytes": 264648,
+          "name": "valentingol-cliconfig-c772180",
+          "regular_files": 98,
+          "symbolic_links": 0,
+          "tree_sha256": "d21dd393443b10a49d8112a062ac78ff04c1cccb5ed7bf10594bc04614333593"
+        },
+        {
+          "bytes": 522458,
+          "name": "vectara-vectara-ingest-0a867f1",
+          "regular_files": 68,
+          "symbolic_links": 0,
+          "tree_sha256": "dc7c87113d0a795f4a08ff04ddffaf1985c645f4b8413987ea4b54f6941380d0"
+        },
+        {
+          "bytes": 384403,
+          "name": "vetka925-llms-lora-8bit-4bit-finetuning-lit-eb1b149",
+          "regular_files": 31,
+          "symbolic_links": 0,
+          "tree_sha256": "8aaad7a8028dc0813f2cb1c913af8be7c214ed13e7dd12e0ab2d8c191e5b6f7d"
+        },
+        {
+          "bytes": 58264,
+          "name": "viper-framework-viper2-bd8aa34",
+          "regular_files": 44,
+          "symbolic_links": 0,
+          "tree_sha256": "c03981b30a46b8100a8f63847e2c4236bd6517adfee51f6219aebaa29addcd1f"
+        },
+        {
+          "bytes": 2579529,
+          "name": "virtualzx-nad-easy_llm_agents-8a29505",
+          "regular_files": 211,
+          "symbolic_links": 0,
+          "tree_sha256": "091f34264ec04b3c838b3a42d04b2e7790066e17a1527e0a46174f1071ea8366"
+        },
+        {
+          "bytes": 1871091,
+          "name": "vladkens-twscrape-4f2ee7f",
+          "regular_files": 50,
+          "symbolic_links": 0,
+          "tree_sha256": "7215b2eb47c7d2e9cba412cfa0a213253b034112a7a491530e3b04ff43cafda5"
+        },
+        {
+          "bytes": 243071,
+          "name": "voneiden-ocp-freecad-cam-4813dc9",
+          "regular_files": 50,
+          "symbolic_links": 0,
+          "tree_sha256": "76cb20b5feee8a11fd4af71232c6e7e92f97b3f5df7f5dd7510fef5b67e2487a"
+        },
+        {
+          "bytes": 129051,
+          "name": "vsiegel-thoughttree-84b1498",
+          "regular_files": 52,
+          "symbolic_links": 0,
+          "tree_sha256": "ed342a587394e6ab591b78cdaf44f99a087fcb0ac56a03e3e018d230fb2c4251"
+        },
+        {
+          "bytes": 568571,
+          "name": "weaweawe01-luajit_decompile-2b32d4b",
+          "regular_files": 77,
+          "symbolic_links": 0,
+          "tree_sha256": "e4b866b7bf575af2ec3700df62ecebb1906078dd8ebcbd130fd08ed312bec38b"
+        },
+        {
+          "bytes": 275693,
+          "name": "wheretrue-biobear-5be051c",
+          "regular_files": 66,
+          "symbolic_links": 0,
+          "tree_sha256": "6f8fb0a2354590c32ea0b35be8e9d6c513fc0064cb652023bd2b04716ac4057e"
+        },
+        {
+          "bytes": 842725,
+          "name": "willleeney-ugle-7cfe1b3",
+          "regular_files": 84,
+          "symbolic_links": 0,
+          "tree_sha256": "865c31d360dfc5f066ee17b463bc0e4373ba5e9f07937fd7e796b8f8ba97e0df"
+        },
+        {
+          "bytes": 402931,
+          "name": "wm-pxel-langchain-testbench-53701f9",
+          "regular_files": 117,
+          "symbolic_links": 0,
+          "tree_sha256": "2bb4faa5e56f1538c46df84a7cb36ce84f23a941d853a8bed77e16914b3e82d9"
+        },
+        {
+          "bytes": 163346,
+          "name": "wolfhoundgelert-xman-1da4d2d",
+          "regular_files": 35,
+          "symbolic_links": 0,
+          "tree_sha256": "f5a038c12fde2602f3d6dddb7248afcb549d264737d2b30be0a3f45b552cd3ba"
+        },
+        {
+          "bytes": 191704,
+          "name": "wxian3-NeuroLens-380d68c",
+          "regular_files": 32,
+          "symbolic_links": 0,
+          "tree_sha256": "396ac99a81f49fc022a1afcc1d6469b86b809bb161caf2cdae68989455e9ffb1"
+        },
+        {
+          "bytes": 890278,
+          "name": "xbpeng-rl_assignments-cdb92a8",
+          "regular_files": 68,
+          "symbolic_links": 0,
+          "tree_sha256": "bec6f80a224cdc1fb7d13761e02e7260d4209c7ed86753fbf4e78b3873bc4ead"
+        },
+        {
+          "bytes": 459642,
+          "name": "xrcyz-dpg-swisscontrols-9412ad4",
+          "regular_files": 32,
+          "symbolic_links": 0,
+          "tree_sha256": "70035b39556020d6e7a7f5dd2054f64c66e12d49fd7318f173bc3149fba11169"
+        },
+        {
+          "bytes": 24314,
+          "name": "xsfa-pointstorm-ede28ec",
+          "regular_files": 26,
+          "symbolic_links": 0,
+          "tree_sha256": "cc8a838177a23bf7abf03cde06020905e2e680db086884ebfbe75dfb038e1869"
+        },
+        {
+          "bytes": 96923,
+          "name": "yairl-r1xbot-5323f61",
+          "regular_files": 55,
+          "symbolic_links": 0,
+          "tree_sha256": "a9bc656830d6db96a4b94fe1f66d171960da7ab970910f507b451bb4c3771bae"
+        },
+        {
+          "bytes": 508692,
+          "name": "yangalan123-Amortized-Interpretability-13e3500",
+          "regular_files": 340,
+          "symbolic_links": 0,
+          "tree_sha256": "43785c68dbc66ef421fa4ecc00c23d0b093b50c2f92f17bc83481412e221302a"
+        },
+        {
+          "bytes": 331240,
+          "name": "yangbang18-ZeroNLG-bbd3f33",
+          "regular_files": 48,
+          "symbolic_links": 0,
+          "tree_sha256": "7cb41543ab24a6a60f51cac1f19b2cd7667e2e36f04318dc65c24e98a3af7e7e"
+        },
+        {
+          "bytes": 435177,
+          "name": "yanqingmen-ask-api-69926aa",
+          "regular_files": 42,
+          "symbolic_links": 0,
+          "tree_sha256": "34e1e9c0b611d0eb6c84985fef0378d558ad77e7aca97b4438c40a229142b675"
+        },
+        {
+          "bytes": 303875,
+          "name": "yarrow-id-diagrams-9cbd653",
+          "regular_files": 60,
+          "symbolic_links": 0,
+          "tree_sha256": "f049a6fa7918055de1e29f7371dbba53c82c297b113d5ef9c960edc20ec63b05"
+        },
+        {
+          "bytes": 1094020,
+          "name": "ycc140-fastapi_messaging-bed8c86",
+          "regular_files": 65,
+          "symbolic_links": 0,
+          "tree_sha256": "914571c4fd91cdbc7954160edbba79180fb370d11f00410711d236102cfa8980"
+        },
+        {
+          "bytes": 213423,
+          "name": "ycyy-faster-whisper-webui-fe432f8",
+          "regular_files": 43,
+          "symbolic_links": 0,
+          "tree_sha256": "5e4b40ec4a6a3d4a5df8563480ccc74b8e0fdf0c0fec9a1898a2e7409882d471"
+        },
+        {
+          "bytes": 1367428,
+          "name": "yoheinakajima-babyagi-d10b08c",
+          "regular_files": 82,
+          "symbolic_links": 0,
+          "tree_sha256": "679107d75590c9f1994a03aa39260b4b270392c701bf2688983473632bc34a31"
+        },
+        {
+          "bytes": 464549,
+          "name": "yotakayama-STLCCP-edcfad4",
+          "regular_files": 67,
+          "symbolic_links": 0,
+          "tree_sha256": "f038176b3bcbed2b7d844373582785497b1c1530157441d2b0b766aa5c55699f"
+        },
+        {
+          "bytes": 96934,
+          "name": "yuvalkirstain-PickScore-5fa69e8",
+          "regular_files": 43,
+          "symbolic_links": 0,
+          "tree_sha256": "d17bf40b1903186a45f1dc72640d4759025ceb8daddcca49318732bb8696b4a0"
+        },
+        {
+          "bytes": 539609,
+          "name": "yuyujunjun-RSMT-Realtime-Stylized-Motion-Transition-67c65b7",
+          "regular_files": 48,
+          "symbolic_links": 0,
+          "tree_sha256": "10f26c438b180cc414316563386b5bb380aeff1fdd6cc7f4df707b0d6d3ed795"
+        },
+        {
+          "bytes": 417567,
+          "name": "zmzhang2000-HybRank-b68bd2f",
+          "regular_files": 38,
+          "symbolic_links": 0,
+          "tree_sha256": "b9f0f499cce7720e6b46ba15525f83fd27e1111b295803b5c66367a8abf2ffa8"
+        }
+      ],
+      "repositories_root": "data/repositories",
+      "repository_count": 471,
+      "source_revision": "crosscodeeval-content-sha256:a8d09ad6e4cb55c427bd4f1e686a58cdef7e64866295863da463dec4508df9c9",
+      "task_bytes": 19731825,
+      "task_count": 2665,
+      "task_file": "data/completion_tasks/python/line_completion.jsonl",
+      "task_sha256": "83bf1c627fa8b91d78425aa679417ed9ec02f9731ec1db54f585c65f61fa509c"
+    }
+  },
+  "schema_version": "archgen.dataset-source-lock/v1"
+}

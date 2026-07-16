@@ -1,0 +1,71 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://archgen.local/schemas/infercom_summary_producer_identity.schema.json",
+  "title": "Locked offline InferCom summary producer identity",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "profile", "source_revision", "adapter", "environment", "model", "backend"],
+  "properties": {
+    "schema": {"const": "archgen.infercom.summary-producer-identity/v1"},
+    "profile": {"enum": ["fixture", "adapted_local_transformers"]},
+    "source_revision": {"const": "423e8c63ce16ca7122f27bc8a03659b4ccfa268d"},
+    "adapter": {"$ref": "#/$defs/adapter"},
+    "environment": {"$ref": "#/$defs/environment"},
+    "model": {"$ref": "#/$defs/model"},
+    "backend": {"$ref": "#/$defs/backend"}
+  },
+  "$defs": {
+    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "text": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[^\\s\\u0000-\\u001f\\u007f](?:[^\\u0000-\\u001f\\u007f]*[^\\s\\u0000-\\u001f\\u007f])?$"
+    },
+    "adapter": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["adapter_id", "adapter_version", "adapter_source_sha256"],
+      "properties": {
+        "adapter_id": {"const": "archgen.infercom.summary-producer"},
+        "adapter_version": {"const": "archgen-infercom-summary-producer-v1"},
+        "adapter_source_sha256": {"$ref": "#/$defs/sha256"}
+      }
+    },
+    "environment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["python_full_version", "dependency_lock_sha256", "packages"],
+      "properties": {
+        "python_full_version": {"type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"},
+        "dependency_lock_sha256": {"$ref": "#/$defs/sha256"},
+        "packages": {
+          "type": "object",
+          "additionalProperties": {"$ref": "#/$defs/text"},
+          "propertyNames": {"pattern": "^[a-z0-9]+(?:[-_.][a-z0-9]+)*$"}
+        }
+      }
+    },
+    "model": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["model_id", "model_revision", "model_checksum_sha256", "checksum_algorithm"],
+      "properties": {
+        "model_id": {"$ref": "#/$defs/text"},
+        "model_revision": {"$ref": "#/$defs/text"},
+        "model_checksum_sha256": {"$ref": "#/$defs/sha256"},
+        "checksum_algorithm": {"$ref": "#/$defs/text"}
+      }
+    },
+    "backend": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["backend_id", "backend_version", "backend_config_sha256", "configuration"],
+      "properties": {
+        "backend_id": {"$ref": "#/$defs/text"},
+        "backend_version": {"$ref": "#/$defs/text"},
+        "backend_config_sha256": {"$ref": "#/$defs/sha256"},
+        "configuration": {"type": "object"}
+      }
+    }
+  }
+}

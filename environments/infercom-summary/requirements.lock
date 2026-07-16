@@ -1,0 +1,46 @@
+# Exact package set for the isolated local-transformers InferCom summary adapter.
+# Target: CPython 3.12 / Linux x86_64.  This lock selects no model and contains
+# no model URL.  Archive the installed-wheel proof and environment/image digest
+# separately before claiming formal fidelity.
+
+certifi==2026.1.4
+charset-normalizer==3.4.4
+filelock==3.20.2
+fsspec==2025.12.0
+hf-xet==1.2.0
+huggingface-hub==0.36.0
+idna==3.11
+jinja2==3.1.2
+markupsafe==2.1.5
+mpmath==1.3.0
+networkx==3.6.1
+numpy==1.26.4
+nvidia-cublas-cu12==12.8.4.1 ; platform_system == "Linux" and platform_machine == "x86_64"
+nvidia-cuda-cupti-cu12==12.8.90 ; platform_system == "Linux" and platform_machine == "x86_64"
+nvidia-cuda-nvrtc-cu12==12.8.93 ; platform_system == "Linux" and platform_machine == "x86_64"
+nvidia-cuda-runtime-cu12==12.8.90 ; platform_system == "Linux" and platform_machine == "x86_64"
+nvidia-cudnn-cu12==9.10.2.21 ; platform_system == "Linux" and platform_machine == "x86_64"
+nvidia-cufft-cu12==11.3.3.83 ; platform_system == "Linux" and platform_machine == "x86_64"
+nvidia-cufile-cu12==1.13.1.3 ; platform_system == "Linux" and platform_machine == "x86_64"
+nvidia-curand-cu12==10.3.9.90 ; platform_system == "Linux" and platform_machine == "x86_64"
+nvidia-cusolver-cu12==11.7.3.90 ; platform_system == "Linux" and platform_machine == "x86_64"
+nvidia-cusparse-cu12==12.5.8.93 ; platform_system == "Linux" and platform_machine == "x86_64"
+nvidia-cusparselt-cu12==0.7.1 ; platform_system == "Linux" and platform_machine == "x86_64"
+nvidia-nccl-cu12==2.27.5 ; platform_system == "Linux" and platform_machine == "x86_64"
+nvidia-nvjitlink-cu12==12.8.93 ; platform_system == "Linux" and platform_machine == "x86_64"
+nvidia-nvshmem-cu12==3.3.20 ; platform_system == "Linux" and platform_machine == "x86_64"
+nvidia-nvtx-cu12==12.8.90 ; platform_system == "Linux" and platform_machine == "x86_64"
+packaging==26.0
+pyyaml==6.0.1
+regex==2025.11.3
+requests==2.32.5
+safetensors==0.7.0
+setuptools==68.1.2
+sympy==1.14.0
+tokenizers==0.22.2
+torch==2.9.1
+tqdm==4.67.1
+transformers==4.57.3
+triton==3.5.1 ; platform_system == "Linux" and platform_machine == "x86_64"
+typing-extensions==4.15.0
+urllib3==2.6.3

@@ -40,6 +40,33 @@
       "checksum_command": "git -C utils/HCP-Coder archive --format=tar b267a7cd5d50ac562a395647457f55ca00f3e1b9 | sha256sum"
     },
     {
+      "name": "ENRE-Python",
+      "repo": "https://github.com/xjtu-enre/ENRE-py.git",
+      "commit": "684ceb2233d96c98949991438183dcf5405fb627",
+      "local_path": "utils/ENRE-py",
+      "revision_status": "official_head_verified_at_snapshot",
+      "checksum": "5af686e8c866577516d970f0db5544bd3644994d377ba47c948d3f759efd4ba0",
+      "source_tree_checksum": "df459e7f1c15bdd89811ee76c2d72154a7b846d3b90e0a0848acdbdcbb2c923f",
+      "source_tree_checksum_algorithm": "archgen.sha256_tree.v1",
+      "revision_command": "test \"$(git -C utils/ENRE-py rev-parse HEAD)\" = \"684ceb2233d96c98949991438183dcf5405fb627\"",
+      "checksum_command": "git -C utils/ENRE-py archive --format=tar 684ceb2233d96c98949991438183dcf5405fb627 | sha256sum"
+    },
+    {
+      "name": "ENRE-Java",
+      "repo": "https://github.com/xjtu-enre/ENRE-java.git",
+      "tag": "2.0.1",
+      "commit": "059b20d41c17b5e447f0b0273394d5cddf94a97f",
+      "local_path": "utils/ENRE-java",
+      "revision_status": "official_release_verified_at_snapshot",
+      "checksum": "d46b98783c42e7e58f4dde9d8d83113e0520b380837d419841b5b5a2251e4d2c",
+      "release_asset": "https://github.com/xjtu-enre/ENRE-java/releases/download/2.0.1/enre_java_2.0.1.jar",
+      "release_asset_path": "utils/ENRE-java/enre_java.jar",
+      "release_asset_checksum": "a2aab980dd58156902eb7d958feeb122a555b0a48490f6bc5a942f168b59b26d",
+      "revision_command": "test \"$(git -C utils/ENRE-java rev-parse HEAD)\" = \"059b20d41c17b5e447f0b0273394d5cddf94a97f\"",
+      "checksum_command": "git -C utils/ENRE-java archive --format=tar 059b20d41c17b5e447f0b0273394d5cddf94a97f | sha256sum",
+      "release_asset_checksum_command": "sha256sum utils/ENRE-java/enre_java.jar"
+    },
+    {
       "name": "CrossCodeEval-evaluator",
       "repo": "https://github.com/amazon-science/cceval.git",
       "commit": "40c68d2b7ca2a8eae95d901ac80e6a540a84a53d",
@@ -73,7 +100,16 @@
     },
     {
       "name": "UniXcoder-local-checkpoint",
+      "model_id": "microsoft/unixcoder-base",
+      "revision": "02583b53b9290e674a43b6b74e89f98a71b2d22a",
       "path": "utils/unixcoder/pytorch_model.bin",
+      "files": [
+        "config.json",
+        "merges.txt",
+        "pytorch_model.bin",
+        "tokenizer_config.json",
+        "vocab.json"
+      ],
       "weight_checksum": "6732b60037b086557e4c731c3748c99b4fec735d9ffe3c4c70061fd142e6b9d9",
       "checkpoint_tree_checksum": "3ac15e4d2a1f67fbf649b3b91f2d256c45b663c79add792b69f7c889cea8c8a8",
       "checksum_algorithm": "archgen.sha256_tree.v1",
@@ -82,7 +118,20 @@
     },
     {
       "name": "ReACC-local-retriever",
+      "model_id": "microsoft/reacc-py-retriever",
+      "revision": "de6f2dd28daea74432154cb14d78859e4bda6198",
       "path": "utils/ReAcc/reacc-py-retriever",
+      "files": [
+        ".gitattributes",
+        "README.md",
+        "added_tokens.json",
+        "config.json",
+        "merges.txt",
+        "pytorch_model.bin",
+        "special_tokens_map.json",
+        "tokenizer_config.json",
+        "vocab.json"
+      ],
       "weight_checksum": "6c72a096067987d4d092b8ac0f3156b4a38974a446e3225d09f01a7a4ad1dbdd",
       "checkpoint_tree_checksum": "94778f2404f27174dcc9bc930ea1b40565cc61721792b68984176f778aa9b476",
       "checksum_algorithm": "archgen.sha256_tree.v1",

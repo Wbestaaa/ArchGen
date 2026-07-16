@@ -112,6 +112,31 @@ def test_infercom_423e8c6_python_usage_expression_golden() -> None:
         "HTTPClient.request()",
     )
     assert "return url" not in records[0].api_evidence
+    assert records[0].body.startswith("def request")
+    assert "@staticmethod" not in records[0].body
+    assert records[0].start_line == 3
+    assert records[0].api_evidence == "class HTTPClient:\n    @staticmethod\n    def request(url: str)"
+
+
+def test_infercom_decorated_top_level_summary_body_matches_function_node() -> None:
+    records = _python_function_records(
+        "client.py",
+        "@cache\ndef request(url: str):\n    return url\n",
+    )
+    assert len(records) == 1
+    assert records[0].body == "def request(url: str):\n    return url"
+    assert records[0].start_line == 2
+    assert records[0].end_line == 3
+    assert records[0].api_evidence == "def request(url: str)"
+
+
+def test_infercom_class_evidence_preserves_upstream_empty_decorator_line() -> None:
+    records = _python_function_records(
+        "client.py",
+        "class Client:\n    def request(self, url):\n        return url\n",
+    )
+    assert len(records) == 1
+    assert records[0].api_evidence == "class Client:\n    \n    def request(self, url)"
 
 
 def test_infercom_423e8c6_java_usage_expression_golden() -> None:

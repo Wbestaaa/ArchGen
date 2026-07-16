@@ -12,9 +12,12 @@ export PYTHONPATH="${ROOT}/src${PYTHONPATH:+:${PYTHONPATH}}"
 cd "${ROOT}"
 
 echo "[1/11] Dependency integrity"
+"${PYTHON_BIN}" scripts/preflight_dependency_lock.py --project-root "${ROOT}"
 "${PYTHON_BIN}" -m pip check
-"${PYTHON_BIN}" scripts/verify_dependency_lock.py --project-root "${ROOT}"
+"${PYTHON_BIN}" scripts/verify_dependency_lock.py --project-root "${ROOT}" \
+  --profile runtime --profile models --profile dev --profile reporting
 "${PYTHON_BIN}" scripts/check_runtime_dependencies.py
+"${PYTHON_BIN}" scripts/check_java_runtime.py --jar "${ROOT}/utils/ENRE-java/enre_java.jar"
 
 echo "[2/11] Compile"
 "${PYTHON_BIN}" -m compileall -q src/archgen scripts tests

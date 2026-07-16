@@ -4,4 +4,4 @@ dataset:
   task_file: data/completion_tasks/java/line_completion.jsonl
   repositories_root: data/repositories
   expected_tasks: 2139
-  source_revision: crosscodeeval-local-snapshot
+  source_revision: crosscodeeval-content-sha256:1b1f85e21436a7b9549462538bf5063c96645d7d55c604c11a153ee2d2d1a499

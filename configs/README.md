@@ -9,11 +9,16 @@
 
 Configuration composition is strict: unknown fields fail validation, and formal fidelity cannot silently fall back to a smoke/adapted profile.
 
+`datasets/*.yaml:source_revision` is the language-specific content revision in
+the tracked `dataset-lock.json`; it is not a manually chosen release label.
+Formal preflight rehashes the task file and every referenced repository and
+fails if either the lock or configured revision differs.
+
 Main experiment dry-run:
 
 ```bash
 PYTHONPATH=src .venv/bin/python -m archgen --project-root . run \
-  --config configs/full/crosscodeeval_python.yaml --dry-run --no-api --max-cost 25
+  --config configs/full/crosscodeeval_python.yaml --dry-run --no-api --max-cost 0
 ```
 
 Ablation estimates:

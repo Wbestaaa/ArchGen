@@ -222,9 +222,11 @@ class EmbeddingConfig(StrictModel):
 
 
 class ReACCRetrieverConfig(StrictModel):
-    model_id: str = "microsoft/ReACC-retriever"
+    model_id: Literal["microsoft/reacc-py-retriever"] = "microsoft/reacc-py-retriever"
     checkpoint: str = "utils/ReAcc/reacc-py-retriever"
-    revision: str = "5d998ff"
+    revision: Literal["de6f2dd28daea74432154cb14d78859e4bda6198"] = (
+        "de6f2dd28daea74432154cb14d78859e4bda6198"
+    )
     weight_sha256: str | None = None
     checkpoint_tree_sha256: str | None = None
 

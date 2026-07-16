@@ -77,16 +77,29 @@ wrapper 与 `vendor/cceval/upstream/` 中未经改写的官方源码进行对照
 
 ## 安装
 
-要求 Python 3.11+（推荐 3.12）、Git，以及运行 Java ENRE 时所需的 JDK 17。GPU 可选；本地嵌入在 CPU 上也可运行，但较慢。
+一键复现目标为 Linux x86-64，需要基础命令 CPython 3.12、Git 和 Java Runtime 17+；ENRE 只执行锁定 JAR，不需要 `javac`。GPU 可选；本地嵌入在 CPU 上也可运行，但较慢。Conda 路径会安装 OpenJDK 17；本机一键脚本会验证已有 Java runtime 能实际加载 ENRE JAR。
 
-使用 venv：
+推荐一键配置（包含锁定依赖、第三方源码、ENRE、模型、tokenizer，并可从旧仓库只迁移 DeepSeek key）：
+
+```bash
+scripts/bootstrap_environment.sh \
+  --import-deepseek-env /home/wjw/postgraduate/gen-arch/Code/OurMethod2/.env
+```
+
+依赖已经精确匹配时，重复执行会跳过 pip。完全断网复核使用 `scripts/bootstrap_environment.sh --verify-only`；它不下载或改写项目/模型缓存。完整说明见 [环境配置文档](docs/environment_setup.md)。该脚本不调用任何付费模型 API。
+
+正式复现使用锁定依赖，而不是让 pip 重新选择最新版：
 
 ```bash
 python3.12 -m venv .venv
-.venv/bin/python -m pip install --upgrade pip
-.venv/bin/python -m pip install -e '.[models,evaluation,dev]' matplotlib
+.venv/bin/python -m pip install 'pip==24.3.1'
+.venv/bin/python -m pip install -r requirements.lock
+.venv/bin/python -m pip install -e . --no-deps
 .venv/bin/python -m pip check
+.venv/bin/python scripts/verify_dependency_lock.py --project-root .
 ```
+
+`pip install -e '.[models,evaluation,dev]'` 适合开发，但它遵循 `pyproject.toml` 的兼容版本范围，不保证与论文复现锁完全相同。
 
 或使用 Conda：
 
@@ -97,10 +110,12 @@ conda activate archgen
 
 本地资源必须与 [third_party.lock.json](third_party.lock.json) 一致。新 run 在根目录的 `models.json` 中记录模型/工具配置及实测校验和，并从 `run_manifest.json` 链接该文件。正式验证同时锁单个关键权重与完整目录树，防止只核对一个文件却遗漏 tokenizer/config 或旁路文件：
 
-- `utils/unixcoder/`：UniXcoder checkpoint；CLS pooling、512 tokens、L2 normalization、float32；固定 revision、`pytorch_model.bin` SHA-256、完整 checkpoint-tree SHA-256，并要求目录只含普通文件/目录。
-- `utils/ReAcc/reacc-py-retriever/`：Java faithful-port 使用的 ReACC 检索 checkpoint；同时锁权重和完整 regular-tree。Python upstream 的 dense model/backend identity 由逐任务外部制品另行锁定。
-- `utils/ENRE-py/`：Python ENRE regular source-tree SHA-256；`utils/ENRE-java/enre_java.jar`：普通 JAR 文件 SHA-256。
+- `utils/unixcoder/`：`microsoft/unixcoder-base@02583b53…`；CLS pooling、512 tokens、L2 normalization、float32；同时锁 `pytorch_model.bin` 与完整 regular-tree。
+- `utils/ReAcc/reacc-py-retriever/`：`microsoft/reacc-py-retriever@de6f2dd2…`；Java faithful-port 使用该 checkpoint，同时锁权重和完整 regular-tree。Python upstream 的 dense model/backend identity 由逐任务外部制品另行锁定。
+- `utils/ENRE-py/`：`xjtu-enre/ENRE-py@684ceb22…` 的 regular source-tree；`utils/ENRE-java/enre_java.jar`：`xjtu-enre/ENRE-java` release `2.0.1` 的普通 JAR 文件。
 - DeepSeek tokenizer：`deepseek-ai/DeepSeek-V4-Pro`，revision `b5968e9190ef611bbf34a7229255be88a0e937c1`；正式 API 运行要求固定 revision 在本地可用，并校验受控 Hugging Face snapshot 的 resolved-tree SHA-256，不能退化为近似预算。该算法只允许 snapshot 内指向同一受控 cache 容器普通文件的 symlink，拒绝逃逸链接、目录链接和特殊文件。
+
+源码 checkout、模型文件白名单和验证命令见 [utils/README.md](utils/README.md)。
 
 只下载固定 tokenizer/config（不下载模型权重、不调用推理 API）：
 
@@ -113,6 +128,8 @@ ReACC、InferCom、HCP-Coder 和 CrossCodeEval evaluator 的 archive checksum �
 源码 commit/checksum 锁定不等于已有正式制品。Python ReACC `upstream` 要求先用 `stage_archgen_scopes.py` 封存 ReACC+ArchGen 的 exact scope，再由 `export_reacc_input_pack.py` 导出安全整数-ID input pack，在隔离 upstream 环境生成受控 dense/sparse JSON，最后由 `convert_reacc_official_results.py` 转成每个 `(task-visible repository revision, task)` 的 v2 `faiss-index-flat-ip-max8` 与 `beir-elasticsearch-bm25` artifact。它们封存 query/scoped-corpus identity、candidate depth、实际返回数量与顺序，不由主 runner 从全量 score 猜 top-k。Python InferCom 还要求 sealed draft replay JSON；`export_infercom_summary_input_pack.py` 与 `convert_infercom_summary_results.py` 将固定 upstream summary 输入、受控 raw JSON、逐任务 function/FSR-query summary 和 conversion manifest 串成完整 SHA 链。正式 `live_verify` 会在 Fine Retrieval 内实际生成 draft，并要求 post-processed 结果与 seal 完全相同。
 
 主 runner 不加载 pickle，也不直接启动 ReACC/InferCom upstream runtime。逐任务制品由 canonical artifact-lock manifest 绑定到 repository/task/revision/path/完整 SHA-256，manifest 自身以及 dense/sparse/summary model/backend identity 也必须锁定。隔离 producer 还必须提供成功 execution receipt：ReACC 逐任务 receipt 与 raw→v2 conversion receipt 由 `build_upstream_receipt_lock.py` 锁成完整覆盖表；InferCom 使用一份全集 producer receipt 与 conversion manifest。runner/report 分别闭合 input→raw→runtime SHA 链并保存独立 external Fine-Offline wall time，不把它伪装成每任务 Fine Retrieval。制品缺失、scope/hash/revision/backend/dependency/receipt 不符会在最终 provider 访问前成组失败。格式、隔离生成、scope/draft staging 和验收命令见 [official_baselines.md](docs/official_baselines.md)。`faithful_port` 和 `adapted` 只能按自身标签单独报告。
+
+InferCom 官方源码只公开作者机器上的私有 `llama3-8b-instruct` 路径，没有公开可核验的 checkpoint revision/checksum。因此仓库内 local-Transformers summary producer 明确标为 `adapted_local_transformers`，正式 `fidelity: upstream` 会拒绝其 backend；`upstream_author_checkpoint` 在取得作者 checkpoint 与独立环境证明之前始终 fail closed。不能通过任选一个 Llama 权重来补齐这一证据链。
 
 `run_upstream_producer.py --no-api` 只保证 ArchGen 包装器不注入或读取 API 凭据；它不是 OS sandbox，也不能证明子进程安装并实际使用了声明的 dependency lock。正式 producer 必须由运行所有者置于独立、禁止网络且仅挂载审核输入/模型/输出的 filesystem/network namespace 或等价容器中，并归档环境镜像、依赖安装证明和隔离日志。外部 receipt 的总 wall time 只属于准备 provenance；在获得 instrumented upstream 的 task/phase timing 前，不得把 artifact replay 延迟或 receipt 总和用于论文效率比较。
 
@@ -140,7 +157,7 @@ chmod 600 .env
 
 `.env` 已被 Git 忽略；任何代码、日志、ledger、hash 或异常输出都不应包含密钥。正式启动脚本会在本地加载该文件，但不会打印其值。
 
-HCP upstream profile 仍使用独立的 `text-embedding-ada-002` 服务，因此还需在进程环境中显式提供 `HCP_EMBEDDING_API_KEY`，并单独确认该服务的可用性、价格和费用上限。不要把它加入本仓库的 `.env`。外部确认后，还要在 `configs/full/crosscodeeval_python.yaml` 的两个 HCP upstream method options 中填入已核对的正数 `cost_per_million_tokens`；正式脚本会在任何 API 请求前检查它。当前 profile 显式锁定 60 秒 timeout、最多 4 次 retry、1–20 秒退避区间；SDK 内建 retry 被关闭，runner 记录实际 network/cache/retry 诊断，provider 已成功响应后的持久化/记账异常不会盲目重发。为满足统一泄漏协议，该 profile 对上游 query window 施加必需的安全修正：只使用最后 10 行可见 prefix，绝不使用 suffix/query-after-cursor，并在 metadata 中记录 `safe_query_deviation`。HCP 账单 token 由 `tiktoken` 的 `text-embedding-ada-002` encoding 独立计数，不使用 DeepSeek tokenizer 估算；encoding 不可用时正式验证在网络请求前 fail closed。没有这些条件时，只能运行使用确定性本地 surrogate 的 adapted no-API smoke；两种 fidelity 不得混用。
+HCP upstream profile 仍使用独立的 `text-embedding-ada-002` 服务，因此还需在进程环境中显式提供 `HCP_EMBEDDING_API_KEY`，并单独确认该服务的可用性、价格和费用上限。不要把它加入本仓库的 `.env`。两个 HCP row 当前记录 2026-07-16 官方价格快照 `$0.10 / 1M input tokens`；正式运行前仍须重新核对，正式脚本会在任何 API 请求前检查正数价格。当前 profile 显式锁定 60 秒 timeout、最多 4 次 retry、1–20 秒退避区间；SDK 内建 retry 被关闭，runner 记录实际 network/cache/retry 诊断，provider 已成功响应后的持久化/记账异常不会盲目重发。为满足统一泄漏协议，该 profile 对上游 query window 施加必需的安全修正：只使用最后 10 行可见 prefix，绝不使用 suffix/query-after-cursor，并在 metadata 中记录 `safe_query_deviation`。HCP 账单 token 由 `tiktoken` 的 `text-embedding-ada-002` encoding 独立计数，不使用 DeepSeek tokenizer 估算；encoding 不可用时正式验证在网络请求前 fail closed。没有这些条件时，只能运行使用确定性本地 surrogate 的 adapted no-API smoke；两种 fidelity 不得混用。
 
 仓库审计曾发现源文件硬编码凭据和嵌套 Git remote 的 credential-bearing URL。工作区清理不能撤销已暴露凭据；相关 DeepSeek/历史 provider/Git 凭据必须在各自服务端轮换。这里不会自动重写 Git 历史。
 
@@ -164,7 +181,7 @@ PYTHONPATH=src .venv/bin/python -m archgen --project-root . run \
 ```bash
 PYTHONPATH=src .venv/bin/python -m archgen --project-root . run \
   --config configs/full/crosscodeeval_python.yaml \
-  --dry-run --no-api --max-cost 25
+  --dry-run --no-api --max-cost 0
 ```
 
 `--validate-only --no-api` 与 `--dry-run --no-api` 是结构/容量审计：它们有意不要求付费服务凭据或逐任务 upstream 制品，因此通过不代表 formal readiness。真实 provider 的 validation 会在网络前额外要求完整任务/仓库、非占位 dataset revision、clean Git、精确 tokenizer/weight/tree locks、第三方/逐任务制品/lock-manifest/draft/scope SHA、model/backend identity、ArchGen scope 与 InferCom draft 的 `live_verify`、凭据和正费用上限。
@@ -203,7 +220,7 @@ smoke 始终传入 `--no-api`，不会运行 2,665/2,139 全集，也不会产�
 
 本仓库未附带正式 ReACC/InferCom 制品。完整数据和隔离 upstream 环境就绪后，先按 [official_baselines.md](docs/official_baselines.md) 生成/审核 strict JSON。ReACC+ArchGen 必须先独立 staging exact scope；该步骤会重建安全共享架构并真实生成 intent，只有正 `--max-cost` 与 `CONFIRM_ARCHGEN_SCOPE_STAGE=YES` 同时存在才允许请求。之后才能导出 ReACC input pack、在固定 upstream 环境产生受控 JSON，并转换为 v2 artifact。正式 run 配置必须使用同一 scope artifact 的 SHA 与 `mode: live_verify`，再次真实计算并逐字段比对，因此 staging 成本与正式在线/离线成本独立。若进程在 scope artifact 已发布、`stage_complete.json` 尚未写入时崩溃，`--resume` 只接受重建后字节完全相同的既有 artifact 并补写完成标记；不同内容、symlink 或非 resume 覆盖一律拒绝。
 
-InferCom 必须先单独 staging draft，再据 seal 导出 summary input pack、由固定 summary 环境生成受控 raw JSON，并转换成逐任务 summary；draft staging 只有正 `--max-cost` 与 `CONFIRM_INFERCOM_DRAFT_STAGE=YES` 同时存在才允许请求。上述真实 staging 和 upstream 命令在当前阶段都不要执行；`--no-api` 产物只能用于 fixture/诊断，不能证明 upstream formal fidelity。
+InferCom 必须先单独 staging draft，再据 seal 导出 summary input pack、由固定 summary 环境生成受控 raw JSON，并转换成逐任务 summary；draft staging 只有正 `--max-cost` 与 `CONFIRM_INFERCOM_DRAFT_STAGE=YES` 同时存在才允许请求。当前仓库提供的 summary producer 只能产生 adapted 制品，不能满足 full config 的 upstream 行；在作者 checkpoint 身份未补齐前，不应先付费 staging InferCom draft。`--no-api`/adapted 产物只能用于 fixture、诊断或单独标注的实验。
 
 所有逐任务制品就绪后，以下命令只做本地校验和不可覆盖的 lock publication，不调用模型 API：
 
@@ -221,7 +238,7 @@ PYTHONPATH=src .venv/bin/python scripts/build_baseline_artifact_lock.py \
 本阶段不要执行以下命令。数据、凭据和 dry-run 全部确认后，正式一键入口还要求两个显式环境门禁：
 
 ```bash
-export MAX_COST_USD=25                 # 单个 language run 的硬上限
+export MAX_COST_USD='<approved-per-language-usd>'  # 先按最新 dry-run 人工审批
 export CONFIRM_FULL_EXPERIMENT=YES
 export HCP_EMBEDDING_API_KEY=...       # 仅 Python upstream HCP；在外部确认
 scripts/run_full_experiments.sh python
@@ -230,7 +247,7 @@ scripts/run_full_experiments.sh python
 Java faithful-port run 不需要 HCP upstream embedding 凭据：
 
 ```bash
-export MAX_COST_USD=25
+export MAX_COST_USD='<approved-java-usd>'
 export CONFIRM_FULL_EXPERIMENT=YES
 scripts/run_full_experiments.sh java
 ```
@@ -243,7 +260,7 @@ scripts/run_full_experiments.sh java
 PYTHONPATH=src .venv/bin/python scripts/exec_with_deepseek_env.py \
   --env-file .env -- .venv/bin/python -m archgen --project-root . run \
   --config configs/full/crosscodeeval_java.yaml \
-  --resume --run-id '<run-id>' --max-cost 25
+  --resume --run-id '<run-id>' --max-cost '<same-original-approved-usd>'
 ```
 
 resume 仍需原始正费用上限和同一份 resolved config；已完成且写出 `run_manifest.json` 的 run 不可再次覆盖。任务状态逐条 append+fsync，并绑定 task/view/config execution fingerprint；恢复时会重算指标并重做泄漏审计。每个方法只有在六个 leaf artifact/ledger 都已封存、且最后写入的 `method_manifest.json` 绑定其精确 SHA-256 后才算完成。中断在发布窗口内时，只允许补齐字节完全相同的文件/sidecar/commit；任何漂移都 fail closed。历史失败尝试保留在 raw timing 中，但正式 summary 只计成功尝试或最终失败尝试。
@@ -284,14 +301,15 @@ CLI 也可显式选择 `--profile formal-ablation`（单个 `+ArchGen`/run，Pyt
 
 ## 当前数据状态与结束条件
 
-CrossCodeEval 配置声明 Python 2,665、Java 2,139 个任务；本代码仓库不附带任务文件或目标仓库。数据缺失不阻塞 unit、fixture integration、regression 或 leakage 测试，但 dataset smoke 和真实 provider validation 会明确失败并阻止论文复现。no-API 验证/dry-run 会列出数量和样例；“数据已补齐”和“凭据已轮换”仍只能由运行所有者人工确认。不要修改 expected count 来隐藏缺口，也不要把缺仓库任务过滤后报告为完整实验。
+当前本地工作区已安装并验证完整 CrossCodeEval 快照：Python 2,665 个任务/471 个仓库，Java 2,139 个任务/239 个仓库。根目录 `dataset-lock.json` 对任务 JSONL 和每个被引用仓库的规范内容树逐字节锁定；正式 preflight 会重新哈希，任务、仓库或配置 revision 任一漂移都会在 provider 请求前失败。可用 `.venv/bin/python scripts/lock_dataset_snapshot.py --verify` 独立复核。数据正文仍由 `.gitignore` 排除，因此新 clone 必须另行安装与该 lock 完全一致的快照，不能通过修改 expected count 或过滤任务伪装完整实验。
 
 正式全量实验前仍需确认：
 
-- 数据仓库已补齐且 manifest/checksum 已复核；
-- 第三方 checkout、commit 与 archive SHA-256 已按 `third_party.lock.json` 复核；
+- 当前数据快照仍与 `dataset-lock.json` 完全一致；
+- 第三方 checkout、commit 与 archive SHA-256 仍与 `third_party.lock.json` 完全一致；
 - 审计发现的所有泄漏凭据已在服务端轮换；
 - 已批准并配置 Python HCP upstream embedding profile、实际价格和 credential；adapted no-API 结果仅作单独标注的 smoke/消融；
+- 已从 InferCom 作者处取得原摘要 checkpoint 的可核验 revision/checksum 与运行环境证明；当前 adapted local-Transformers backend 不得用于 upstream 表格；
 - Python ArchGen scope replay、ReACC input/raw/v2 exact-return JSON、InferCom sealed draft/input/raw/exact summary JSON 已在真正固定的 upstream/staging 环境生成和独立审核；
 - scope/draft、逐任务 baseline lock manifests、conversion manifests、model/backend identities 及所有完整 artifact SHA-256 已由运行所有者填入正式配置；仓库不会替用户猜测或自动填这些值；
 - ArchGen scope staging 与 InferCom draft staging 费用已分别批准；正式配置保持 scope/draft `live_verify`，不以 replay latency 代替 Coarse/Fine Retrieval 时间；

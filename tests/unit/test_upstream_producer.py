@@ -18,6 +18,7 @@ from archgen.baseline_artifacts import (
     REACC_SOURCE_REVISION,
 )
 from archgen.infercom_summary_pipeline import canonical_json_bytes
+from archgen.infercom_summary_producer import build_producer_identity
 from archgen.upstream_producer import validate_upstream_producer_receipt
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -230,6 +231,83 @@ def _infercom_case(root: Path, *, extra_dummy_args: tuple[str, ...] = ()) -> tup
     return command, receipt, raw_output
 
 
+def _infercom_adapter_case(root: Path) -> tuple[list[str], Path, Path]:
+    helpers = _fixture_module(
+        f"_archgen_infercom_adapter_fixture_{root.name}",
+        ROOT / "tests" / "unit" / "test_infercom_summary_pipeline.py",
+    )
+    pack = helpers._pack(root / "visible-repository")  # noqa: SLF001
+    pack_path = root / "infercom-adapter-input.json"
+    pack_path.write_bytes(canonical_json_bytes(pack))
+    pack_sha = _sha_file(pack_path)
+    lock_path, lock_sha = _dependency_lock(root)
+    identity = build_producer_identity(profile="fixture", dependency_lock=lock_path)
+    identity_path = root / "infercom-adapter-identity.json"
+    identity_path.write_bytes(canonical_json_bytes(identity))
+    identity_sha = _sha_file(identity_path)
+    model = identity["model"]
+    backend = identity["backend"]
+    raw_output = root / "published" / "adapter-raw.json"
+    receipt = root / "receipts" / "infercom-adapter.json"
+    command = [
+        sys.executable,
+        str(CLI),
+        "--family",
+        "infercom",
+        "--checkout",
+        str(ROOT / "utils" / "InferCom-official"),
+        "--checkout-revision",
+        INFERCOM_SOURCE_REVISION,
+        "--checkout-archive-sha256",
+        INFERCOM_ARCHIVE_SHA256,
+        "--input-pack",
+        str(pack_path),
+        "--input-pack-sha256",
+        pack_sha,
+        "--dependency-id",
+        "fixture-infercom-adapter-lock",
+        "--dependency-lock",
+        str(lock_path),
+        "--dependency-lock-sha256",
+        lock_sha,
+        "--model-id",
+        model["model_id"],
+        "--model-revision",
+        model["model_revision"],
+        "--model-checksum-sha256",
+        model["model_checksum_sha256"],
+        "--raw-output",
+        str(raw_output),
+        "--backend-id",
+        backend["backend_id"],
+        "--backend-version",
+        backend["backend_version"],
+        "--backend-config-sha256",
+        backend["backend_config_sha256"],
+        "--receipt",
+        str(receipt),
+        "--no-api",
+        "--",
+        sys.executable,
+        str(ROOT / "src" / "archgen" / "infercom_summary_producer.py"),
+        "produce",
+        "--input",
+        "{input_pack}",
+        "--identity",
+        str(identity_path),
+        "--identity-sha256",
+        identity_sha,
+        "--dependency-lock",
+        str(lock_path),
+        "--official-checkout",
+        "{checkout}",
+        "--raw-output",
+        "{raw_output}",
+        "--no-api",
+    ]
+    return command, receipt, raw_output
+
+
 def test_reacc_family_runs_strict_pair_and_commits_auditable_receipt(tmp_path: Path) -> None:
     command, receipt_path, dense_output, sparse_output = _reacc_case(tmp_path)
     completed = _run(command)
@@ -289,6 +367,24 @@ def test_infercom_family_runs_semantic_raw_loader_and_records_identity(tmp_path:
     ]
     assert receipt["identity"]["model"]["model_id"] == "meta-llama/Meta-Llama-3-8B-Instruct"
     assert receipt["identity"]["backends"][0]["role"] == "summary"
+
+
+def test_infercom_strict_adapter_runs_through_isolated_bridge(tmp_path: Path) -> None:
+    command, receipt_path, raw_output = _infercom_adapter_case(tmp_path)
+    completed = _run(command)
+    assert completed.returncode == 0, completed.stderr
+    receipt = json.loads(receipt_path.read_text(encoding="utf-8"))
+    validate_upstream_producer_receipt(receipt)
+    assert receipt["status"] == "success"
+    assert receipt["producer_kind"] == "infercom"
+    assert receipt["environment"]["dotenv_loaded"] is False
+    assert receipt["environment"]["allowed_keys"] == []
+    assert receipt["outputs"][0]["sha256"] == _sha_file(raw_output)
+    raw = json.loads(raw_output.read_text(encoding="utf-8"))
+    assert raw["model"] == receipt["identity"]["model"]
+    expected_backend = dict(receipt["identity"]["backends"][0])
+    expected_backend.pop("role")
+    assert raw["backend"] == expected_backend
 
 
 @pytest.mark.parametrize("failure_mode", ("--invalid-json", "--symlink-output"))

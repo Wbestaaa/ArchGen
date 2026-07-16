@@ -15,6 +15,7 @@ from archgen.config import (
     InferComProducerReceiptConfig,
     MethodSpec,
     ReACCProducerReceiptsConfig,
+    ReACCRetrieverConfig,
     RecoveryConfig,
     StaticAnalysisConfig,
     load_config,
@@ -58,6 +59,16 @@ def test_locked_chunk_and_budget_boundaries() -> None:
         CoarseRetrievalConfig(budget=6)
     with pytest.raises(ValidationError, match="batch_size"):
         EmbeddingConfig(batch_size=0)
+
+
+def test_reacc_checkpoint_identity_is_the_hugging_face_model_revision() -> None:
+    checkpoint = ReACCRetrieverConfig()
+    assert checkpoint.model_id == "microsoft/reacc-py-retriever"
+    assert checkpoint.revision == "de6f2dd28daea74432154cb14d78859e4bda6198"
+    with pytest.raises(ValidationError):
+        ReACCRetrieverConfig(model_id="microsoft/ReACC-retriever")
+    with pytest.raises(ValidationError):
+        ReACCRetrieverConfig(revision="5d998ff")
 
 
 def _dataset(language: str = "python") -> DatasetConfig:
