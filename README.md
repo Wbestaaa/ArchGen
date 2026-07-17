@@ -131,7 +131,10 @@ Install these resources before running the scientific workflows:
 1. **CrossCodeEval tasks and repositories.** Place the Python and Java task JSONL
    files and repository snapshots under the paths declared by
    `configs/datasets/*.yaml`. Follow [`data/README.md`](data/README.md), then verify
-   the installed bytes against `dataset-lock.json`.
+   the installed bytes against `dataset-lock.json`. The
+   [official CrossCodeEval repository](https://github.com/amazon-science/cceval)
+   asks researchers who need the raw data to contact its maintainers; obtain it
+   through that authorized channel rather than redistributing a local snapshot.
 2. **Static-analysis tools.** The bootstrap installs or verifies the locked
    ENRE-Python source tree and ENRE-Java release JAR under `utils/`.
 3. **Baseline sources.** ReACC, InferCom, and HCP-Coder checkouts are pinned by

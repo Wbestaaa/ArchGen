@@ -91,8 +91,11 @@ repository for a task; masking is an execution-time responsibility.
 
 ## Installation checklist
 
-1. Download the authorized CrossCodeEval task release and raw repository
-   snapshots outside this repository.
+1. Obtain the authorized CrossCodeEval task release and raw repository snapshots
+   outside this repository. The
+   [official CrossCodeEval repository](https://github.com/amazon-science/cceval)
+   asks researchers who need raw data to contact its maintainers; do not treat a
+   collaborator's local snapshot as a public redistribution source.
 2. Create `data/completion_tasks/python/`,
    `data/completion_tasks/java/`, and `data/repositories/` as ordinary
    directories, not symlinks.
