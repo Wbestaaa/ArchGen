@@ -55,9 +55,9 @@ reviewed a local model:
 No command in this directory downloads or chooses a model. The fixture profile
 uses a fixed hash summarizer and accepts only `mode=fixture` input packs.
 
-The pinned upstream code names only the authors' private
-`/data1/dengle/llama3-8b-instruct` path and publishes no checkpoint revision or
-checksum. Therefore `upstream_author_checkpoint` intentionally fails closed.
+The pinned upstream code names only an author-local checkpoint path and
+publishes no checkpoint revision or checksum. Therefore
+`upstream_author_checkpoint` intentionally fails closed.
 True upstream summary fidelity requires the authors' checkpoint plus independently
 verifiable revision/checksum and environment proof; an arbitrary local model or
 this adapted backend must never be relabelled as upstream.

@@ -1,47 +1,108 @@
-# Official baseline artifact protocol
+# Official Baseline Artifact Protocol
 
-ArchGen 的正式 Python `upstream` profile 不在主实验进程中启动 ReACC 或 InferCom 的原始运行时，也不读取它们产生的 pickle。pickle 是可执行 Python 格式，不属于可信实验输入。上游程序只能在隔离、受控的准备环境中运行；主实验只消费经过严格校验、完整 SHA-256 封存的 UTF-8 JSON。
+This document defines the replication protocol for the official ReACC and
+InferCom baseline artifacts used by ArchGen. It distinguishes algorithmic
+fidelity from input safety, specifies every trusted exchange format, and
+describes the evidence required before a run may be labeled `upstream`.
 
-仓库中的 `artifacts/baselines/*.schema.json` 只是交换格式，不包含生成数据或论文结果：
+The formal Python `upstream` profiles do not start the original ReACC or
+InferCom runtimes inside the main experiment process. They also never load
+pickle files produced by those runtimes. Pickle is an executable Python format
+and is not accepted as a trusted experiment input. Upstream software may run
+only in an isolated, controlled preparation environment. The main experiment
+consumes only strictly validated UTF-8 JSON sealed with full-file SHA-256
+digests.
 
-- `reacc_input_pack.schema.json`：每个 task 的当前目标文件预先排除、整数 chunk ID 可逆、query/scope/corpus 完整绑定的官方 ReACC 输入包；
-- `reacc_candidate_scope_replay.schema.json`：完整数据集上预先封存、正式运行再 `live_verify` 的 exact ArchGen `CandidateScope` 集合；
-- `reacc_official_dense_result.schema.json` 与 `reacc_official_sparse_result.schema.json`：隔离 upstream 环境唯一允许交回主仓库的受控整数-ID JSON；
-- `reacc_sparse.schema.json`：`archgen.reacc.sparse-scores/v2`，封存 BEIR/Elasticsearch 的精确 sparse 返回集合与顺序；
-- `reacc_dense_max8.schema.json`：`archgen.reacc.dense-scores-8-vector/v2`，封存八向量 dense 分数和 FAISS 可观察到的精确命中顺序；
-- `infercom_summaries.schema.json`：`archgen.infercom.summaries/v1`，封存函数摘要和 FSR 查询摘要；
-- `infercom_summary_input_pack.schema.json`：从 task-visible repository 导出的、当前 task 目标文件在解析前已排除的函数体与 sealed-draft FSR query；
-- `infercom_summary_raw_results.schema.json`：隔离 summary backend 唯一允许返回的受控 JSON（不允许 pickle）；
-- `infercom_summary_conversion_manifest.schema.json`：把 input/raw 全文件 SHA、模型/后端身份与逐任务 v1 artifact SHA 串成转换链；
-- `infercom_drafts.schema.json`：`archgen.infercom.draft-replay/v1`，封存用于构造 FSR 查询的任务级 draft 及其请求、模型和计时 provenance；
-- `baseline_artifact_lock.schema.json`：`archgen.baseline-artifact-lock/v1`，把逐任务制品绑定到路径、仓库 revision 和完整文件 SHA-256。
+## Artifact schemas and trust boundary
 
-本仓库有 loader、运行时适配器、staging 工具和 lock builder，但没有声称这些正式制品已经生成。
+The files under `artifacts/baselines/*.schema.json` define interchange formats.
+They do not contain generated artifacts, predictions, or paper results.
+
+- `reacc_input_pack.schema.json` defines the official ReACC input pack. The
+  current target file is excluded before indexing, integer chunk identifiers
+  are reversible, and each query is bound to its scope and corpus.
+- `reacc_candidate_scope_replay.schema.json` defines the exact ArchGen
+  `CandidateScope` collection sealed over the complete dataset and checked
+  again with `live_verify` during the formal run.
+- `reacc_official_dense_result.schema.json` and
+  `reacc_official_sparse_result.schema.json` define the controlled integer-ID
+  JSON that an isolated upstream environment may return to the main repository.
+- `reacc_sparse.schema.json` defines `archgen.reacc.sparse-scores/v2`, including
+  the exact sparse result set and order returned by BEIR/Elasticsearch.
+- `reacc_dense_max8.schema.json` defines
+  `archgen.reacc.dense-scores-8-vector/v2`, including all eight-vector dense
+  scores and the exact hit order observable from FAISS.
+- `infercom_summaries.schema.json` defines
+  `archgen.infercom.summaries/v1`, which seals function summaries and FSR query
+  summaries.
+- `infercom_summary_input_pack.schema.json` defines function bodies exported
+  from a task-visible repository and sealed-draft FSR queries. The current
+  task's target file is excluded before parsing.
+- `infercom_summary_raw_results.schema.json` defines the only controlled JSON
+  that the isolated summary backend may return. Pickle is not allowed.
+- `infercom_summary_conversion_manifest.schema.json` links the full-file input
+  and raw-result digests, model and backend identity, and every task-level v1
+  artifact digest into one conversion chain.
+- `infercom_drafts.schema.json` defines
+  `archgen.infercom.draft-replay/v1`, which seals task-level drafts used to form
+  FSR queries together with request, model, and timing provenance.
+- `baseline_artifact_lock.schema.json` defines
+  `archgen.baseline-artifact-lock/v1`, which binds every task artifact to its
+  path, task-visible repository revision, and full-file SHA-256.
+
+The repository includes loaders, runtime adapters, staging tools, conversion
+tools, and lock builders. It does **not** claim that the formal artifacts
+described here have already been generated or reviewed.
 
 ## Identity and task boundary
 
-每个制品按 `(repository, task_id, task-visible repository revision)` 隔离。仓库 revision 使用任务安全视图：当前目标文件只贡献不透明路径标记；其他文件按任务可见内容参与 revision。制品不得包含当前目标 suffix、目标文件 shard、`right_context`、ground truth、`EvaluationLabel` 或其派生内容。
+Every artifact is isolated by the tuple:
 
-锁定的上游源码 revision 为：
+```text
+(repository, task_id, task-visible repository revision)
+```
 
-- ReACC：`5d998ffdf5599cbd1ed36bf56adeadb573eb8c78`；
-- InferCom：`423e8c63ce16ca7122f27bc8a03659b4ccfa268d`。
+The repository revision is computed from the task-safe view. The current target
+file contributes only an opaque path marker. Other files contribute their
+task-visible content. An artifact must not contain the target suffix, a target
+file shard, `right_context`, ground truth, an `EvaluationLabel`, or anything
+derived from those values.
 
-正式配置还必须在 out-of-band 锁中填写：
+The pinned upstream source revisions are:
 
-- ReACC dense backend version、retriever model revision、完整权重 checksum；
-- ReACC sparse backend version、完整 backend configuration checksum；
-- InferCom summary model ID、revision、完整权重 checksum；
-- InferCom draft artifact 的完整 SHA-256、provider ID、模型和解码参数；
-- 每个 artifact-lock manifest 自身的完整 SHA-256。
+- ReACC: `5d998ffdf5599cbd1ed36bf56adeadb573eb8c78`
+- InferCom: `423e8c63ce16ca7122f27bc8a03659b4ccfa268d`
 
-模型名或源码 commit 单独都不足以建立正式 fidelity。
+A formal configuration must also provide independently reviewed, out-of-band
+locks for:
+
+- the ReACC dense backend version, retriever model revision, and complete model
+  weight checksum;
+- the ReACC sparse backend version and complete backend-configuration checksum;
+- the InferCom summary model ID, revision, and complete weight checksum;
+- the full SHA-256, provider ID, model identity, and decoding parameters of the
+  InferCom draft artifact; and
+- the full SHA-256 of each artifact-lock manifest.
+
+A model name alone, or a source commit alone, is insufficient evidence for
+formal fidelity.
 
 ## ArchGen scope staging and live verification
 
-Python upstream ReACC+ArchGen 的候选语料由在线 `CandidateScope` 决定，因此不能先随意生成 ReACC index、再让正式运行产生另一个 scope。固定协议分成两个有真实成本边界的阶段。
+The Python upstream ReACC+ArchGen corpus is determined by the online
+`CandidateScope`. An operator must not build an arbitrary ReACC index first and
+then allow the formal run to derive a different scope. The protocol therefore
+has two stages with separate, real cost boundaries.
 
-阶段一是独立准备。仅在完整 2,665-task 数据/仓库、凭据轮换、clean committed worktree、精确 tokenizer/UniXcoder/ENRE locks 和费用批准全部就绪后，执行：
+### Stage 1: seal the exact candidate scopes
+
+Run scope staging only after all of the following are ready:
+
+- the complete 2,665-task Python dataset and repositories;
+- rotated and approved credentials;
+- a clean, committed worktree;
+- exact tokenizer, UniXcoder, ENRE, and dependency locks; and
+- an explicitly approved staging cost limit.
 
 ```bash
 CONFIRM_ARCHGEN_SCOPE_STAGE=YES \
@@ -51,9 +112,25 @@ PYTHONPATH=src .venv/bin/python scripts/stage_archgen_scopes.py \
   --max-cost '<approved-scope-stage-usd>'
 ```
 
-该命令冷构建安全共享架构，真实生成每个任务的 intent，计算 exact module/file scope，并在独立 staging run 中封存 request ledger、offline/task timing 和完整 output SHA。它要求完整配置 task count 与每个 repository/target 都存在。正常执行不覆盖输出；若恰好在 replay 发布后、`stage_complete.json` 前崩溃，使用同一 run ID 的 `--resume` 只接受重建后字节完全相同的既有 replay 并补写完成标记，任何不同内容、symlink 或非 resume 碰撞都拒绝。`--no-api` 只用于确定性 fixture/诊断，不能建立正式 upstream scope evidence。
+This command cold-builds the shared safe architecture, performs the real intent
+generation for every task, computes the exact module and file scopes, and seals
+the request ledger, offline and task timing records, and full output digest in a
+dedicated staging run. It requires the configured full task count and every
+referenced repository and target path.
 
-阶段二是正式运行前绑定。审核 artifact 后，由运行所有者把真实路径与完整 SHA 写入 formal config；默认 full config 故意不预填：
+Normal execution never overwrites output. If execution fails after publishing
+the replay but before writing `stage_complete.json`, `--resume` with the same
+run ID accepts the existing replay only when a reconstruction is byte-for-byte
+identical, and then writes the missing completion marker. Different content,
+symlinks, and non-resume collisions are rejected. `--no-api` is reserved for
+deterministic fixtures and diagnostics; it cannot establish formal upstream
+scope evidence.
+
+### Stage 2: bind and verify the scope during the formal run
+
+After reviewing the artifact, the run owner records its real path and complete
+SHA-256 in the formal configuration. The default full configuration
+intentionally leaves these fields unpopulated:
 
 ```yaml
 archgen_scope_replay:
@@ -63,35 +140,89 @@ archgen_scope_replay:
   provider_id: deepseek-official
 ```
 
-随后才能导出 ReACC input packs 和生成 upstream artifact。正式 runner 仍执行真实 intent → embedding → module ranking，并在进入细检索/最终生成前逐字段比较 task/view/repository revision、mode、current module、intent、external budget 和 allowed files。任何差异都失败；`sealed_replay` 只能诊断，不能进入 formal report。
+Only then may the ReACC input packs and upstream artifacts be generated. The
+formal runner still performs the real intent call, intent embedding, and module
+ranking. Before fine retrieval or final generation, it compares every bound
+field: task identity, view hash, repository revision, ArchGen mode, current
+module, intent, external budget, and allowed files. Any mismatch fails closed.
+`sealed_replay` is diagnostic-only and is rejected by formal reports.
 
-`scope_protocol_fingerprint` 包含所有会改变 scope 的 dataset、LLM decoding、tokenizer、UniXcoder、ENRE、recovery、coarse、mode 与 tool-version 控制，但刻意排除 runtime 费用控制、scope artifact 自身以及后续 baseline artifact 路径/SHA，避免“生成 ReACC artifact 后 config hash 改变、反过来使 scope 失效”的循环。producer 的完整 config fingerprint 仍单独保存。scope staging 的 file/module summary 与 task-intent 调用是一次性准备成本；正式 run 的共享架构和 live scope 仍按自身路径重新计时/计费。dry-run 分别给出 preparation subtotal、experiment subtotal 与 end-to-end planning total，不得把 preparation latency 塞入 Coarse Retrieval。
+The `scope_protocol_fingerprint` covers every control that can change the scope:
+dataset identity, LLM decoding, tokenizer, UniXcoder, ENRE, architecture
+recovery, coarse retrieval, ArchGen mode, and tool version. It intentionally
+excludes runtime cost controls, the scope artifact itself, and later baseline
+artifact paths and digests. These exclusions prevent a dependency cycle in
+which adding a generated ReACC artifact changes the configuration hash and
+invalidates the scope used to generate it. The producer's full configuration
+fingerprint is stored separately.
+
+File summaries, module summaries, and task-intent calls performed during scope
+staging are one-time preparation costs. The formal run rebuilds and independently
+times and prices its shared architecture and live scope path. Dry-run output
+separates the preparation subtotal, experiment subtotal, and end-to-end planning
+total. Preparation latency must not be reported as Coarse Retrieval latency.
 
 ## ReACC v2 exact-return protocol
 
-语料先按稳定 `(path, chunk index)` 顺序切成官方 300-whitespace-token block。每个 chunk 只记录路径、索引和规范化内容 SHA-256。每个查询行以精确 query UTF-8 SHA-256 与 scoped corpus SHA-256 联合索引，并显式列出 `corpus_ordinals`；因此 baseline 与 `+ArchGen` 的不同候选 scope 可以共存于同一任务制品，但不能误用彼此的结果。
+The corpus is split into the official 300-whitespace-token blocks in stable
+`(path, chunk index)` order. Each chunk records only its path, index, and
+normalized-content SHA-256. Each query row is jointly indexed by the exact UTF-8
+query SHA-256 and scoped-corpus SHA-256, and explicitly lists
+`corpus_ordinals`. Baseline and `+ArchGen` scopes can therefore coexist in the
+same task artifact without allowing one scope's results to be used for another.
 
-Sparse v2 固定 `candidate_depth=1000`，记录实际返回数量、连续 rank、精确返回 chunk 顺序/分数，以及未返回候选使用的上游 missing-score floor。Dense v2 固定八个候选向量和 `vector_candidate_depth=100`，保存每个 chunk 的八个内积，并保存官方 FAISS `D/I` 暴露的有序 vector hits。官方输出不暴露 chunk 内 vector ordinal，因此 schema 不臆造该字段；运行时按命中顺序进行官方 document-ID 去重。
+Sparse v2 fixes `candidate_depth=1000`. It records the actual return count,
+contiguous ranks, exact returned chunk order and scores, and the upstream
+missing-score floor used for scoped candidates that were not returned.
 
-两路候选集合和顺序先按封存结果重放，再使用固定公式组合：
+Dense v2 fixes eight candidate vectors and `vector_candidate_depth=100`. It
+stores all eight inner products for every chunk and preserves the ordered FAISS
+`D/I` vector hits. The official output does not expose a vector ordinal within
+each chunk, so the schema does not invent one. Runtime replay performs the
+official document-ID deduplication in observed hit order.
 
-    score = 100 * dense + 1.1 * BM25
+The sealed dense and sparse candidate sets and orders are replayed before the
+fixed combination formula is applied:
 
-同分顺序只能来自已经封存的明确返回顺序和稳定路径/索引规则。query、scope、corpus digest、candidate depth、实际返回数量或 chunk 身份任一不匹配都会 fail closed；runner 不以本地排序猜测上游返回集。
+```text
+score = 100 * dense + 1.1 * BM25
+```
+
+Tie order may come only from an explicitly sealed return order and the stable
+path/index rule. A mismatch in the query, scope, corpus digest, candidate depth,
+actual return count, or chunk identity fails closed. The runner never guesses
+an upstream return set by locally re-sorting scores.
 
 ## InferCom draft and summary protocol
 
-InferCom 的 FSR 查询依赖 draft，因此 summary database 不能在未知 draft 的情况下预先生成。正式准备顺序固定为：
+InferCom's FSR query depends on a draft, so its summary database cannot be
+prepared before the exact draft is known. Formal preparation follows this fixed
+sequence:
 
-1. 使用 `scripts/stage_infercom_drafts.py` 对安全 draft prompt 发起单独、显式授权且有硬费用上限的 staging；
-2. 将 post-processed draft 连同 task/view/prompt hash、provider/model/参数、请求 fingerprint、response hash、原始 wall/network/retry 计时和 append-only ledger 定位封存为不可覆盖的 draft replay JSON；
-3. 用该 sealed draft 构造精确 FSR query，在隔离的固定 InferCom 环境中生成函数摘要与 query 摘要；
-4. 验证 summary artifact 对每个函数 body hash 和每个 `(task_id, FSR-query hash)` 都有唯一精确匹配；
-5. 正式运行使用 `draft_mode: live_verify`：draft 调用仍在 Fine Retrieval 内真实计时，post-processing 后必须逐字节等于 sealed draft，否则该任务失败。这样既能提前锁定 FSR summary 输入，也不会用 replay latency 冒充正式在线时间。
+1. `scripts/stage_infercom_drafts.py` issues separately authorized, hard-capped
+   requests using the safe draft prompt.
+2. The post-processed draft is sealed in a write-once replay JSON with its task
+   and view identity, prompt hash, provider, model, decoding parameters, request
+   fingerprint, response hash, raw wall/network/retry timing, and append-only
+   ledger location.
+3. The sealed draft is used to construct the exact FSR query. Function summaries
+   and query summaries are then produced in an isolated, pinned InferCom
+   environment.
+4. Every summary artifact is checked for one exact match per function body hash
+   and per `(task_id, FSR-query hash)`.
+5. The formal run uses `draft_mode: live_verify`. The draft request is still
+   measured inside Fine Retrieval, and its post-processed bytes must equal the
+   sealed draft exactly. A mismatch fails that task. This makes the summary
+   inputs lockable without reporting replay latency as live online time.
 
-`sealed_replay` 只用于准备、诊断或 cache-only 检查；它不会睡眠模拟历史延迟，也不能进入正式 timing/report。staging 调用是独立准备成本，dry-run 将其与正式实验调用/费用分开列出，不能重复计入正式效果或时间结果。
+`sealed_replay` is allowed only for preparation, diagnostics, and cache-only
+checks. It does not sleep to imitate historical latency and cannot enter a
+formal timing report. Draft staging is a separate preparation cost. Dry-run
+reports it separately from formal experiment calls and costs, so it is not
+double-counted in effectiveness or timing results.
 
-Staging 工具不会在没有以下双重门禁时发起请求：
+The staging tool issues no request without both the environment confirmation and
+an explicit hard limit:
 
 ```bash
 CONFIRM_INFERCOM_DRAFT_STAGE=YES \
@@ -100,9 +231,16 @@ PYTHONPATH=src .venv/bin/python scripts/stage_infercom_drafts.py \
   --max-cost '<approved-usd>'
 ```
 
-`--no-api` 仅允许从已有成功 ledger 记录重放；它不生成付费结果。不要在数据、凭据轮换和费用未获批准时执行上面的真实 staging 命令。
+For this tool, `--no-api` permits replay only from existing successful ledger
+records. It does not create paid results. Do not execute real staging until the
+dataset, credential rotation, and cost approval are complete.
 
-sealed draft 就绪后，先导出确定性的 summary input pack。默认命令要求完整数据集；少量测试必须显式加 `--fixture-mode`，不能把 fixture 制品混入正式 lock：
+### Export the summary input pack
+
+After the sealed draft is ready, export a deterministic summary input pack. The
+default command requires the complete dataset. Small tests must add
+`--fixture-mode` explicitly, and fixture artifacts must never enter a formal
+lock.
 
 ```bash
 PYTHONPATH=src .venv/bin/python scripts/export_infercom_summary_input_pack.py \
@@ -116,9 +254,23 @@ PYTHONPATH=src .venv/bin/python scripts/export_infercom_summary_input_pack.py \
   --output '<new-input-pack.json>' --no-api
 ```
 
-如果 `scope_intent`/`full_archgen` 改变 InferCom retrieval query，还必须同时提供 checksum-pinned CandidateScope replay、其 SHA 和 scope protocol fingerprint；exporter 会把 baseline 与 ArchGen 派生出的不同 FSR query 分别封存，内容相同的 query 只保留一次并记录两个 role。`scope_only` 不需要第二份 query。
+If `scope_intent` or `full_archgen` changes the InferCom retrieval query, the
+export must also receive a checksum-pinned CandidateScope replay, its SHA-256,
+and the scope protocol fingerprint. The exporter seals the different baseline
+and ArchGen-derived FSR queries separately. Identical query content is stored
+once with both roles recorded. `scope_only` does not require a second query.
 
-隔离的固定 InferCom 环境只读取这个 JSON pack，按 pack 中 task/function/query 顺序写 `archgen.infercom.summary-raw-results/v1`。raw JSON 必须逐行回传 `ordinal/input_id/content hash/response hash`，并记录精确 model ID/revision/权重 checksum 与 backend ID/version/config checksum；主环境和转换器都不会打开 upstream pickle。审核 raw 全文件 SHA 后转换：
+### Produce and convert controlled summary results
+
+The isolated, pinned InferCom environment reads only the JSON input pack and
+writes `archgen.infercom.summary-raw-results/v1` in pack task/function/query
+order. Every raw result row must return its ordinal, input ID, content hash, and
+response hash. The result also records the exact model ID, model revision,
+weight checksum, backend ID, backend version, and backend-configuration
+checksum. Neither the main environment nor the converter opens an upstream
+pickle.
+
+After independently reviewing the raw full-file SHA-256, convert the results:
 
 ```bash
 PYTHONPATH=src .venv/bin/python scripts/convert_infercom_summary_results.py \
@@ -136,21 +288,40 @@ PYTHONPATH=src .venv/bin/python scripts/convert_infercom_summary_results.py \
   --no-api
 ```
 
-转换器先在临时目录验证所有 v1 artifact，再用 exclusive hard-link 发布；已有输出目录可以保留 sealed draft，但任何同名 task artifact 或 conversion manifest 都不会被覆盖。conversion manifest 是 model/backend provenance 的链路凭证，随后仍需用 task-level baseline artifact lock 把正式 runner 路径逐项锁定。
+The converter validates every v1 artifact in a temporary directory and
+publishes with exclusive hard links. An existing output directory may retain a
+sealed draft, but no task artifact or conversion manifest is overwritten. The
+conversion manifest is the model/backend provenance link. A task-level baseline
+artifact lock must still bind every path consumed by the formal runner.
 
 ## Safe upstream preparation
 
-在一次性、网络受控且每个 task 的当前 target path 已于索引前排除的环境中运行固定 upstream revision，并保存 dependency lock、命令、seed、backend 配置、模型 checksum 和完整日志。只允许转换该环境本次生成的输出；绝不打开下载的、不受信任的 pickle。转换后：
+Run each pinned upstream revision in a one-use, network-controlled environment
+where every task's current target path is excluded before indexing. Archive the
+dependency lock, exact command, seed, backend configuration, model checksums,
+and complete logs. Convert only outputs created by that controlled execution.
+Never open a downloaded or otherwise untrusted pickle.
 
-1. 规范化 JSON，使用相应 ArchGen loader 做语义校验；
-2. 检查 query/corpus/function/task 复合键、排序、有限数值和内容 hash；
-3. 执行 leakage/canary 审计；
-4. 计算完整文件 SHA-256，并以不可覆盖方式发布到配置路径；
-5. 删除中间的可执行格式文件。
+After preparation:
 
-JSON Schema 无法表达全部跨数组约束；通过 schema 校验不等于通过 ArchGen loader 和任务运行时绑定。
+1. canonicalize the JSON and validate it semantically with the corresponding
+   ArchGen loader;
+2. verify compound query/corpus/function/task keys, ordering, finite numbers,
+   and content hashes;
+3. run leakage and canary audits;
+4. compute a full-file SHA-256 and publish to the configured path without
+   overwrite; and
+5. delete intermediate executable-format files.
 
-ReACC 的主仓库交换链路固定如下。只有完整数据和上节 real scope seal 就绪后，才在主仓库导出不可覆盖的安全 input pack（正式准备不得使用 `--task-id` 子集）：
+JSON Schema cannot express every cross-array invariant. Passing schema
+validation does not imply that the ArchGen loader or task-time binding has
+accepted an artifact.
+
+### ReACC exchange chain
+
+Only after the complete data and the real scope seal are available may the main
+repository export write-once, safe input packs. Formal preparation must not use
+a `--task-id` subset.
 
 ```bash
 PYTHONPATH=src .venv/bin/python scripts/export_reacc_input_pack.py \
@@ -161,9 +332,22 @@ PYTHONPATH=src .venv/bin/python scripts/export_reacc_input_pack.py \
   --no-api
 ```
 
-隔离 upstream 环境只能按 input pack 的整数 `chunk_id` 写出 `archgen.reacc.official-dense-result/v1` 与 `archgen.reacc.official-sparse-result/v1` JSON。每个结果必须回填 input-pack 整文件 SHA、task/view/repository revision、每个 scope/query/corpus hash、原始返回 rank 和有限分数；dense 还要提供每个 scoped chunk 的八向量分数及原始 FAISS top-100 vector-hit 顺序。ReACC adapter 不接受 pickle 作为 task/result interchange。官方 retriever 的本地 `pytorch_model.bin` 是 pickle-capable Torch 格式，但它以固定 revision、权重 SHA 和完整模型树 SHA 作为受信任模型输入；这里不声称其为 safetensors，也不允许该模型文件进入交换链路。
+The isolated upstream environment may return only
+`archgen.reacc.official-dense-result/v1` and
+`archgen.reacc.official-sparse-result/v1` JSON keyed by integer `chunk_id` from
+the input pack. Every result repeats the input-pack full-file SHA-256, task and
+view identity, repository revision, each scope/query/corpus hash, original
+return rank, and finite score. Dense output also provides all eight-vector
+scores for each scoped chunk and the original FAISS top-100 vector-hit order.
 
-审核 raw JSON 及独立 model/backend locks 后，用下列无 API 转换器生成现有 runner 消费的两个 v2 artifact：
+The ReACC adapter does not accept pickle for task or result interchange. The
+official retriever's local `pytorch_model.bin` is a pickle-capable Torch model
+format, but it is treated as a trusted model input only when its revision,
+weight SHA-256, and complete model-tree SHA-256 are fixed. It is not described
+as safetensors and must never enter the artifact exchange chain.
+
+After reviewing the raw JSON and independent model/backend locks, use the
+no-API converter to create the two v2 artifacts consumed by the runner:
 
 ```bash
 PYTHONPATH=src .venv/bin/python scripts/convert_reacc_official_results.py \
@@ -180,19 +364,84 @@ PYTHONPATH=src .venv/bin/python scripts/convert_reacc_official_results.py \
   --no-api
 ```
 
-转换器要求三份输入各自的整文件 SHA，并将生产者 JSON 中的 model/backend identity 与命令行提供的外部审核锁逐项比较。它拒绝 `.env`、非 JSON、symlink、重复键、NaN/Infinity、task/scope/corpus/chunk 漂移、返回集合/顺序错误和任何已有输出；发布前还会调用现有 ReACC v2 loader 做第二次语义校验。仓库提供 `scripts/reacc_upstream_producer_adapter.py` 作为真实 strict-JSON producer adapter（不接受 pickle interchange），但不捆绑或自动安装 GPU FAISS、BEIR/Elasticsearch、parser binary 或其正式运行环境。`environments/reacc-producer/environment-lock.template.json` 明确为 `unreviewed` 且含 `null` 审核位，adapter 必须拒绝；只有外部固定环境补全并审核后的独立 lock 才能实际产生受控 dense/sparse JSON。
+The converter requires independent full-file SHA-256 values for all three
+inputs and compares the producer JSON model/backend identity field by field
+with the externally reviewed command-line locks. It rejects `.env` files,
+non-JSON input, symlinks, duplicate keys, NaN or Infinity, task/scope/corpus/
+chunk drift, incorrect return sets or order, and every pre-existing output. It
+also invokes the ReACC v2 loader for a second semantic validation before
+publication.
 
-正式 fidelity 还要求独立执行 receipt，而不只锁最终 JSON。`scripts/run_upstream_producer.py` 在无 shell、最小环境、固定 checkout archive 和 dependency lock 下运行 producer，记录真实 `fine_offline_external_preparation` wall time。ReACC 的 input pack 是逐任务的，因此配置使用同时含 `{repository}`/`{task_id}` 的 producer/conversion receipt 模板；待完整数据集全部生成后自动构建精确覆盖锁：
+`scripts/reacc_upstream_producer_adapter.py` is a real strict-JSON producer
+adapter and does not accept pickle interchange. The repository does not bundle
+or automatically install GPU FAISS, BEIR/Elasticsearch, the parser binary, or a
+formal producer environment. The supplied
+`environments/reacc-producer/environment-lock.template.json` is explicitly
+`unreviewed` and contains `null` review fields. The adapter must reject it. Only
+an independently completed and reviewed lock from a fixed external environment
+may produce controlled dense and sparse JSON.
 
-这里的“最小环境”是进程环境变量白名单，不是内核隔离边界。`--no-api` 约束 ArchGen 包装器，不会自动关闭任意 child command 的 socket，也不会阻止它读取同一主机上的其他文件。正式执行必须由外部 orchestrator 使用独立 filesystem/network namespace（网络关闭，只读挂载固定 checkout、审核 input pack、锁定依赖环境和模型，输出目录单独可写）或具有同等约束的离线容器；隔离策略、环境/镜像 digest、已安装依赖与模型文件 digest 必须随 gate log 归档。缺少这些证据时，receipt 只能用于本地诊断，不能建立正式 fidelity。
+## Producer receipts and external isolation
 
-InferCom 现在提供 `python -m archgen.infercom_summary_producer` 作为仓库内审核过的 strict-JSON **adapted** adapter；独立精确依赖锁和环境说明位于 `environments/infercom-summary/`。adapter 不导入 InferCom checkout、不读取 pickle、不加载 `.bin/.pt/.pth` 权重，也不访问 API/model hub。`adapted_local_transformers` 只接受显式提供、symlink-free 且 safetensors-only 的本地模型树。独立 identity manifest 锁定当前平台生效的每一个 requirements lock 包、adapter 源码、model ID/revision/tree SHA 以及 generation/backend config SHA。fixture profile 使用固定 hash backend，只能处理 `mode=fixture`。
+Formal fidelity requires an independently executed producer receipt, not just
+a lock on the final JSON. `scripts/run_upstream_producer.py` launches a producer
+without a shell, with a minimal process environment, a pinned checkout archive,
+and a dependency lock. It records the real
+`fine_offline_external_preparation` wall time.
 
-这不是 upstream producer：固定源码只公开作者私有的 `/data1/dengle/llama3-8b-instruct` 路径，没有可审核 checkpoint revision/checksum。`upstream_author_checkpoint` 因而明确 fail closed；只有取得作者 checkpoint 及其可独立验证的 revision/checksum、环境和运行证明后，才能生成 upstream summary。runner 会拒绝让 `fidelity: upstream` 消费 adapted backend ID。
+ReACC input packs are task-level artifacts. The configuration therefore uses
+producer- and conversion-receipt templates containing both `{repository}` and
+`{task_id}`. After every task is produced, an exact-coverage receipt lock is
+built over the complete dataset.
 
-ReACC 的独立审核/锁生成步骤位于 `environments/reacc-producer/README.md`。下面 ReACC bridge 的 `--dependency-lock` 与 child adapter 的 `--environment-lock` 必须是同一个 reviewed JSON；所有重复出现的 model/backend 值也必须从该 JSON 逐字复制。仓库随附的 unreviewed template 不能用于这条命令。
+Here, a "minimal environment" means an allowlist of process environment
+variables; it is not a kernel isolation boundary. `--no-api` constrains the
+ArchGen wrapper. It does not automatically disable sockets for an arbitrary
+child command or prevent that child from reading other files on the host.
 
-下面是 bridge 的 argv 模板，不是解除上述隔离前置的可直接执行命令。`{checkout}`、`{input_pack}` 和输出占位符由 bridge 替换，不经过 shell：
+A formal execution must therefore be contained by an external orchestrator in
+separate filesystem and network namespaces, with networking disabled, or in an
+offline container with equivalent controls. Mount the pinned checkout, reviewed
+input pack, dependency environment, and models read-only, and expose only a
+dedicated output directory as writable. Archive the isolation policy,
+environment or image digest, installed dependency list, model-file digests, and
+gate log. Without this evidence, a receipt is diagnostic and cannot establish
+formal fidelity.
+
+### InferCom adapted producer boundary
+
+The repository provides `python -m archgen.infercom_summary_producer` as a
+reviewed, strict-JSON **adapted** adapter. Its exact dependency lock and
+environment instructions are under `environments/infercom-summary/`. The
+adapter does not import the InferCom checkout, read pickle, load `.bin`, `.pt`,
+or `.pth` weights, or access an API or model hub.
+
+The `adapted_local_transformers` backend accepts only an explicitly supplied,
+symlink-free, safetensors-only local model tree. Its identity manifest locks
+every requirements-lock package effective on the current platform, adapter
+source, model ID, model revision, model-tree SHA-256, and generation/backend
+configuration SHA-256. The fixture profile uses a fixed hash backend and accepts
+only `mode=fixture`.
+
+This adapter is not an upstream producer. The pinned InferCom source exposes
+only an author-private absolute path for its `llama3-8b-instruct` checkpoint and
+publishes no independently auditable checkpoint revision or checksum.
+`upstream_author_checkpoint` therefore fails closed. An upstream summary can be
+produced only after obtaining that author checkpoint together with independently
+verifiable revision, checksum, environment, and execution evidence. The runner
+rejects any attempt to satisfy `fidelity: upstream` with an adapted backend ID.
+
+## Producer bridge command templates
+
+The independent ReACC review and lock procedure is documented in
+`environments/reacc-producer/README.md`. In the ReACC bridge below,
+`--dependency-lock` and the child adapter's `--environment-lock` must name the
+same reviewed JSON. Every repeated model/backend value must be copied exactly
+from that file. The bundled unreviewed template is invalid for this command.
+
+These are bridge `argv` templates, not permission to bypass the isolation
+prerequisites above. The bridge replaces `{checkout}`, `{input_pack}`, and
+output placeholders directly, without a shell.
 
 ```bash
 PYTHONPATH=src .venv/bin/python scripts/run_upstream_producer.py \
@@ -249,7 +498,16 @@ PYTHONPATH=src .venv/bin/python scripts/run_upstream_producer.py \
   --raw-output '{raw_output}' --no-api
 ```
 
-上面命令只适用于 adapted artifact preparation，不能填入 `fidelity: upstream` 配置。bridge 的 `--model-*`/`--backend-*` 必须逐字段复制 identity manifest 的值，且 identity 中的 dependency-lock SHA 必须指向 bridge receipt 使用的同一文件。bridge 会再次把这些锁与 raw JSON 比较，任一漂移都会在发布前失败。本地模型仍是运行所有者的外部选择；本仓库不会替用户选模型、解析 remote revision 或下载权重。
+The InferCom bridge command above is valid only for **adapted artifact
+preparation**. Its output must not be configured as `fidelity: upstream`. Every
+bridge `--model-*` and `--backend-*` value must exactly match the identity
+manifest, and the dependency-lock SHA in that identity must refer to the same
+file used by the bridge receipt. The bridge compares these locks with the raw
+JSON again and fails before publication on any drift. The local model remains
+an external choice made by the run owner. This repository does not choose the
+model, resolve a remote revision, or download its weights.
+
+After all ReACC task receipts have been produced, build the exact-coverage lock:
 
 ```bash
 PYTHONPATH=src .venv/bin/python scripts/build_upstream_receipt_lock.py \
@@ -259,7 +517,11 @@ PYTHONPATH=src .venv/bin/python scripts/build_upstream_receipt_lock.py \
   --no-api
 ```
 
-InferCom 的 summary input pack 是全集单文件，因此配置直接锁一份 producer receipt 和现有 conversion manifest。正式配置字段如下；真实 dependency/model/backend/SHA 必须由审核者填入，默认 full config 的 `null` 会刻意 fail closed：
+The InferCom summary input pack covers the complete dataset in one file, so its
+configuration locks one producer receipt and the existing conversion manifest.
+The formal fields are shown below. Reviewers must supply the real dependency,
+model, backend, and SHA values. The `null` values intentionally retained in the
+default full configuration fail closed.
 
 ```yaml
 upstream_producer_receipts:
@@ -279,13 +541,29 @@ upstream_producer_receipts:
     conversion_manifest_sha256: <64-lowercase-hex>
 ```
 
-runner 在任何最终 provider 调用前重验 receipt 的 success/family、source commit/archive、input/raw SHA、model/backend/dependency identity，并将 conversion 的输出 SHA 与实际运行时 artifact lock 闭合。`resolved_execution.json` 嵌入 receipt 快照和独立外部准备耗时；reporter 重算嵌入 JSON 的 canonical SHA、覆盖集合及三段 SHA 链。该耗时不写成每任务 `Fine Retrieval` 或方法内 `fine_offline` span。
+Before any final provider call, the runner revalidates receipt success and
+family, source commit and archive, input and raw-output digests, and model,
+backend, and dependency identity. It closes the chain by comparing conversion
+output digests with the actual runtime artifact lock.
 
-当前通用 receipt 只测量 producer 进程及其包装的总 wall span，不能从中可靠拆出 environment/model/index/document offline 与逐 task query online。因而它不能替代统一 timing tree：正式效果复现可以引用其 provenance，但论文效率比较必须另外取得 instrumented upstream 的实际 task/phase spans，并按实验协议独立实测 Total Online；禁止使用 artifact 读取延迟、历史 replay 延迟或逐任务 receipt 简单求和伪造这些数值。
+`resolved_execution.json` embeds receipt snapshots and separately measured
+external preparation time. The reporter recomputes canonical hashes for the
+embedded JSON, verifies coverage, and validates all three digest-chain
+segments. External preparation time is not emitted as per-task Fine Retrieval
+or method-local `fine_offline` time.
 
-## Per-file validation and dataset lock
+The current generic receipt measures only the total wall-clock span of the
+producer process and its wrapper. It cannot reliably separate environment,
+model, index, or document preparation from per-task online query time. It does
+not replace the unified timing tree. A formal effectiveness replication may
+cite receipt provenance, but a paper efficiency comparison requires separately
+instrumented upstream task and phase spans and an independently measured Total
+Online span. Artifact-read latency, historical replay latency, and a simple sum
+of per-task receipt durations must never be presented as those measurements.
 
-审核单个 ReACC/summary JSON 时使用：
+## Per-file validation and dataset-wide locks
+
+Use the following commands to review individual ReACC and summary artifacts:
 
 ```bash
 PYTHONPATH=src .venv/bin/python scripts/validate_baseline_artifact.py \
@@ -304,7 +582,8 @@ PYTHONPATH=src .venv/bin/python scripts/validate_baseline_artifact.py \
   --expected-artifact-sha256 '<64-lowercase-hex>'
 ```
 
-在完整数据集和所有逐任务制品就绪后，生成不可变 lock manifest：
+After the complete dataset and every task-level artifact are ready, build the
+immutable lock manifests:
 
 ```bash
 PYTHONPATH=src .venv/bin/python scripts/build_baseline_artifact_lock.py \
@@ -314,12 +593,48 @@ PYTHONPATH=src .venv/bin/python scripts/build_baseline_artifact_lock.py \
   --config configs/full/crosscodeeval_python.yaml --family infercom
 ```
 
-builder 会拒绝任务数量不完整、仓库缺失、symlink、制品缺失/不合法和覆盖已有不同内容。审核后把它打印的 `artifact_lock_manifest_sha256` 以及 scope、draft、conversion 和所有 model/backend locks 填回正式配置；归档检查可加 `--check`。lock manifest 的每一行精确绑定 `kind/repository/task/revision/path/file SHA-256`，不能用一个 checksum 代替 task-templated 文件集合。仓库不会替运行所有者猜测这些 SHA/版本，也不会接受占位值作为 formal readiness。
+The builder rejects incomplete task counts, missing repositories, symlinks,
+missing or invalid artifacts, and attempts to replace existing different
+content. After review, copy the printed `artifact_lock_manifest_sha256` and all
+scope, draft, conversion, model, and backend locks into the formal
+configuration. Archive verification may add `--check`.
 
-所有校验命令只输出脱敏 receipt 或错误类型，不回显 query、函数正文、artifact 内容或凭据。
+Each lock-manifest row binds the exact
+`kind/repository/task/revision/path/file SHA-256` tuple. A single checksum cannot
+stand in for a task-templated artifact collection. The repository never guesses
+these digests or versions for the run owner and never accepts placeholders as
+formal readiness evidence.
 
-## Fidelity and failure policy
+Validation commands print only redacted receipts or error types. They do not
+echo queries, function bodies, artifact content, or credentials.
 
-Python `upstream` 只有在 real staged scope、exact returned-set artifacts、sealed draft、summary artifacts、conversion/完整 task-lock manifests、模型/后端身份和任务级绑定全部通过时才成立。该标签只证明算法/源码/制品 fidelity，不会恢复不安全的历史输入能力：ReACC corpus/query 与 InferCom function database/draft/UER/FSR query 均按 task 排除当前目标内容并只用可见 prefix，HCP suffix/dependency 输入的强制 safe-view deviation 也由 `archgen.safety-protocol.v1`、method record 与 commit 同时披露，正式报告逐项核对。任一制品缺失、陈旧、scope/draft 不匹配、checksum 不符或安全披露缺失，都必须在最终 provider 请求前/报告准入时停止，不能退回本地 scorer、raw function body 或 replay timing。
+## Fidelity labels and failure policy
 
-Java 在上游实现只支持 Python 的位置使用明确的 `faithful_port`；确定性本地实现只允许 `adapted` no-API smoke 或独立报告。任何 adapted/faithful-port 结果都不能被改名、合并或用于补齐 upstream 正式表格。
+Python `upstream` fidelity is established only when all of the following pass:
+
+- a real staged and live-verified ArchGen scope;
+- exact returned-set ReACC artifacts;
+- a sealed and live-verified InferCom draft;
+- complete summary and conversion artifacts;
+- complete task-level artifact and receipt lock manifests;
+- reviewed model, backend, dependency, source, and archive identities; and
+- task-level safety and provenance binding.
+
+The `upstream` label establishes algorithm, source, and artifact fidelity. It
+does not restore unsafe historical inputs. ReACC corpora and queries, InferCom
+function databases, drafts, UER queries, and FSR queries exclude the current
+target content per task and use only the visible prefix. HCP's mandatory
+safe-view deviation for suffix and dependency inputs is disclosed by
+`archgen.safety-protocol.v1`, each method record, and the implementation commit;
+formal reporting verifies every disclosure.
+
+A missing or stale artifact, scope or draft mismatch, checksum failure, missing
+safety disclosure, or incomplete identity chain must stop execution before the
+final provider request or stop report admission. The system must not fall back
+to a local scorer, raw function body, adapted backend, or replay timing.
+
+Where an original baseline supports only Python, the Java implementation is
+labeled `faithful_port`. Deterministic local implementations are labeled
+`adapted` and are allowed only for no-API smoke tests or separately identified
+diagnostic reports. Results labeled `adapted` or `faithful_port` must never be
+renamed, merged, or used to fill an `upstream` formal table.

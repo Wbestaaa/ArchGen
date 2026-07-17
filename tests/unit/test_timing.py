@@ -1,6 +1,8 @@
 from __future__ import annotations
 
+import csv
 import hashlib
+import io
 import json
 import tempfile
 import unittest
@@ -156,18 +158,72 @@ class ReportingTests(unittest.TestCase):
             records = collect_report_records((loaded,))
             self.assertEqual(records[0].run_id, "run-1")
             self.assertEqual(records[0].task_count, 1)
+            self.assertEqual(records[0].manifest, "runs/20260102-run-1/run_manifest.json")
+            self.assertTrue(loaded.path.is_absolute())
             output = Path(temporary) / "paper_artifacts"
             with self.assertRaisesRegex(ManifestValidationError, "missing report input"):
                 generate_reports((manifest,), Path(temporary) / "formal", plots=False)
             produced = generate_reports((manifest,), output, plots=False, profile="diagnostic")
             self.assertTrue(produced["metrics_csv"].is_file())
             self.assertTrue(produced["efficiency_latex"].is_file())
+            self.assertNotIn("lambda_csv", produced)
+            self.assertNotIn("k_csv", produced)
+            self.assertFalse((output / "lambda_ablation.csv").exists())
+            self.assertFalse((output / "k_ablation.csv").exists())
             self.assertTrue((output / "metrics.csv.provenance.json").is_file())
             report_manifest = json.loads(produced["report_manifest"].read_text(encoding="utf-8"))
             self.assertEqual(report_manifest["source_runs"], ["run-1"])
+            self.assertEqual(
+                report_manifest["source_manifests"],
+                ["runs/20260102-run-1/run_manifest.json"],
+            )
+            metrics_rows = list(
+                csv.DictReader(io.StringIO(produced["metrics_csv"].read_text(encoding="utf-8")))
+            )
+            self.assertEqual(
+                metrics_rows[0]["source_manifest"],
+                "runs/20260102-run-1/run_manifest.json",
+            )
+            metrics_provenance = json.loads(
+                (output / "metrics.csv.provenance.json").read_text(encoding="utf-8")
+            )
+            self.assertEqual(
+                metrics_provenance["source_manifests"],
+                ["runs/20260102-run-1/run_manifest.json"],
+            )
             self.assertTrue((output / "report_manifest.json.provenance.json").is_file())
             with self.assertRaises(FileExistsError):
                 generate_reports((manifest,), output, plots=False, profile="diagnostic")
+
+    def test_report_emits_only_a_parameter_that_was_actually_swept(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            runs = Path(temporary) / "runs"
+            first_root = runs / "20260102-run-1"
+            second_root = runs / "20260102-run-2"
+            first_root.mkdir(parents=True)
+            second_root.mkdir(parents=True)
+            first = self._write_manifest(first_root)
+            second = self._write_manifest(second_root)
+            payload = json.loads(second.read_text(encoding="utf-8"))
+            payload["run_id"] = "run-2"
+            payload["provenance"]["run_id"] = "run-2"
+            payload["config"] = "lambda-0.6"
+            payload["parameters"]["lambda"] = 0.6
+            second.write_text(json.dumps(payload), encoding="utf-8")
+
+            output = Path(temporary) / "paper_artifacts"
+            produced = generate_reports(
+                (first, second),
+                output,
+                plots=False,
+                profile="diagnostic",
+            )
+            self.assertIn("lambda_csv", produced)
+            self.assertNotIn("k_csv", produced)
+            lambda_rows = list(
+                csv.DictReader(io.StringIO(produced["lambda_csv"].read_text(encoding="utf-8")))
+            )
+            self.assertEqual([row["lambda"] for row in lambda_rows], ["0.5", "0.6"])
 
     def test_linked_artifact_checksum_and_run_id_are_verified(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:

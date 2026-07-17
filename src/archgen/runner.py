@@ -631,6 +631,16 @@ def _dataset_manifest_payload(
     """
 
     payload = asdict(dataset_manifest(task_file, config.dataset.language, records))
+    project_root_resolved = project_root.resolve()
+    task_file_resolved = task_file.resolve()
+    configured_task_file = _resolve(project_root, config.dataset.task_file).resolve()
+    if configured_task_file != task_file_resolved:
+        raise ValueError("dataset task file does not match the configured project path")
+    try:
+        portable_task_file = task_file_resolved.relative_to(project_root_resolved)
+    except ValueError as exc:
+        raise ValueError("dataset task file must be contained by the project root") from exc
+    payload["path"] = portable_task_file.as_posix()
     payload["source_revision"] = config.dataset.source_revision
     if config.dataset.source_revision.startswith(DATASET_SOURCE_REVISION_PREFIX):
         verified = verify_dataset_source(

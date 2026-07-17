@@ -1,22 +1,46 @@
-# 外部工具与模型
+# External tools and model checkpoints
 
-`utils/` 只存放第三方源码、模型和可执行制品；这些大文件由 `.gitignore` 排除，不进入 ArchGen 主仓库。所有正式实验都必须使用 [third_party.lock.json](../third_party.lock.json) 中的固定提交、模型 revision 和 SHA-256。
+`utils/` is the local installation root for third-party source trees, model
+checkpoints, and executable analysis artifacts. Its contents are excluded from
+Git; only this installation guide is part of the ArchGen source package.
 
-## 目录含义
+Every formal run verifies these resources against the exact revisions,
+archives, files, and SHA-256 values in `third_party.lock.json`. Never replace a
+pinned asset with a similarly named release or a locally rebuilt binary.
 
-| 路径 | 来源 | 用途 |
+## Directory map
+
+| Path | Pinned source | Purpose |
 |---|---|---|
-| `ReACC-official/` | `microsoft/ReACC@5d998ff…` | ReACC 官方算法源码 |
-| `InferCom-official/` | `ZJU-CTAG/InferCom@423e8c6…` | InferCom 官方算法源码 |
-| `HCP-Coder/` | `Hambaobao/HCP-Coder@b267a7c…` | HCP 官方算法源码 |
-| `ENRE-py/` | `xjtu-enre/ENRE-py@684ceb2…` | Python 静态关系提取器 |
-| `ENRE-java/` | `xjtu-enre/ENRE-java@2.0.1` | Java ENRE 源码和固定 release JAR |
-| `unixcoder/` | `microsoft/unixcoder-base@02583b5…` | ArchGen/InferCom 本地嵌入模型 |
-| `ReAcc/reacc-py-retriever/` | `microsoft/reacc-py-retriever@de6f2dd…` | ReACC dense retriever checkpoint |
+| `ReACC-official/` | `microsoft/ReACC@5d998ff…` | Official ReACC algorithm source used by isolated preparation. |
+| `InferCom-official/` | `ZJU-CTAG/InferCom@423e8c6…` | Sanitized official InferCom source and provenance evidence. |
+| `HCP-Coder/` | `Hambaobao/HCP-Coder@b267a7c…` | Official HCP algorithm source. |
+| `ENRE-py/` | `xjtu-enre/ENRE-py@684ceb2…` | Python static relation extractor. |
+| `ENRE-java/` | `xjtu-enre/ENRE-java@2.0.1` | Java source checkout and official release JAR. |
+| `unixcoder/` | `microsoft/unixcoder-base@02583b5…` | Local ArchGen and InferCom embedding checkpoint. |
+| `ReAcc/reacc-py-retriever/` | `microsoft/reacc-py-retriever@de6f2dd…` | Dense ReACC retriever checkpoint used by the Java faithful port. |
 
-注意 Linux 路径大小写：`ReACC-official/` 是算法源码，`ReAcc/reacc-py-retriever/` 是模型，二者不能合并。
+Linux paths are case-sensitive. `ReACC-official/` is algorithm source;
+`ReAcc/reacc-py-retriever/` is a model checkpoint. They are intentionally
+different directories and must not be merged.
 
-## 获取固定源码
+## Preferred installation
+
+Install and verify all pinned resources with:
+
+```bash
+scripts/bootstrap_environment.sh
+```
+
+The bootstrap is idempotent for exact resources and rejects nonempty mismatched
+destinations. Use `scripts/bootstrap_environment.sh --verify-only` for an
+offline read-only audit.
+
+## Manual source checkout
+
+The commands below illustrate the reviewed identities. The bootstrap also
+checks archive hashes and clean-tree rules that a plain `git checkout` does
+not prove.
 
 ```bash
 git clone https://github.com/microsoft/ReACC.git utils/ReACC-official
@@ -38,18 +62,22 @@ curl -fL https://github.com/xjtu-enre/ENRE-java/releases/download/2.0.1/enre_jav
   -o utils/ENRE-java/enre_java.jar
 ```
 
-Java 正式运行使用官方 `2.0.1` release JAR；不要用一次本地 Maven 构建替代它，因为本地 JDK、依赖解析和 ZIP 时间戳可能产生不同字节。
+Formal Java execution uses the official 2.0.1 release JAR. A local Maven build
+is not byte-equivalent: JDK versions, dependency resolution, build plugins,
+and ZIP timestamps can all change the artifact.
 
-## 获取固定 Hugging Face 模型
+## Manual Hugging Face model installation
 
-正式环境先安装锁定依赖和当前项目：
+Install the locked Python environment before downloading checkpoints:
 
 ```bash
 .venv/bin/python -m pip install -r requirements.lock
 .venv/bin/python -m pip install -e . --no-deps
 ```
 
-用 `snapshot_download` 下载到 Hugging Face cache，再将白名单文件解引用复制到干净目录。不要直接把 HF cache 或其 symlink 当成正式 checkpoint tree。
+Download into the Hugging Face cache, then dereference only the reviewed file
+allowlist into a clean regular-file tree. Do not use a cache snapshot or its
+symlinks directly as the formal checkpoint directory.
 
 ```python
 from pathlib import Path
@@ -91,7 +119,7 @@ for model_id, revision, destination, files in specs:
         copy2(snapshot / relative, destination / relative, follow_symlinks=True)
 ```
 
-## 验证
+## Independent verification
 
 ```bash
 .venv/bin/python - <<'PY'
@@ -99,8 +127,16 @@ from pathlib import Path
 from archgen.artifacts import is_regular_tree, sha256_file, sha256_tree
 
 checks = (
-    (Path("utils/unixcoder"), "6732b60037b086557e4c731c3748c99b4fec735d9ffe3c4c70061fd142e6b9d9", "3ac15e4d2a1f67fbf649b3b91f2d256c45b663c79add792b69f7c889cea8c8a8"),
-    (Path("utils/ReAcc/reacc-py-retriever"), "6c72a096067987d4d092b8ac0f3156b4a38974a446e3225d09f01a7a4ad1dbdd", "94778f2404f27174dcc9bc930ea1b40565cc61721792b68984176f778aa9b476"),
+    (
+        Path("utils/unixcoder"),
+        "6732b60037b086557e4c731c3748c99b4fec735d9ffe3c4c70061fd142e6b9d9",
+        "3ac15e4d2a1f67fbf649b3b91f2d256c45b663c79add792b69f7c889cea8c8a8",
+    ),
+    (
+        Path("utils/ReAcc/reacc-py-retriever"),
+        "6c72a096067987d4d092b8ac0f3156b4a38974a446e3225d09f01a7a4ad1dbdd",
+        "94778f2404f27174dcc9bc930ea1b40565cc61721792b68984176f778aa9b476",
+    ),
 )
 for root, expected_weight, expected_tree in checks:
     assert is_regular_tree(root)
@@ -112,4 +148,20 @@ print("external assets verified")
 PY
 ```
 
-不要在这些目录或任何模型 cache 中存放 API key。
+`scripts/fetch_external_assets.py` and the bootstrap implement additional
+checkout cleanliness, archive, whitelist, and platform checks. Manual hash
+commands are useful for diagnosis but do not replace the complete verifier.
+
+## Storage and cleanup policy
+
+These external resources are large but required locally. They are not part of
+the Git replication archive. Do not delete nested `.git` metadata: current
+source verification uses it to prove the checked-out revision and archive.
+
+`scripts/clean_workspace.sh --apply` may remove Python bytecode caches under
+`utils/` because ArchGen's reviewed source-tree hash excludes those generated
+cache directories. It never removes the source trees, JARs, checkpoints, or
+nested Git metadata.
+
+Never place `.env`, API keys, provider logs containing headers, or other
+credentials in this directory or in a model cache.

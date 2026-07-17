@@ -13,10 +13,18 @@ __pycache__/
 .pytest_cache/
 .mypy_cache/
 .ruff_cache/
+.cache/
+.tox/
+.nox/
+.hypothesis/
 .coverage
+.coverage.*
+coverage.xml
 htmlcov/
+junit*.xml
 build/
 dist/
+*.tmp
 *.log
 .DS_Store
 
@@ -28,11 +36,13 @@ utils/*
 !utils/README.md
 
 results/
-runs/
+runs/*
+!runs/README.md
 reports/
 
 # Artifact schemas are source; generated baseline artifacts are not.
 artifacts/*
+!artifacts/README.md
 !artifacts/baselines/
 artifacts/baselines/*
 !artifacts/baselines/*.schema.json

@@ -50,8 +50,9 @@ echo "[7/11] Regression tests"
 echo "[8/11] Leakage tests"
 "${PYTHON_BIN}" -m pytest -q tests -m leakage
 
-echo "[9/11] Secret scan"
+echo "[9/11] Secret and publication privacy scans"
 "${PYTHON_BIN}" scripts/scan_secrets.py --root "${ROOT}"
+"${PYTHON_BIN}" scripts/check_publication_privacy.py --root "${ROOT}"
 
 echo "[10/11] Python no-API smoke"
 "${PYTHON_BIN}" -m archgen --project-root "${ROOT}" run \

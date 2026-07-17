@@ -18,7 +18,7 @@ import re
 import uuid
 from collections.abc import Iterable, Mapping, Sequence
 from dataclasses import dataclass
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 from typing import Any
 
 from .baseline_artifacts import (
@@ -117,6 +117,22 @@ class ReportRecord:
     parameters: Mapping[str, Any]
     metrics: Mapping[str, float]
     timings: Mapping[str, Mapping[str, float | int]]
+
+
+def _portable_manifest_reference(manifest: RunManifest) -> str:
+    """Return a non-sensitive, location-independent run-manifest reference.
+
+    Validation continues to use ``RunManifest.path``, which is the resolved
+    filesystem path.  Report artifacts only need a traceable presentation
+    reference.  Standard run trees retain their project-relative ``runs/...``
+    suffix; custom layouts use a run-id URI rather than exposing host paths.
+    """
+
+    parts = manifest.path.parts
+    run_anchors = [index for index, part in enumerate(parts) if part.casefold() == "runs"]
+    if run_anchors:
+        return PurePosixPath(*parts[run_anchors[-1] :]).as_posix()
+    return f"archgen-run://{manifest.run_id}/{manifest.path.name}"
 
 
 def _reject_legacy_results(path: Path) -> None:
@@ -1486,7 +1502,7 @@ def collect_report_records(
             records.append(
                 ReportRecord(
                     run_id=manifest.run_id,
-                    manifest=manifest.path.as_posix(),
+                    manifest=_portable_manifest_reference(manifest),
                     language=language,
                     method=method,
                     config=config,
@@ -1743,6 +1759,60 @@ def ablation_rows(
     )
 
 
+def _genuine_sweep_rows(
+    rows: Sequence[dict[str, Any]],
+    parameter: str,
+) -> list[dict[str, Any]]:
+    """Keep only language/method series with multiple parameter settings.
+
+    A normal experiment still records its default ``lambda`` and ``K`` in the
+    resolved configuration.  Treating that single point as an ablation creates
+    a plausible-looking but scientifically meaningless table and plot.  A
+    series is therefore reportable only when at least two distinct parameter
+    values were actually evaluated with the same language, method, and
+    fidelity profile.
+    """
+
+    def canonical_value(value: Any) -> tuple[str, float | str]:
+        text = str(value).strip()
+        try:
+            numeric = float(text)
+        except ValueError:
+            return ("text", text.casefold())
+        if math.isfinite(numeric):
+            return ("number", numeric)
+        return ("text", text.casefold())
+
+    grouped: dict[tuple[str, str, str], list[dict[str, Any]]] = {}
+    for row in rows:
+        key = (str(row["language"]), str(row["method"]), str(row["fidelity"]))
+        grouped.setdefault(key, []).append(row)
+
+    reportable: list[dict[str, Any]] = []
+    for group in grouped.values():
+        distinct = {canonical_value(row[parameter]) for row in group}
+        if len(distinct) >= 2:
+            reportable.extend(group)
+    reportable_ids = {id(row) for row in reportable}
+    return [row for row in rows if id(row) in reportable_ids]
+
+
+def _ablation_csv_from_rows(rows: Sequence[dict[str, Any]], parameter: str) -> str:
+    fields = [
+        "run_id",
+        "language",
+        "method",
+        "config",
+        "fidelity",
+        "task_count",
+        parameter,
+        "metric",
+        "value",
+        "source_manifest",
+    ]
+    return _csv_text(fields, rows)
+
+
 def ablation_csv(
     records: Iterable[ReportRecord],
     parameter: str,
@@ -1791,9 +1861,14 @@ def plot_ablation(
 ) -> Path:
     """Render a lambda or K sweep with a lazy matplotlib dependency."""
 
-    rows = ablation_rows(records, parameter, metric=metric, aggregate_languages=aggregate_languages)
+    rows = _genuine_sweep_rows(
+        ablation_rows(records, parameter, metric=metric, aggregate_languages=aggregate_languages),
+        parameter,
+    )
     if not rows:
-        raise ReportDataError(f"no {parameter} ablation rows contain metric {metric!r}")
+        raise ReportDataError(
+            f"no genuine {parameter} sweep contains at least two distinct settings for metric {metric!r}"
+        )
     plt = _load_plotting()
 
     output = Path(output_path).expanduser().resolve()
@@ -1864,7 +1939,7 @@ def _write_provenance(path: Path, manifests: Sequence[RunManifest], *, kind: str
         "kind": kind,
         "sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
         "source_runs": sorted({manifest.run_id for manifest in manifests}),
-        "source_manifests": [manifest.path.as_posix() for manifest in manifests],
+        "source_manifests": [_portable_manifest_reference(manifest) for manifest in manifests],
     }
     return _atomic_write_once(sidecar, json.dumps(payload, indent=2, sort_keys=True) + "\n")
 
@@ -1896,8 +1971,14 @@ def generate_reports(
         "efficiency_latex": ("efficiency.tex", efficiency_latex(records)),
     }
     weighted = profile == "formal-ablation"
-    lambda_rows = ablation_rows(records, "lambda", metric=metric, aggregate_languages=weighted)
-    k_rows = ablation_rows(records, "K", metric=metric, aggregate_languages=weighted)
+    lambda_rows = _genuine_sweep_rows(
+        ablation_rows(records, "lambda", metric=metric, aggregate_languages=weighted),
+        "lambda",
+    )
+    k_rows = _genuine_sweep_rows(
+        ablation_rows(records, "K", metric=metric, aggregate_languages=weighted),
+        "K",
+    )
     if plots and (lambda_rows or k_rows):
         # Fail before writing any immutable report artifact if the optional
         # plotting environment is unavailable or lambda data is malformed.
@@ -1910,12 +1991,12 @@ def generate_reports(
     if lambda_rows:
         text_artifacts["lambda_csv"] = (
             "lambda_ablation.csv",
-            ablation_csv(records, "lambda", metric=metric, aggregate_languages=weighted),
+            _ablation_csv_from_rows(lambda_rows, "lambda"),
         )
     if k_rows:
         text_artifacts["k_csv"] = (
             "k_ablation.csv",
-            ablation_csv(records, "K", metric=metric, aggregate_languages=weighted),
+            _ablation_csv_from_rows(k_rows, "K"),
         )
     for key, (filename, content) in text_artifacts.items():
         path = _atomic_write_once(output / filename, content)
@@ -1949,7 +2030,7 @@ def generate_reports(
         "profile": profile,
         "metric": metric,
         "source_runs": sorted({manifest.run_id for manifest in manifests}),
-        "source_manifests": [manifest.path.as_posix() for manifest in manifests],
+        "source_manifests": [_portable_manifest_reference(manifest) for manifest in manifests],
         "artifacts": {key: path.name for key, path in produced.items()},
     }
     _atomic_write_once(report_manifest_path, json.dumps(report_manifest, indent=2, sort_keys=True) + "\n")

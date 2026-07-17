@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -162,6 +163,9 @@ def test_run_manifest_rehashes_source_bytes_after_preflight(tmp_path: Path) -> N
         records,
         source_records=records,
     )
+    assert payload["path"] == "tasks/python.jsonl"
+    assert not Path(str(payload["path"])).is_absolute()
+    assert payload["sha256"] == hashlib.sha256(task_file.read_bytes()).hexdigest()
     assert payload["source_lock"]["snapshot"]["repositories_root"] == "repositories"
 
     (tmp_path / "repositories/python-repo/src/helper.txt").write_text("changed\n", encoding="utf-8")
